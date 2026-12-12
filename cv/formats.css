@@ -50,7 +50,7 @@ h1 { font-size: clamp(2.4rem, 5.2vw, 3.7rem); margin: 16px 0 5px; }
 .version-grid h3 a::after { content: ""; position: absolute; inset: 0; border-radius: 14px; }
 .version-grid h3 span { margin-left: .25em; }
 .version-grid p { margin-bottom: 22px; font-size: .965rem; }
-.version-grid [download] {
+.version-grid a[href$=".pdf"] {
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -61,7 +61,7 @@ h1 { font-size: clamp(2.4rem, 5.2vw, 3.7rem); margin: 16px 0 5px; }
   font-weight: 650;
 }
 .version-grid li:first-child h3 a { color: #fff; }
-.version-grid li:first-child :is(.topline, [download]) { color: #a8eedf; }
+.version-grid li:first-child :is(.topline, a[href$=".pdf"]) { color: #a8eedf; }
 .version-grid li:has(h3 a:is(:hover, :focus-visible)) {
   border-color: var(--accent);
   box-shadow: 0 12px 30px #10363212;

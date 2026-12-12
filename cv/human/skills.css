@@ -1,0 +1,149 @@
+.map-intro { margin: 20px 0 18px; }
+.explorer {
+  display: grid;
+  grid-template-columns: 56% 1fr;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #f7faf9;
+}
+.map-stage {
+  container-type: inline-size;
+  display: grid;
+  grid-template-rows: minmax(426px, 1fr) auto;
+  background: radial-gradient(ellipse at 50% 44%, #10515a, #092f36 70%);
+  color: #c6e6df;
+  user-select: none;
+}
+.globe {
+  position: relative;
+  background: radial-gradient(#b0ecdc21 .8px, transparent 1px) center / 20px 20px;
+}
+.globe canvas {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: pan-y pinch-zoom;
+}
+.globe canvas:active { cursor: grabbing; }
+.map-areas {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template: repeat(3, 1fr) / 1fr 1fr;
+  grid-auto-flow: column;
+  place-items: center start;
+  pointer-events: none;
+  padding: 8px 16px;
+}
+.map-stage button {
+  min-height: 42px;
+  padding: 0 13px;
+  color: #e2f6f3;
+  border: 1px solid #568683;
+  background: #103c43;
+  border-radius: 24px;
+  font-size: .87rem;
+  font-weight: 650;
+  pointer-events: auto;
+}
+.map-areas button:nth-child(n+4) { justify-self: end; }
+.map-areas button:not(:nth-child(3n+2)) { margin-inline: 10px; }
+.map-stage button:hover { border-color: #98f9dc; color: #fff; background: #21565b; }
+.map-areas button[aria-pressed="true"] {
+  border-color: #9df3d9;
+  background: #9df3d9;
+  color: #092f36;
+  box-shadow: 0 0 24px #6affca30;
+}
+.map-stage :focus-visible { outline-color: white; box-shadow: none; }
+.map-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 18px 14px 24px;
+  border-top: 1px solid #b6f2e129;
+  font-size: .88rem;
+}
+.map-controls span { margin-right: auto; }
+.map-controls button {
+  display: grid;
+  place-items: center;
+  min-width: 42px;
+  padding: 0;
+  background: transparent;
+  border-color: #b6f2e157;
+}
+.map-controls .icon { width: 20px; height: 20px; }
+.map-pin, .map-detail li::before {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  font-size: .87rem;
+  font-weight: 750;
+}
+.map-pin {
+  position: absolute;
+  inset: -15px auto auto -15px;
+  color: #072e36;
+  background: #a2ffde;
+  box-shadow: 0 0 0 5px #6cf9cc32, 0 0 22px #64ffca82;
+  text-decoration: none;
+}
+.map-pin span {
+  position: absolute;
+  left: calc(100% + 7px);
+  border-radius: 5px;
+  padding: 3px 7px;
+  background: #092f36ed;
+  color: #fff;
+  font-size: .77rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.map-pin.leftward span { left: auto; right: calc(100% + 7px); }
+.map-pin:is(:hover, :focus-visible), .map-pin.highlight { background: #fff; color: var(--ink); }
+.map-detail { padding: clamp(20px, 5vw - 28px, 34px); }
+.map-detail h3 { font: 550 clamp(1.6rem, 2.45vw, 1.94rem)/1.15 var(--serif); text-wrap: pretty; }
+.map-detail ol { list-style: none; padding: 0; counter-reset: project; }
+.map-detail li {
+  position: relative;
+  padding-left: 42px;
+  margin-top: 18px;
+  counter-increment: project;
+}
+.map-detail li:not([hidden]) ~ li { border-top: 1px solid var(--line); padding-top: 16px; }
+.map-detail li::before {
+  position: absolute;
+  left: 0;
+  content: counter(project);
+  color: var(--deep);
+  background: #d1f5e8;
+}
+.map-detail li:is(:hover, :focus-within, .highlight)::before { background: var(--deep); color: white; }
+.map-detail a { font-weight: 700; }
+.map-detail a::after { content: " ↑" / ""; }
+.map-detail a[href^="https"]::after { content: " ↗" / ""; }
+.map-detail p { margin-block: 4px; font-size: .94rem; line-height: 1.48; }
+.map-detail li span { display: block; color: var(--muted); font-size: .855rem; font-weight: 600; }
+
+@container (width < 540px) {
+  .map-areas {
+    grid-template: 1fr 1fr / repeat(3, minmax(0, 1fr));
+    grid-auto-flow: row;
+    place-items: start center;
+    padding: 14px 6px;
+  }
+  .map-areas button { font-size: clamp(.76rem, 3.6cqw, .86rem); padding-inline: 9px; }
+  .map-areas button:not(:nth-child(3n+2)) { margin: 0; }
+  .map-areas button:nth-child(n+4) { place-self: end center; }
+  .map-controls { padding: 10px 12px; font-size: .8rem; }
+}
+@media (max-width: 940px) {
+  .explorer { grid-template-columns: 1fr; }
+  .map-stage { grid-template-rows: clamp(366px, 72vw, 450px) auto; }
+  .map-detail { padding: 24px clamp(16px, 4.2vw, 34px); }
+}
