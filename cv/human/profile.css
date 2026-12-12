@@ -59,9 +59,10 @@ h1 span, .second-line { white-space: nowrap; }
 .current-role .divider { color: #829d98; margin-inline: .12em; font-weight: 450; }
 .positioning {
   margin-top: 4px;
-  font-size: clamp(.98rem, 1.4vw, 1.105rem);
+  font-size: clamp(.94rem, 1.35vw, 1.095rem);
   font-weight: 550;
   color: var(--accent);
+  text-wrap: balance;
 }
 .hero-summary {
   max-width: 66ch;
@@ -106,7 +107,23 @@ h1 span, .second-line { white-space: nowrap; }
 }
 .proof-card:first-child { padding-left: 0; border: 0; }
 .proof-card:last-child { padding-right: 0; }
-.proof-domain { display: block; color: #9de3d2; font-size: .705rem; letter-spacing: .13em; }
+.proof-card a { display: block; height: 100%; text-decoration: none; }
+.proof-card a:focus-visible { outline-color: #9de3d2; box-shadow: none; outline-offset: 5px; }
+.proof-domain {
+  display: flex;
+  align-items: center;
+  gap: .65em;
+  color: #9de3d2;
+  font-size: .705rem;
+  letter-spacing: .105em;
+}
+.proof-domain::after {
+  content: "↘";
+  font-size: 1.25em;
+  line-height: 1;
+}
+.proof-card a:hover .proof-domain { color: white; text-decoration: underline; }
+.proof-card a:hover .proof-value { color: #b6f6e3; }
 .proof-value {
   display: block;
   margin: 12px 0 4px;
@@ -167,6 +184,24 @@ h1 span, .second-line { white-space: nowrap; }
 .location span { display: block; }
 .experience-header h3 { font-size: clamp(1.28rem, 2.2vw, 1.58rem); }
 .experience-card .achievement-list { max-width: 84ch; }
+.experience-card .results { grid-column: 2; }
+.scope-chart {
+  max-width: 184px;
+  margin: 24px 0 0;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: .875rem;
+  line-height: 1.46;
+}
+.scope-chart strong {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--deep);
+  font: 550 1.85rem/1.1 var(--serif);
+  letter-spacing: -.02em;
+}
+.scope-chart svg { width: 94%; margin-top: 14px; fill: var(--accent); }
 .early-career { padding-bottom: 0; border: none; }
 .early-career > strong { font-size: 1.22rem; letter-spacing: -.02em; }
 .career-journey { list-style: none; padding: 0; }
@@ -205,7 +240,7 @@ h1 span, .second-line { white-space: nowrap; }
 .system-card h3 + p, .capability-card p { margin-top: 8px; }
 .system-source { grid-column: 1 / -1; font-size: .9rem; margin-top: 16px; color: var(--muted); }
 .projects-heading { margin-block: 32px 14px; }
-.project-links { list-style: none; gap: 16px; }
+.project-links { grid-template-columns: repeat(3, minmax(0, 1fr)); list-style: none; gap: 16px; }
 .project-links li { margin: 0; background: #f5f8f7; padding: 22px 24px; border-radius: 10px; }
 .project-links a { font-weight: 700; }
 .capability-grid, .recognition-grid { margin-top: 28px; }
@@ -240,6 +275,10 @@ h1 span, .second-line { white-space: nowrap; }
   .proof-context { font-size: .88rem; }
   .proof-card { padding-inline: 17px; }
   .proof-domain { font-size: .65rem; }
+  .positioning .second-line { display: block; }
+  .positioning .divider { display: none; }
+  .experience-card .results { grid-column: 1 / -1; }
+  .project-links { grid-template-columns: 1fr; }
   .closing-cta { display: block; }
   .closing-cta p { margin: 12px 0 18px; }
 }
@@ -282,13 +321,14 @@ h1 span, .second-line { white-space: nowrap; }
     margin-bottom: 14px;
     text-align: right;
   }
+  .scope-chart { display: none; }
   .company-lockup { grid-row: span 2; justify-self: start; }
   .company-mark { height: 24px; }
   .date, .location { margin-top: 0; font-size: .84rem; }
   .location span { display: none; }
   .early-career > strong { margin-bottom: 12px; }
   .career-heading { flex-direction: column; gap: 1px; }
-  .framework, .card-grid, .project-links, .recognition-grid, .education-row {
+  .framework, .card-grid, .recognition-grid, .education-row {
     grid-template-columns: 1fr;
   }
   .framework { gap: 14px; }
@@ -304,13 +344,14 @@ h1 span, .second-line { white-space: nowrap; }
   .cta-row a:not(.button), .cta-row .button { font-size: .875rem; gap: 6px; }
   .cta-row .button { padding-inline: 14px; }
   .social-icon { width: 17px; }
-  .proof-domain { letter-spacing: .09em; }
+  .proof-domain { letter-spacing: .075em; }
+  .positioning .second-line { white-space: normal; }
   .proof-context { font-size: .81rem; }
   .closing-cta { padding: 22px; }
 }
 
 @media (max-width: 365px) {
-  .proof-domain { font-size: .64rem; letter-spacing: .07em; }
+  .proof-domain { font-size: .62rem; letter-spacing: .04em; gap: .35em; }
   .proof-card { padding-inline: 12px; }
   .proof-value { font-size: 8.45vw; }
   .hero-top .button { padding-inline: 9px; }

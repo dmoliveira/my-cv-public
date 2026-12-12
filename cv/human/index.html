@@ -6,7 +6,7 @@
     <title>Diego Marinho de Oliveira | AI/ML Engineering &amp; Applied Research</title>
     <meta
       name="description"
-      content="Melbourne AI/ML leader and creator of Ethos Eval. Led three teams at REA Group, built production LLM agents and co-authored ACM RecSys research at SEEK."
+      content="Melbourne AI/ML leader and creator of Ethos Eval. Production AI agents, search, recommendations and personalisation at REA Group and SEEK."
     />
     <meta name="author" content="Diego Marinho de Oliveira" />
     <meta name="robots" content="index,follow,max-image-preview:large" />
@@ -40,7 +40,7 @@
     <meta property="og:image:height" content="630" />
     <meta
       property="og:image:alt"
-      content="Diego Marinho de Oliveira, Senior Engineering Manager / Principal AI, specialising in AI agents, search and personalisation"
+      content="Diego Marinho de Oliveira, Senior Engineering Manager / Principal AI, specialising in AI agents, search, recommendations and personalisation"
     />
     <meta property="profile:first_name" content="Diego" />
     <meta property="profile:last_name" content="Marinho de Oliveira" />
@@ -57,7 +57,7 @@
     />
     <meta
       name="twitter:image:alt"
-      content="Diego Marinho de Oliveira, Senior Engineering Manager / Principal AI, specialising in AI agents, search and personalisation"
+      content="Diego Marinho de Oliveira, Senior Engineering Manager / Principal AI, specialising in AI agents, search, recommendations and personalisation"
     />
 
     <script type="application/ld+json">
@@ -95,7 +95,7 @@
             "Personalised AI agents",
             "Large language models (LLMs)",
             "Search and information retrieval",
-            "Recommender systems",
+            "Recommender systems and personalisation",
             "Multimodal AI",
             "Online experimentation",
             "Recommender system evaluation and fairness"
@@ -138,6 +138,7 @@
     <link rel="preload" as="font" href="../../assets/fonts/dm-sans-latin.woff2" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="../site.css" />
     <link rel="stylesheet" href="profile.css" media="screen" />
+    <link rel="stylesheet" href="../results.css" />
     <link rel="stylesheet" href="../print.css" media="print" />
     <script defer src="../site.js"></script>
   </head>
@@ -197,12 +198,12 @@
           </picture>
           <div class="hero-profile">
             <p class="current-role">Senior Engineering Manager <span class="divider">/</span> <span class="second-line">Principal AI</span></p>
-            <p class="positioning">AI agents, search &amp; personalisation <span class="divider">·</span> <span class="second-line">Applied ML research</span></p>
+            <p class="positioning">AI agents &amp; applied ML research <span class="divider">·</span> <span class="second-line">Search, recommendations &amp; personalisation</span></p>
             <p class="hero-summary">
-              At REA Group, I led three teams and built the agent runtime for realestate.com.au’s first
-              real-time AI assistant. I created <a href="#ethos-eval">Ethos Eval</a>, which helped teams
-              cut weeks from AI agent development and fix issues faster. At SEEK, I co-authored <a href="#recognition">ACM RecSys research</a>
-              on evaluation and bias in job recommendations.
+              I led three teams at REA Group and built the runtime for realestate.com.au’s first real-time AI assistant.
+              I created <a href="#ethos-eval">Ethos Eval</a>, which helped teams verify fixes faster and cut weeks
+              from development. At SEEK, I rebuilt personalised search, unified job recommendations and
+              co-authored <a href="#recognition">ACM RecSys research</a>.
             </p>
           </div>
           <div class="cta-row" role="group" aria-label="Contact and profiles">
@@ -226,28 +227,36 @@
           <a href="https://github.com/dmoliveira">github.com/dmoliveira</a>
         </p>
 
-        <section class="impact" aria-labelledby="production-scope-title">
-          <h2 class="sr-only" id="production-scope-title">Production AI scope</h2>
+        <section class="impact" id="impact" aria-labelledby="production-scope-title">
+          <h2 class="sr-only" id="production-scope-title">Leadership and product impact</h2>
           <ul class="proof-grid wrap">
             <li class="proof-card">
-              <span class="proof-domain">Team leadership</span>
-              <strong class="proof-value">Up to 18</strong>
-              <span class="proof-context">Data scientists and ML engineers across three teams</span>
+              <a href="#rea">
+                <span class="proof-domain">Team leadership</span>
+                <strong class="proof-value">Up to 18</strong>
+                <span class="proof-context">Data scientists and ML engineers across three teams</span>
+              </a>
             </li>
             <li class="proof-card">
-              <span class="proof-domain">LLM search</span>
-              <strong class="proof-value">1 month</strong>
-              <span class="proof-context">From design to live property search on AWS</span>
+              <a href="#property-search">
+                <span class="proof-domain">LLM search</span>
+                <strong class="proof-value">1 month</strong>
+                <span class="proof-context">From design to live property search on AWS</span>
+              </a>
             </li>
             <li class="proof-card">
-              <span class="proof-domain">JobsDB search</span>
-              <strong class="proof-value">14% lift</strong>
-              <span class="proof-context">Overall user interaction in a Hong Kong A/B test</span>
+              <a href="#jobsdb">
+                <span class="proof-domain">Personalisation</span>
+                <strong class="proof-value">14% lift</strong>
+                <span class="proof-context">Overall user interaction in a JobsDB Hong Kong A/B test</span>
+              </a>
             </li>
             <li class="proof-card">
-              <span class="proof-domain">Experimentation</span>
-              <strong class="proof-value">150+ tests</strong>
-              <span class="proof-context">Online experiments in search, ranking and personalisation</span>
+              <a href="#seek">
+                <span class="proof-domain">Recommendations</span>
+                <strong class="proof-value">9 markets</strong>
+                <span class="proof-context">Millions of jobseekers in Asia, Australia and New Zealand</span>
+              </a>
             </li>
           </ul>
         </section>
@@ -260,7 +269,7 @@
         </div>
 
         <div class="experience-list">
-          <article class="experience-card experience-card--current">
+          <article class="experience-card" id="rea">
             <header class="experience-header">
               <h3>Senior Engineering Manager / Principal AI</h3>
               <div class="employer">
@@ -270,28 +279,42 @@
                 </a>
                 <p class="date"><time datetime="2024-04">Apr 2024</time> — Present</p>
                 <p class="location">Melbourne, Australia <span>Machine Learning</span></p>
+                <figure class="scope-chart">
+                  <figcaption><strong>3 teams</strong>Up to 18 data scientists and ML engineers</figcaption>
+                  <svg viewBox="0 0 178 40" aria-hidden="true">
+                    <defs>
+                      <g id="team-member">
+                        <circle cx="9" cy="4" r="4"/>
+                        <path d="M2 17v-2a7 5.5 0 0 1 14 0v2Z"/>
+                      </g>
+                      <g id="people">
+                        <use href="#team-member"/><use href="#team-member" x="20"/><use href="#team-member" x="40"/>
+                        <use href="#team-member" x="60"/><use href="#team-member" x="80"/><use href="#team-member" x="100"/>
+                        <use href="#team-member" x="120"/><use href="#team-member" x="140"/><use href="#team-member" x="160"/>
+                      </g>
+                    </defs>
+                    <use href="#people"/><use href="#people" y="23"/>
+                  </svg>
+                </figure>
               </div>
             </header>
             <ul class="achievement-list">
               <li>
-                Built and managed <strong>three teams</strong> with up to 18 data scientists and ML engineers.
-                Set the AI roadmap with Product and coached engineers through design reviews and pair programming.
+                Built and managed <strong>three teams</strong> covering AI experiences, property data and recommendations.
+                Set the roadmap with Product and coached engineers through design reviews and pair programming.
               </li>
               <li>
                 Designed and built the <strong>AI agent framework and runtime</strong> for homeowners to ask about
                 property values and local market trends. Led the design and evaluation of long-term memory.
               </li>
               <li>
-                Built <strong>natural-language property search</strong> and led its deployment on AWS in one month.
-                Developed the LLM fine-tuning and evaluation framework to reduce inference costs.
+                Built <strong>natural-language property search</strong> and led its deployment to AWS in one month.
               </li>
               <li>
-                Kept production responses within <strong>1–2 second service targets</strong> while controlling
-                inference spend with prompt caching and per-token cost tracking.
+                Met the assistant’s <strong>1–2 second response targets</strong>. Cached prompts and tracked inference costs per token.
               </li>
               <li>
-                Introduced offline quality and safety tests, live monitoring for hallucinations and guardrails
-                on tool use. Worked with Security to pass penetration testing.
+                Added agent safety tests, tool guardrails and live checks for hallucinations. The service passed penetration testing.
               </li>
               <li class="print-secondary">
                 Designed a <strong>multimodal transformer</strong> that identifies 45+ property features in real time
@@ -300,7 +323,7 @@
             </ul>
           </article>
 
-          <article class="experience-card">
+          <article class="experience-card" id="seek">
             <header class="experience-header">
               <h3>AI / Data Scientist Manager</h3>
               <div class="employer">
@@ -310,30 +333,66 @@
                 </a>
                 <p class="date"><time datetime="2017-03">Mar 2017</time> — <time datetime="2024-04">Apr 2024</time></p>
                 <p class="location">Melbourne, Australia</p>
+                <figure class="scope-chart">
+                  <figcaption><strong>150+ tests</strong>Online experiments in search, ranking and personalisation</figcaption>
+                  <svg viewBox="0 0 180 60" aria-hidden="true">
+                    <defs>
+                      <pattern id="experiment" width="12" height="6" patternUnits="userSpaceOnUse">
+                        <rect x="1" y="1" width="9" height="4" rx="1"/>
+                      </pattern>
+                    </defs>
+                    <rect width="180" height="60" fill="url(#experiment)"/>
+                  </svg>
+                </figure>
               </div>
             </header>
             <ul class="achievement-list">
               <li>
-                Advanced from Data Scientist to Senior Data Scientist and then manager. Built and led a
-                <strong>global team of about 10 data scientists</strong> and hired across multiple AI teams.
+                Progressed from Data Scientist to manager. Built and led a <strong>global team of about 10 data scientists</strong>.
               </li>
               <li>
-                Rebuilt JobsDB search to rerank jobs using each candidate’s recent activity. A Hong Kong
-                A/B test showed a <strong>14% lift in overall user interaction</strong>.
+                Rebuilt JobsDB search with query expansion and <strong>personalised reranking</strong> based on recent candidate activity.
               </li>
               <li>
                 Unified recommendations for millions of jobseekers across <strong>Australia, New Zealand and seven
                 Asian markets</strong>, serving the homepage, email and push notifications.
               </li>
-              <li>
-                Used <strong>150+ online experiments</strong> to select search and ranking changes.
-                Market-specific tests showed 5–10× gains in a primary recommendation metric, peaking at 12× in one market.
+              <li class="print-secondary">
+                Built a two-stage recommender that combined candidate preferences with multilingual job content.
+                Used collaborative filtering to find matches and XGBoost to rank them.
               </li>
               <li>
-                Co-developed a <strong>reliability score for offline evaluation</strong> that helped SEEK teams
-                identify flaws in how they tested recommenders before live experiments.
+                Used <strong>150+ online experiments</strong> to decide which search, ranking and personalisation changes to release.
+              </li>
+              <li>
+                Co-developed a <strong>reliability score</strong> that exposed gaps in offline testing of recommender systems.
               </li>
             </ul>
+            <div class="results" id="search-results">
+              <figure class="result" id="jobsdb">
+                <figcaption>
+                  <span class="result-title">JobsDB · Personalised search</span>
+                  <strong>14% lift</strong>
+                  Overall user interaction in a Hong Kong A/B test.
+                </figcaption>
+                <div class="comparison">
+                  <span>Original</span><b>100</b>
+                  <span>Personalised</span><b>114</b>
+                </div>
+                <p>Interaction index · original = 100</p>
+              </figure>
+              <figure class="result" id="recommendations">
+                <figcaption>
+                  <span class="result-title">SEEK · Job recommendations</span>
+                  <strong>5–10× gains</strong>
+                  A primary metric in market-specific tests.
+                </figcaption>
+                <div class="gain-range" aria-hidden="true">
+                  <span>1×</span><span>5×</span><span>10×</span><span>12×</span>
+                </div>
+                <p>1× baseline · 12× peak in one market</p>
+              </figure>
+            </div>
           </article>
 
           <article class="experience-card">
@@ -350,8 +409,7 @@
             </header>
             <ul class="achievement-list">
               <li>
-                Led the team that built real-time recommendations for candidates and employers.
-                A primary user engagement metric rose by <strong>more than 115%</strong>.
+                Led the team behind real-time job recommendations. A primary engagement metric rose by <strong>over 115%</strong>.
               </li>
             </ul>
           </article>
@@ -394,13 +452,13 @@
             </p>
           </article>
 
-          <article class="system-card">
+          <article class="system-card" id="property-search">
             <p class="metric-line">REA Group · LLM fine-tuning</p>
             <h3>“Three bedrooms in Richmond under $2m”</h3>
             <p>
-              Used structured LLM outputs to turn everyday language into search filters. Created a reference
-              set of queries and expected filters, then led engineers testing a lower-cost, fine-tuned model
-              on Amazon SageMaker.
+              Built an LLM service that translated requests into search filters and led its deployment
+              to AWS in one month. I then built the fine-tuning and evaluation framework to test a
+              lower-cost model on Amazon SageMaker.
             </p>
           </article>
 
@@ -429,6 +487,7 @@
         <ul class="project-links">
           <li><a href="https://github.com/dmoliveira/coding-agent-observability">AI Observatory</a> — Traced coding agents with OpenTelemetry and built Langfuse dashboards for tool calls, p95 latency, token use and reported costs.</li>
           <li><a href="https://github.com/dmoliveira/llm-server">LLM Server</a> — Built a Python service to run 4-bit quantised models on Apple Silicon with MLX-LM and estimate memory needs for model weights and the KV cache.</li>
+          <li><a href="https://github.com/dmoliveira/adk-travel-agent">Travel date planner</a> — Built a Google ADK agent that combines calendar calculations with web search and optional Model Context Protocol (MCP) tools.</li>
         </ul>
       </section>
 
@@ -460,7 +519,7 @@
             </p>
           </article>
           <article class="capability-card">
-            <h3>Machine learning &amp; search</h3>
+            <h3>Search, recommendations &amp; personalisation</h3>
             <p>
               Python, SQL, PyTorch, XGBoost, Spark, embeddings, hybrid and semantic search, learning to rank,
               collaborative filtering and online experimentation.
@@ -472,6 +531,7 @@
       <section class="content-section wrap" id="recognition" aria-labelledby="recognition-title">
         <div class="section-heading">
           <h2 id="recognition-title">Research &amp; education</h2>
+          <a class="section-summary" href="../ats/#publications-title">All 5 papers <span aria-hidden="true">→</span></a>
         </div>
 
         <div class="recognition-grid">

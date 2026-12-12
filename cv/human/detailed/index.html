@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Diego Marinho de Oliveira | AI/ML Engineering &amp; Applied Research — Detailed CV</title>
-  <meta name="description" content="AI/ML leadership at REA Group and SEEK, Ethos Eval for agent evaluation, LLM inference, personalisation and ACM RecSys research." />
+  <meta name="description" content="AI/ML leadership at REA Group and SEEK, Ethos Eval, LLM inference, search, recommendations, personalisation and ACM RecSys research." />
   <meta name="author" content="Diego Marinho de Oliveira" />
   <meta name="robots" content="noindex,follow" />
   <meta name="theme-color" content="#ffffff" />
@@ -13,6 +13,7 @@
   <link rel="preload" as="font" href="../../../assets/fonts/dm-sans-latin.woff2" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="../../site.css" />
   <link rel="stylesheet" href="../../documents.css" media="screen" />
+  <link rel="stylesheet" href="../../results.css" />
   <link rel="stylesheet" href="../../print.css" media="print" />
   <script defer src="../../site.js"></script>
 </head>
@@ -60,10 +61,10 @@
         </p>
       </header>
       <p class="profile">
-        I’ve spent <strong>10+ years</strong> building AI that helps people find homes and jobs.
+        I’ve spent <strong>10+ years</strong> helping people find homes and jobs through search, recommendations and personalisation.
         At REA Group, I led three teams and built the runtime for realestate.com.au’s first real-time
         conversational AI. At SEEK, I rebuilt job search, increasing overall user interaction by
-        <strong>14% in a Hong Kong A/B test</strong>, and co-authored ACM RecSys research on evaluation and bias.
+        <a href="#jobsdb"><strong>14% in a Hong Kong A/B test</strong></a>, and co-authored ACM RecSys research on evaluation and bias.
       </p>
 
       <article class="framework" aria-labelledby="ethos-eval">
@@ -128,7 +129,7 @@
 
         <h3>Personalised job search at JobsDB</h3>
         <ul class="achievement-list">
-          <li>Replaced the Hong Kong search engine with a Solr system that reranked jobs using each candidate’s recent interactions. A controlled experiment showed a <strong>14% lift in overall user interaction</strong>.</li>
+          <li>Replaced the Hong Kong search engine with a Solr system that reranked jobs using each candidate’s recent interactions.</li>
           <li>Built the data ingestion and enrichment pipeline, extracted entities from search queries and expanded queries with synonyms and related keywords before retrieval.</li>
         </ul>
 
@@ -136,7 +137,7 @@
         <ul class="achievement-list">
           <li>Combined candidate preferences and behaviour with multilingual job content in a two-stage retrieval and ranking system. Used Spark for feature extraction, distributed training for collaborative filtering and XGBoost for ranking.</li>
           <li>Replaced an error-prone email batch process with event-driven pipelines that combined collaborative and content-based recommendations for daily and weekly subscribers.</li>
-          <li>Tested the serving system under load against a response target of <strong>about 500 ms</strong>. Market-specific experiments showed <strong>5–10× gains in a primary recommendation metric</strong>, peaking at 12× in one market.</li>
+          <li>Tested the serving system under load against a response target of <strong>about 500 ms</strong>.</li>
         </ul>
 
         <h3>Experimentation and applied research</h3>
@@ -144,6 +145,31 @@
           <li>Used <strong>150+ online experiments</strong> to decide which search, ranking and personalisation changes to release. Built tools to compare mean average precision, Precision@K and Recall@K offline before A/B testing.</li>
           <li>Implemented experiment assignment and segmentation rules. Built Databricks reports to compare results by market, date range and user segment.</li>
         </ul>
+        <div class="results" id="search-results">
+          <figure class="result" id="jobsdb">
+            <figcaption>
+              <span class="result-title">JobsDB · Personalised search</span>
+              <strong>14% lift</strong>
+              Overall user interaction in a Hong Kong A/B test.
+            </figcaption>
+            <div class="comparison">
+              <span>Original</span><b>100</b>
+              <span>Personalised</span><b>114</b>
+            </div>
+            <p>Interaction index · original = 100</p>
+          </figure>
+          <figure class="result" id="recommendations">
+            <figcaption>
+              <span class="result-title">SEEK · Job recommendations</span>
+              <strong>5–10× gains</strong>
+              A primary metric in market-specific tests.
+            </figcaption>
+            <div class="gain-range" aria-hidden="true">
+              <span>1×</span><span>5×</span><span>10×</span><span>12×</span>
+            </div>
+            <p>1× baseline · 12× peak in one market</p>
+          </figure>
+        </div>
       </article>
       <article>
         <div class="role-header">
@@ -192,7 +218,7 @@
         <p><strong>Engineering leadership:</strong> AI strategy, team design, hiring, mentoring, product roadmaps, OKRs and AI governance.</p>
         <p><strong>Agentic AI:</strong> personalised AI agents, orchestration, tool calling, context management, memory, structured outputs and guardrails.</p>
         <p><strong>Model development:</strong> LLM fine-tuning, multimodal transformers, model ablation, GPU inference, quantised model serving, caching and cost optimisation.</p>
-        <p><strong>Search and evaluation:</strong> embeddings, hybrid and semantic search, learning to rank, retrieval-augmented generation (RAG) evaluation, A/B testing and tracing.</p>
+        <p><strong>Search, recommendations and personalisation:</strong> embeddings, hybrid and semantic search, learning to rank, collaborative filtering, retrieval-augmented generation (RAG) evaluation, A/B testing and tracing.</p>
         <p><strong>Cloud and MLOps:</strong> AWS, SageMaker, Google Cloud, Vertex AI, Kubernetes, Docker, Terraform, CI/CD, Databricks and BigQuery.</p>
         <p><strong>Engineering:</strong> Python, SQL, Java, Scala, Go, PyTorch, TensorFlow, scikit-learn, XGBoost, Spark, Solr, OpenSearch and Redis.</p>
       </div>
