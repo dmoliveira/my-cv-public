@@ -13,7 +13,9 @@ Melbourne, Australia · [Email](mailto:dmarinho.ai@gmail.com) · [LinkedIn](http
 
 [View online](https://dmoliveira.github.io/my-cv-public/cv/human/) · [Interactive skills map](https://dmoliveira.github.io/my-cv-public/cv/human/#capabilities) · [Two-page PDF](cv/pdf/Diego-Marinho-de-Oliveira-CV.pdf) · [Detailed PDF](cv/pdf/Diego-Marinho-de-Oliveira-Detailed-CV.pdf) · [ATS-friendly PDF](cv/pdf/Diego-Marinho-de-Oliveira-ATS-CV.pdf)
 
-I’ve spent **10+ years** building AI that helps people find homes and jobs. At REA Group, I led three teams and designed [realAssist](https://www.linkedin.com/posts/dmztheone_rea-group-unveils-openai-powered-realassist-activity-7401930489135075328-ECX4), an AI agent that explains home valuations. At SEEK, I rebuilt personalised job search and co-authored [ACM RecSys research](#applied-research) on evaluation and fairness.
+I’ve spent **10+ years** building AI that helps people find homes and jobs. At REA Group, I led three teams and built the runtime for [realAssist](https://www.linkedin.com/posts/dmztheone_rea-group-unveils-openai-powered-realassist-activity-7401930489135075328-ECX4), an AI agent that explains home valuations. At SEEK, I rebuilt personalised job search and co-authored [ACM RecSys research](#applied-research) on evaluation and fairness.
+
+**How the systems work:** [Home valuations](https://dmoliveira.github.io/my-cv-public/cv/human/#personalised-agents) · [Natural-language search](https://dmoliveira.github.io/my-cv-public/cv/human/#property-search) · [Multimodal listing features](https://dmoliveira.github.io/my-cv-public/cv/human/#listing-features) · [Real-time job ranking](https://dmoliveira.github.io/my-cv-public/cv/human/#seek-asia)
 
 ## Ethos Eval · AI agent evaluation framework
 

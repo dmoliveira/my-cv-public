@@ -168,15 +168,15 @@
     transition: none;
   }
   .replay:is(:hover, :focus-visible) { background: var(--tint); border-color: currentColor; }
-  .result .replay {
+  .result .replay, .project-art .replay {
     position: absolute;
-    top: calc(var(--inset) - 8px);
-    right: calc(var(--inset) - 8px);
+    top: calc(var(--inset, 18px) - 8px);
+    right: calc(var(--inset, 18px) - 8px);
     color: #a8efdc;
     border-color: #a8efdc66;
   }
   .result:has(.replay) .result-title { padding-right: 36px; }
-  .result .replay:is(:hover, :focus-visible) {
+  :is(.result, .project-art) .replay:is(:hover, :focus-visible) {
     color: #092f36;
     background: #a8efdc;
     outline-color: #a8efdc;

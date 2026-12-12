@@ -67,7 +67,7 @@
         "@id": "https://dmoliveira.github.io/my-cv-public/cv/human/#profile",
         "url": "https://dmoliveira.github.io/my-cv-public/cv/human/",
         "name": "Diego Marinho de Oliveira — AI/ML Engineering & Applied Research",
-        "dateModified": "2026-12-12",
+        "dateModified": "2026-12-13",
         "mainEntity": {
           "@type": "Person",
           "@id": "https://dmoliveira.github.io/my-cv-public/cv/human/#person",
@@ -138,6 +138,7 @@
     <link rel="preload" as="font" href="../../assets/fonts/dm-sans-latin.woff2" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="../site.css" />
     <link rel="stylesheet" href="profile.css" media="screen" />
+    <link rel="stylesheet" href="projects.css" media="screen" />
     <link rel="stylesheet" href="ranking.css" media="screen" />
     <link rel="stylesheet" href="skills.css" media="screen" />
     <link rel="stylesheet" href="../results.css" />
@@ -146,6 +147,7 @@
     <script defer src="../charts.js"></script>
     <script defer src="ranking.js"></script>
     <script defer src="skills.js"></script>
+    <script defer src="projects.js"></script>
   </head>
   <body class="concise">
     <a class="skip-link" href="#experience-title">Skip to professional experience</a>
@@ -203,11 +205,10 @@
           </picture>
           <div class="hero-profile">
             <p class="current-role">Senior Engineering Manager <span class="divider">/</span> <span class="second-line">Principal AI</span></p>
-            <p class="positioning">AI agents &amp; applied ML research <span class="divider">·</span> <span class="second-line">Search, recommendations &amp; personalisation</span></p>
+            <p class="positioning">AI agents &amp; applied ML research <span class="divider">·</span> <span class="second-line">Search &amp; recommendations</span></p>
             <p class="hero-summary">
-              I led three teams at REA Group and designed <a href="#personalised-agents">realAssist</a>,
-              an AI agent that explains home valuations. I created <a href="#ethos-eval">Ethos Eval</a>
-              so teams could verify fixes faster, cutting weeks from AI agent development.
+              I led three teams at REA Group and built the runtime for <a href="#personalised-agents">realAssist</a>, an AI agent for homeowners.
+              My evaluation framework, <a href="#ethos-eval">Ethos Eval</a>, helped teams verify fixes faster and cut weeks from AI agent development.
               At SEEK, I rebuilt <a href="#reranking">personalised job search</a> and co-authored
               <a href="#recognition">ACM RecSys research</a> on fairness.
             </p>
@@ -339,29 +340,26 @@
             <p class="progression">Previously Senior Tech Lead, Machine Learning · Apr 2024 – Jul 2025</p>
             <ul class="achievement-list">
               <li>
-                Built <strong>three teams</strong>, set roadmaps with Product and coached engineers through design reviews.
+                Set roadmaps with Product and coached engineers through design reviews and pair programming.
               </li>
               <li>
-                Led engineering for <a href="https://www.linkedin.com/posts/dmztheone_rea-group-unveils-openai-powered-realassist-activity-7401930489135075328-ECX4"><strong>realAssist</strong></a>,
-                realestate.com.au’s first real-time AI assistant. Built the agent framework, runtime and tools that connect it to property data.
+                Designed and led engineering for <a href="https://www.linkedin.com/posts/dmztheone_rea-group-unveils-openai-powered-realassist-activity-7401930489135075328-ECX4"><strong>realAssist</strong></a>,
+                realestate.com.au’s first real-time AI assistant. Introduced tool guardrails and worked with Security to pass penetration testing.
               </li>
               <li>
-                Shaped REA Group’s <strong>strategy for personalised AI agents</strong>. Prioritised tool integrations
-                and compared long-term memory providers on answer quality, safety, latency and cost.
+                Shaped REA’s <strong>strategy for personalised AI agents</strong>. Prioritised tool integrations
+                and evaluated long-term memory providers for quality, safety, latency and cost.
               </li>
               <li>
-                Met <strong>1–2 second response targets</strong> for realAssist. Cached prompts and tracked inference cost per token.
+                Met <strong>1–2 second response targets</strong> with streaming and prompt caching. Tracked cost per token and monitored hallucinations in production.
               </li>
               <li>
-                Added safety tests, tool guardrails and live hallucination checks. The service passed penetration testing.
-              </li>
-              <li>
-                Built <a href="https://www.rea-group.com/about-us/news-and-insights/media-releases/ai-assistant-supporting-the-australian-property-journey-as-realestate-com-au-launches-nextgen-now-showcase/"><strong>AI Search</strong></a>
-                for natural-language property queries and led the first AWS deployment in one month.
+                Built the LLM service behind <a href="https://www.rea-group.com/about-us/news-and-insights/media-releases/ai-assistant-supporting-the-australian-property-journey-as-realestate-com-au-launches-nextgen-now-showcase/"><strong>AI Search</strong></a>
+                and led its first AWS deployment in <strong>one month</strong>.
+                <span class="print-secondary">Later built the fine-tuning and evaluation framework for trials of a lower-cost model on Amazon SageMaker.</span>
               </li>
               <li class="print-secondary">
-                Designed a <strong>multimodal transformer</strong> that identifies 45+ property features in real time
-                from listing photos and descriptions.
+                Designed a multimodal transformer to detect <a href="#listing-features"><strong>45+ property features</strong></a> in real time from listing photos and text.
               </li>
             </ul>
           </article>
@@ -400,24 +398,25 @@
             </header>
             <ul class="achievement-list">
               <li>
-                Progressed from Data Scientist to manager. Built and led a <strong>global team of about 10 data scientists</strong>.
+                Advanced from Data Scientist to manager. Built and led a <strong>global team of about 10 data scientists</strong>.
               </li>
               <li>
                 Rebuilt <strong>personalised job search</strong> at JobsDB with Solr. Reranked jobs using each candidate’s recent activity.
               </li>
               <li>
-                Ran an estimated <strong>150–200 A/B tests</strong>. Analysed results by market and user segment in Databricks.
+                <span class="print-only">Ran an estimated <strong>150–200 A/B tests</strong>.</span>
+                <span class="print-secondary">Defined how users were assigned to test groups.</span>
+                Analysed results by market and user segment in Databricks.
               </li>
               <li>
                 Unified job recommendations across <strong>Australia, New Zealand and seven Asian markets</strong>.
-                <span class="print-secondary">Millions of jobseekers received recommendations on the homepage, by email and through push notifications.</span>
+                <span class="print-secondary">One platform served the homepage, email and push notifications.</span>
               </li>
               <li class="print-secondary">
-                Built a two-stage recommender that combined candidate preferences with multilingual job content.
-                Used collaborative filtering to find matches and XGBoost to rank them.
+                Combined multilingual job data and candidate preferences. Used collaborative filtering to find matches and XGBoost to rank them.
               </li>
               <li>
-                Co-developed a <strong>Reliability Score</strong> to help SEEK teams prioritise fixes to offline recommender tests.
+                Co-developed a <a href="https://doi.org/10.1145/3460231.3474608"><strong>Reliability Score</strong></a> to identify gaps in offline recommender tests.
               </li>
             </ul>
             <div class="results" id="search-results">
@@ -511,8 +510,14 @@
           </article>
 
           <div class="early-career" id="career-history">
-            <strong>Earlier experience</strong>
-            <ol class="career-journey">
+            <div class="career-title">
+              <h3>Earlier experience</h3>
+              <button type="button" class="career-toggle print-secondary" aria-controls="career-roles" aria-expanded="false" hidden>
+                <span>Show details</span>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+            </div>
+            <ol class="career-journey" id="career-roles">
               <li><span class="career-heading"><span class="career-identity"><b>Machine Learning Engineer</b> · <span class="career-employer-group"><a href="https://www.gruporbs.com.br/">RBS Group</a> / <a href="https://www.appus.com/">Appus</a></span></span><span class="career-date"><time datetime="2013">2013</time>–<time datetime="2015">2015</time></span></span><span class="career-detail">Built recommender systems, NLP, forecasting and classification with Python, Scala, Java, AWS, Redis and MongoDB.</span></li>
               <li><span class="career-heading"><span class="career-identity"><b>Machine Learning Specialist</b> · Zunnit Technologies</span><span class="career-date"><time datetime="2013">2013</time></span></span><span class="career-detail">Developed large-scale information retrieval and content recommendations for commerce and news using Java and Python.</span></li>
               <li><span class="career-heading"><span class="career-identity"><b>Software Engineer</b> · <span class="career-employer-group"><a href="https://vale.com/">Vale</a> / <a href="https://visagio.com/en">Visagio</a></span></span><span class="career-date"><time datetime="2012">2012</time>–<time datetime="2013">2013</time></span></span><span class="career-detail">Delivered real-time Java/GWT operational software supporting iron-ore supply management.</span></li>
@@ -527,14 +532,15 @@
         <div class="section-heading">
           <h2 id="systems-title">Selected AI projects</h2>
           <a class="section-summary" href="#open-source">Open source <span aria-hidden="true">↓</span></a>
+          <a class="print-only" href="https://dmoliveira.github.io/my-cv-public/cv/human/#personalised-agents">View four animated walkthroughs</a>
         </div>
 
         <article class="framework" id="ethos-eval">
           <h3>Ethos Eval <span>AI agent evaluation framework</span> <a class="example-link" href="https://dmoliveira.github.io/my-cv-public/cv/human/#ethos-eval">Try a scenario</a></h3>
           <p>
-            I built Ethos Eval to run model ablations and compare memory and orchestration strategies
-            on the same scenarios. Teams could add their own cases and rerun failed behaviour and safety checks.
-            This helped them verify fixes faster and cut <strong>weeks from development</strong>.
+            I built an extensible framework to isolate why an agent failed. Teams ran model ablations
+            and compared memory and orchestration strategies on the same scenarios. Rerunning behaviour
+            and safety checks helped them verify fixes faster and cut <strong>weeks from development</strong>.
           </p>
           <div class="scenario print-secondary" hidden>
             <div class="scenario-input">
@@ -576,46 +582,206 @@
           </div>
         </article>
 
-        <div class="card-grid">
-          <article class="system-card" id="personalised-agents">
-            <p class="metric-line">REA Group · Personalised AI agents</p>
-            <h3>“Why has my home’s value changed?”</h3>
-            <p>
-              I connected <a href="https://www.mediaweek.com.au/rea-group-unveils-openai-powered-realassist/">realAssist</a> to
-              property and market data and designed long-term memory so homeowners could ask follow-up questions in context.
-            </p>
-          </article>
-
-          <article class="system-card" id="property-search">
-            <p class="metric-line">REA Group · AI Search</p>
-            <h3>“Three bedrooms in Richmond under $2m”</h3>
-            <p>
-              I used an LLM to turn requests into <a href="https://help.realestate.com.au/hc/en-us/articles/55860282166937-How-AI-Search-works-on-realestate-com-au">search filters</a>
-              and built a test set to check a lower-cost model’s accuracy on Amazon SageMaker.
-            </p>
-            <a class="talk-link print-secondary" href="#talks">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4Z"/></svg>
-              My GDG Melbourne talk on fine-tuning
-            </a>
-          </article>
-
-          <article class="system-card">
-            <p class="metric-line">REA Group · Multimodal inference</p>
-            <h3>Finding 45+ features in property listings</h3>
-            <p>
-              I designed a transformer that detects features such as solar panels and fireplaces in real time
-              from listing text and photos.
-            </p>
-          </article>
-
-          <article class="system-card" id="seek-asia">
-            <p class="metric-line">SEEK Asia · Recommender systems</p>
-            <h3>Ranking jobs in real time</h3>
-            <p>
-              My Julia and XGBoost service ranked jobs for the SEEK Asia homepage. The <a href="https://juliacon.org/2018/talks.html#:~:text=Diego%20Marinho%20de%20Oliveira">JuliaCon example</a>
-              processed <strong>over 100,000 features in 250 ms</strong>.
-            </p>
-          </article>
+        <div class="project-viewer">
+          <div class="project-tabs print-secondary" role="tablist" aria-label="Production AI projects" hidden>
+            <button type="button" role="tab" id="tab-agent" aria-controls="personalised-agents">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-8l-5 4v-4H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2ZM8 9h8m-8 4h5"/></svg>
+              realAssist
+            </button>
+            <button type="button" role="tab" id="tab-search" aria-controls="property-search">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+              AI Search
+            </button>
+            <button type="button" role="tab" id="tab-vision" aria-controls="listing-features">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m3 17 4-4 3 3 6-6 5 5"/></svg>
+              Listing features
+            </button>
+            <button type="button" role="tab" id="tab-ranking" aria-controls="seek-asia">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h1m4 0h11M4 12h1m4 0h8M4 19h1m4 0h5"/></svg>
+              Job ranking
+            </button>
+          </div>
+          <div class="card-grid">
+            <div class="system-card" id="personalised-agents">
+              <div class="project-copy">
+                <p class="metric-line">REA Group · Personalised AI agents</p>
+                <h3>“Why has my home’s value changed?”</h3>
+                <p>
+                  I built tools that let <a href="https://www.mediaweek.com.au/rea-group-unveils-openai-powered-realassist/">realAssist</a>
+                  look up a home’s valuation and use local market data to explain the change.
+                </p>
+                <p class="print-secondary">A reply can start quickly but still take too long to finish. I tracked both time to first token and end-to-end latency.</p>
+              </div>
+              <div class="project-art print-secondary" data-replay="realAssist">
+                <svg viewBox="0 0 440 260" aria-hidden="true">
+                  <g class="tracks">
+                    <g id="agent-inputs">
+                      <path pathLength="100" d="M85 63C146 63 137 123 195 123"/>
+                      <path pathLength="100" d="M85 172C146 172 137 123 195 123"/>
+                    </g>
+                    <path id="agent-output" pathLength="100" d="M245 123H337"/>
+                  </g>
+                  <use class="pulse" href="#agent-inputs"/>
+                  <use class="pulse" href="#agent-output" style="--delay: .95s"/>
+                  <g class="nodes">
+                    <circle cx="66" cy="63" r="26"/><circle cx="66" cy="172" r="26"/>
+                  </g>
+                  <g class="line-art">
+                    <path d="m52 62 14-12 14 12m-24-3v16h20V59m-13 16v-9h6v9"/>
+                    <path d="M53 184v-9m9 9v-15m9 15v-10m9 10v-19m-27 3 9-7 9 5 9-9"/>
+                  </g>
+                  <g class="orbit-art">
+                    <circle cx="220" cy="123" r="66" stroke-dasharray="1 6"/>
+                    <ellipse cx="220" cy="123" rx="33" ry="56" transform="rotate(35 220 123)"/>
+                    <ellipse cx="220" cy="123" rx="33" ry="56" transform="rotate(-35 220 123)"/>
+                    <ellipse cx="220" cy="123" rx="56" ry="33"/>
+                  </g>
+                  <g class="reveal" style="--delay: .58s">
+                    <circle class="light" cx="220" cy="123" r="28"/>
+                    <path class="ink" d="M220 105Q222 121 238 123Q222 125 220 141Q218 125 202 123Q218 121 220 105Z"/>
+                  </g>
+                  <path class="nodes" d="M336 91h68a9 9 0 0 1 9 9v46a9 9 0 0 1-9 9h-40l-18 14v-14h-10a9 9 0 0 1-9-9v-46a9 9 0 0 1 9-9Z"/>
+                  <g class="line-art answer">
+                    <path pathLength="100" d="M344 109h52"/><path pathLength="100" d="M344 123h43"/><path pathLength="100" d="M344 137h27"/>
+                  </g>
+                  <text x="66" y="112">Valuation</text><text x="66" y="221">Local market</text>
+                  <text x="220" y="221">realAssist</text><text x="370" y="221">Explanation</text>
+                </svg>
+              </div>
+            </div>
+            <div class="system-card" id="property-search">
+              <div class="project-copy">
+                <p class="metric-line">REA Group · AI Search</p>
+                <h3>“Three bedrooms in Richmond under $2m”</h3>
+                <p>
+                  I built an LLM service that turns requests into <a href="https://help.realestate.com.au/hc/en-us/articles/55860282166937-How-AI-Search-works-on-realestate-com-au">search filters</a>.
+                  <span class="print-secondary">I led its first AWS deployment in <strong>one month</strong>.</span>
+                  To test a lower-cost model on Amazon SageMaker, I paired queries with their expected filters.
+                </p>
+                <a class="talk-link print-secondary" href="#talks">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4Z"/></svg>
+                  My GDG Melbourne talk on fine-tuning
+                </a>
+              </div>
+              <div class="project-art print-secondary" data-replay="query understanding">
+                <svg viewBox="0 0 440 260" aria-hidden="true">
+                  <rect class="nodes" x="30" y="49" width="380" height="60" rx="14"/>
+                  <g class="line-art"><circle cx="58" cy="77" r="8"/><path d="m64 83 7 7"/></g>
+                  <text y="85"><tspan x="119">3 beds</tspan><tspan x="162">in</tspan><tspan x="224">Richmond</tspan><tspan x="333">under $2m</tspan></text>
+                  <g class="tracks">
+                    <g id="filter-paths">
+                      <path pathLength="100" d="M119 99C119 132 83 132 83 167"/>
+                      <path pathLength="100" d="M224 99C224 132 220 132 220 167"/>
+                      <path pathLength="100" d="M333 99C333 132 357 132 357 167"/>
+                    </g>
+                  </g>
+                  <use class="pulse" href="#filter-paths"/>
+                  <path class="line-art" d="M90 99h58M180 99h88M285 99h96"/>
+                  <g class="reveal" style="--delay: .66s">
+                    <rect class="nodes" x="24" y="157" width="118" height="70" rx="12"/>
+                    <text class="small" x="83" y="183">Bedrooms</text><text x="83" y="210">3</text>
+                  </g>
+                  <g class="reveal" style="--delay: .78s">
+                    <rect class="nodes" x="154" y="157" width="132" height="70" rx="12"/>
+                    <text class="small" x="220" y="183">Location</text><text x="220" y="210">Richmond</text>
+                  </g>
+                  <g class="reveal" style="--delay: .9s">
+                    <rect class="nodes" x="298" y="157" width="118" height="70" rx="12"/>
+                    <text class="small" x="357" y="183">Price</text><text x="357" y="210">&lt; $2m</text>
+                  </g>
+                </svg>
+              </div>
+            </div>
+            <div class="system-card" id="listing-features">
+              <div class="project-copy">
+                <p class="metric-line">REA Group · Multimodal inference</p>
+                <h3>45+ features from photos and text</h3>
+                <p>A photo can reveal solar panels the listing never mentions. I designed a multimodal transformer that reads both the images and the description.</p>
+                <p class="print-secondary">I led the team through data labelling, model evaluation and real-time deployment.</p>
+              </div>
+              <div class="project-art print-secondary" data-replay="multimodal property features">
+                <svg viewBox="0 0 440 260" aria-hidden="true">
+                  <g class="nodes">
+                    <path d="M43 110 91 59h82l42 51v46H43Z"/>
+                    <path d="M37 110 90 51h92l42 59h-84L90 57l-45 53Z"/>
+                    <path d="M139 110v46M77 156v-36h24v36m54-33h43v19h-43zM176 123v19M26 156h208"/>
+                    <circle cx="90" cy="94" r="9"/>
+                  </g>
+                  <g class="line-art">
+                    <path d="m117 63 56 0 26 34h-55zM126 75h56m-47 11h56m-55-23 26 34m-8-34 26 34"/>
+                  </g>
+                  <rect class="nodes" x="31" y="180" width="191" height="46" rx="8"/>
+                  <text x="126" y="209">“Open fireplace”</text>
+                  <g class="tracks">
+                    <g id="feature-paths">
+                      <path pathLength="100" d="M198 81H292"/>
+                      <path pathLength="100" d="M222 203C255 203 251 173 291 173"/>
+                    </g>
+                  </g>
+                  <use class="pulse" href="#feature-paths"/>
+                  <g class="reveal" style="--delay: .64s">
+                    <rect class="light" x="268" y="58" width="148" height="46" rx="23"/>
+                    <text class="ink" x="342" y="87">Solar panels</text>
+                  </g>
+                  <g class="reveal" style="--delay: .85s">
+                    <rect class="light" x="268" y="150" width="148" height="46" rx="23"/>
+                    <text class="ink" x="342" y="179">Fireplace</text>
+                  </g>
+                </svg>
+              </div>
+            </div>
+            <div class="system-card" id="seek-asia">
+              <div class="project-copy">
+                <p class="metric-line">SEEK Asia · Recommender systems</p>
+                <h3>Ranking jobs in real time</h3>
+                <p>
+                  My Julia and XGBoost service ranked jobs for the SEEK Asia homepage. The <a href="https://juliacon.org/2018/talks.html#:~:text=Diego%20Marinho%20de%20Oliveira">JuliaCon example</a>
+                  processed <strong>over 100,000 features in 250 ms</strong>.
+                </p>
+                <p class="print-secondary">Instead of scoring every vacancy, the service retrieved likely matches first. XGBoost ranked that smaller set for each jobseeker.</p>
+              </div>
+              <div class="project-art print-secondary" data-replay="job recommendations">
+                <svg viewBox="0 0 440 260" aria-hidden="true">
+                  <defs>
+                    <g id="vacancy">
+                      <rect width="33" height="42" rx="5" fill="#104449" stroke="#7ac6b9" stroke-width="1.5"/>
+                      <path d="M9 12h15m-15 9h15m-15 9h9" stroke="#a2ffde" stroke-width="2"/>
+                    </g>
+                    <g id="ranked-vacancy">
+                      <rect width="107" height="36" rx="8" fill="#104449" stroke="#7ac6b9" stroke-width="1.5"/>
+                      <path d="M40 14h50m-50 9h33" stroke="#a2ffde" stroke-width="2"/>
+                    </g>
+                  </defs>
+                  <g class="tracks">
+                    <g id="retrieve-paths">
+                      <path pathLength="100" d="M102 71C163 71 138 124 199 124"/>
+                      <path pathLength="100" d="M102 177C163 177 138 124 199 124"/>
+                      <path pathLength="100" d="M102 124H199"/>
+                    </g>
+                    <g id="rank-paths">
+                      <path pathLength="100" d="M236 124C287 124 269 71 321 71"/>
+                      <path pathLength="100" d="M236 124C287 124 269 177 321 177"/>
+                      <path pathLength="100" d="M236 124H321"/>
+                    </g>
+                  </g>
+                  <use class="pulse" href="#retrieve-paths"/>
+                  <use class="pulse" href="#rank-paths" style="--delay: .88s"/>
+                  <use href="#vacancy" x="30" y="50"/><use href="#vacancy" x="74" y="50"/>
+                  <use href="#vacancy" x="30" y="103"/><use href="#vacancy" x="74" y="103"/>
+                  <use href="#vacancy" x="30" y="156"/><use href="#vacancy" x="74" y="156"/>
+                  <g class="reveal" style="--delay: .58s">
+                    <circle class="light" cx="211" cy="124" r="36"/>
+                    <path class="tree" d="M211 106v13m-16 13v-13h32v13"/>
+                    <circle class="ink" cx="211" cy="106" r="6"/><circle class="ink" cx="195" cy="137" r="6"/><circle class="ink" cx="227" cy="137" r="6"/>
+                  </g>
+                  <g class="reveal" style="--delay: 1.28s"><use href="#ranked-vacancy" x="306" y="53"/><text x="326" y="77">1</text></g>
+                  <g class="reveal" style="--delay: 1.4s"><use href="#ranked-vacancy" x="306" y="106"/><text x="326" y="130">2</text></g>
+                  <g class="reveal" style="--delay: 1.52s"><use href="#ranked-vacancy" x="306" y="159"/><text x="326" y="183">3</text></g>
+                  <text x="69" y="233">Matches</text><text x="211" y="233">XGBoost</text><text x="359" y="233">Homepage</text>
+                </svg>
+              </div>
+            </div>
+          </div>
         </div>
         <h3 class="projects-heading" id="open-source">Open-source projects &amp; contributions</h3>
         <ul class="project-links">
@@ -879,8 +1045,7 @@
       <section class="closing-cta wrap" aria-labelledby="contact-title">
         <h2 id="contact-title">Get in touch</h2>
         <p>
-          I’m interested in AI engineering leadership and principal-level roles that combine applied research
-          with building products.
+          I’m interested in leading AI teams and in principal engineering roles where I can take applied research into production.
         </p>
         <div class="cta-row">
           <a

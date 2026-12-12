@@ -33,6 +33,16 @@
     window.print();
   });
 
+  const career = document.querySelector(".career-toggle");
+  if (career) {
+    career.hidden = false;
+    career.addEventListener("click", () => {
+      const expand = career.getAttribute("aria-expanded") === "false";
+      career.setAttribute("aria-expanded", expand);
+      career.querySelector("span").textContent = expand ? "Hide details" : "Show details";
+    });
+  }
+
   const links = Array.from(document.querySelectorAll(".nav-links a"));
   const sections = links.map((link) => document.getElementById(link.hash.slice(1)));
   const bar = document.querySelector(".site-nav");

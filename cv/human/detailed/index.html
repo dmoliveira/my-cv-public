@@ -63,7 +63,7 @@
       </header>
       <p class="profile">
         I’ve spent <strong>10+ years</strong> building search, recommendations and personalisation systems.
-        At REA Group, I led three teams and designed realAssist, an AI assistant for homeowners.
+        At REA Group, I led three teams and built the agent runtime behind <a href="https://dmoliveira.github.io/my-cv-public/cv/human/#personalised-agents">realAssist</a>.
         At SEEK, I rebuilt personalised job search for JobsDB. A Hong Kong A/B test showed a
         <a href="#jobsdb"><strong>14% lift in overall user interaction</strong></a>.
       </p>
@@ -71,9 +71,9 @@
       <article class="framework" aria-labelledby="ethos-eval">
         <h2 id="ethos-eval">Creator of Ethos Eval <span class="speciality"><span>·</span> AI agent evaluation</span> <a class="example-link" href="https://dmoliveira.github.io/my-cv-public/cv/human/#ethos-eval">Try a scenario</a></h2>
         <p>
-          Teams used my extensible framework to run model ablations and compare memory and orchestration
-          strategies on the same scenarios. Seeing the effects on behaviour and safety helped teams decide
-          what to ship and verify fixes faster, <strong>cutting weeks from development</strong>.
+          When an agent gave a poor answer, was the problem in the model, its memory or the way it called tools?
+          I built an extensible framework so teams could add scenarios, run model ablations and compare memory and orchestration strategies.
+          They could rerun behaviour and safety checks to verify fixes faster, <strong>cutting weeks from development</strong>.
         </p>
       </article>
 
@@ -87,17 +87,17 @@
           <p class="date"><time datetime="2025-07">Jul 2025</time> — Present</p>
         </div>
         <ul class="achievement-list">
-          <li>Managed <strong>up to 18 data scientists and ML engineers across three teams</strong> working on AI products, property data and recommendations.</li>
+          <li>Built three teams covering AI products, property data and recommendations. Managed <strong>up to 18 data scientists and ML engineers</strong>.</li>
           <li>Set technical roadmaps and quarterly goals with Product and Delivery. Coached engineers through pair programming, design reviews and joint analysis of model results.</li>
         </ul>
 
         <h3>realAssist and personalised AI strategy</h3>
         <ul class="achievement-list">
-          <li>Designed and led engineering for <a href="https://www.linkedin.com/posts/dmztheone_rea-group-unveils-openai-powered-realassist-activity-7401930489135075328-ECX4">realAssist</a>, realestate.com.au’s first real-time AI assistant. Built the agent framework and runtime and mentored the team through testing and launch.</li>
-          <li>Connected the assistant to property valuations and local market data. Defined how it calls tools, handles results and streams answers to homeowners.</li>
+          <li>Designed and led engineering for <a href="https://www.linkedin.com/posts/dmztheone_rea-group-unveils-openai-powered-realassist-activity-7401930489135075328-ECX4">realAssist</a>, realestate.com.au’s first real-time AI assistant. Mentored the team through testing and launch.</li>
+          <li>Built the agent framework and runtime. Defined how tools return property valuations and local market data so the assistant can explain changes in a home’s estimated value.</li>
           <li>Helped shape REA Group’s strategy for personalised AI agents. Prioritised tool integrations and compared long-term memory providers, weighing quality, safety, latency and cost.</li>
           <li>Tested quality and safety offline. Monitored hallucinations and user satisfaction in production.</li>
-          <li>Met <strong>1–2 second response targets</strong>. Cached prompts and tracked per-token costs, time to first token, throughput and end-to-end latency.</li>
+          <li>Met <strong>1–2 second response targets</strong>. Streamed answers, cached prompts and tracked cost per token, time to first token, throughput and end-to-end latency.</li>
           <li>Introduced tracing, audit logs, rate limits and guardrails. Partnered with Security and Legal on release controls. The service passed penetration testing.</li>
         </ul>
 
@@ -127,13 +127,13 @@
           <p class="date"><time datetime="2017-03">Mar 2017</time> — <time datetime="2024-04">Apr 2024</time></p>
         </div>
         <ul class="achievement-list">
-          <li>Built and led a <strong>global team of about 10 data scientists</strong>. Hired and mentored across AI teams and led joint projects with ML engineers, software engineers and product managers.</li>
-          <li>Unified job recommendations across Australia, New Zealand and <strong>seven Asian markets</strong>: Malaysia, Singapore, the Philippines, Thailand, Indonesia, Hong Kong and Vietnam. The platform served millions of users across the homepage, email and push notifications.</li>
+          <li>Built and led a <strong>global team of about 10 data scientists</strong>. Hired and mentored across AI teams and led joint projects with Engineering and Product.</li>
+          <li>Unified homepage, email and push recommendations for millions of users in Australia, New Zealand and <strong>seven Asian markets</strong>: Malaysia, Singapore, the Philippines, Thailand, Indonesia, Hong Kong and Vietnam.</li>
         </ul>
 
         <h3>Personalised job search at JobsDB</h3>
         <ul class="achievement-list">
-          <li>Replaced the Hong Kong search engine with a Solr system that reranked jobs using each candidate’s recent interactions.</li>
+          <li>Rebuilt Hong Kong search with Solr and reranked jobs using candidates’ recent activity.</li>
           <li>Built the data ingestion and enrichment pipeline, extracted entities from search queries and expanded queries with synonyms and related keywords before retrieval.</li>
         </ul>
 
@@ -144,10 +144,11 @@
           <li>Replaced an error-prone email batch process with event-driven pipelines. Load-tested real-time recommendations against a service response target of <strong>about 500 ms</strong>.</li>
         </ul>
 
-        <h3>Experimentation and applied research</h3>
+        <h3>How I evaluated search and recommendations</h3>
         <ul class="achievement-list">
           <li>Ran an estimated <strong>150–200 A/B tests</strong> over seven years at SEEK to guide changes to job search, ranking and recommendations. Evaluated relevance offline using mean average precision, Precision@K and Recall@K.</li>
-          <li>Implemented experiment assignment rules. Built Databricks reports to compare results by market, date range and user segment.</li>
+          <li>Built test assignment rules and analysed results by market and user segment in Databricks.</li>
+          <li>Co-developed a <a href="https://doi.org/10.1145/3460231.3474608">Reliability Score</a> to identify gaps in offline recommender tests.</li>
         </ul>
         <div class="results" id="search-results">
           <figure class="result" id="jobsdb" data-replay="JobsDB search comparison">
