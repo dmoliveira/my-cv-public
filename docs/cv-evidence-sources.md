@@ -12,12 +12,15 @@ The concise CV highlights team size, time to production, the JobsDB interaction 
 |---|---|---|---|
 | Leadership | Up to 18 people | Total data scientists and ML engineers across three teams | Confirmed by Diego on 2026-08-05 |
 | LLM search | One month | Initial natural-language property search deployment on AWS; later fine-tuning and SageMaker experiments are separate | Deployment confirmed on 2026-08-05; additional context from Diego’s working notes |
-| Personalised search | 14% lift | Overall user interaction in a controlled online experiment for JobsDB Hong Kong | Supplied by Diego in working experience notes |
-| Experimentation | 150+ tests | Online experiments across search, ranking and personalisation at SEEK | Previously published CV |
+| Personalised job search | 14% lift | Overall user interaction in one JobsDB Hong Kong A/B test of personalised job search | Diego’s working notes and clarification on 2026-12-12 |
+| Experimentation | Estimated 150–200 A/B tests | Across search, ranking and recommendations over seven years at SEEK (2017–2024) | Updated estimate from Diego on 2026-12-12 |
 | Agentic AI | First real-time conversational AI for realestate.com.au | Production agent framework and runtime with tool access, guardrails and request/response contracts; memory design, evaluation and vendor comparison | Confirmed by Diego on 2026-08-05 |
 | Recommenders | 9 markets | Seven Asian markets (MY, SG, PH, TH, ID, HK and VN), Australia and New Zealand during Diego’s time at SEEK; gains remain separately qualified | Confirmed by Diego on 2026-08-04 |
 
 Diego confirmed the following self-reported contribution wording on 2026-08-05: Designed and implemented the end-to-end GenAI property-search solution, including evaluation and structured outputs; led its cloud-scale deployment in one month, helping change a search approach established over 25+ years. Designed and implemented the AI agent framework and production agentic runtime for realestate.com.au’s first production, real-time conversational AI—including tool access, guardrails and request/response contracts—and led the design, evaluation and vendor comparison for memory. Led the definition and rollout of AI governance controls across rate limiting, evaluation, monitoring and guardrails; partnered with Security to ensure the penetration test was completed and the solution passed its security checks.
+
+Diego clarified on 2026-12-12 that his REA Group work included strategy for personalised AI agents, connections to property data and tool integrations. The CV illustrates that work through the homeowner assistant, memory provider assessment, and decisions about quality, safety, latency and cost.
+
 ## Agent evaluation and inference
 
 Diego described **Ethos Eval** on 2026-12-12 as an extensible framework he created to evaluate AI agents across scenarios, including model ablations, memory and orchestration. He clarified that teams used scenario evaluations to assess behaviour and safety, decide what to change and verify fixes faster. He estimates this cut weeks from development. No A/B test was run for Ethos Eval. The controlled online experiments at SEEK were separate.
@@ -28,17 +31,30 @@ Diego also reported experience with personalised agents, cloud GPUs, fine-tuning
 
 | Claim | Published wording | Qualification |
 |---|---|---|
-| JobsDB personalised search | 14% lift in overall user interaction | Controlled online experiment in Hong Kong; the chart indexes the original search to 100 and personalised search to 114, not raw counts or percentage points |
+| JobsDB personalised job search | 14% lift in overall user interaction | Controlled online experiment in Hong Kong; the chart indexes the original search to 100 and personalised search to 114, not raw counts or percentage points |
 | Multi-market recommendations | 5–10× gains in a primary recommendation metric; 12× peak in one market | Separate market-specific controlled experiments. The chart shows multiples of baseline (1×), not a result for every market or a confidence interval |
 | Catho recommendations | More than 115% uplift in a primary user engagement metric | Real-time candidate and hirer experience; self-reported |
-| Experimentation scale | 150+ online experiments | Across search, ranking and personalisation decisions |
+| Experimentation scale | Estimated 150–200 A/B tests | Total over Diego’s time at SEEK, not the sample size or number of trials for the JobsDB result |
 
 ## Public technical work
 
 - [AI Observatory](https://github.com/dmoliveira/coding-agent-observability) and its [dashboard documentation](https://github.com/dmoliveira/coding-agent-observability/blob/main/docs/agent-observability.md): self-hosted Langfuse, OpenTelemetry, traces, latency percentiles, token counts and reported costs.
-- [LLM Server](https://github.com/dmoliveira/llm-server): local MLX-LM serving on Apple Silicon. The [catalogue](https://github.com/dmoliveira/llm-server/blob/main/src/llm_server/catalog.py) lists 4-bit models and the [capacity estimator](https://github.com/dmoliveira/llm-server/blob/main/src/llm_server/capacity.py) accounts for weights and KV cache.
+- [LLM Server](https://github.com/dmoliveira/llm-server): local MLX-LM serving on Apple Silicon. The [catalogue](https://github.com/dmoliveira/llm-server/blob/main/src/llm_server/catalog.py) lists 4-bit models. The [capacity estimator](https://github.com/dmoliveira/llm-server/blob/main/src/llm_server/capacity.py) and [multi-service planner](https://github.com/dmoliveira/llm-server/blob/main/src/llm_server/admission.py) account for weights and KV caches.
+- [ailoop](https://github.com/dmoliveira/ailoop): [released Python CLI](https://github.com/dmoliveira/ailoop/releases/tag/v0.2.8) with durable task state, pause/resume controls and replayable history for coding agents.
+- [FS-NER](https://github.com/dmoliveira/FSNER): Java implementation of the named entity recognition research published in the WWW ’13 Companion.
 - [Travel date planner](https://github.com/dmoliveira/adk-travel-agent): independent Google ADK demo with optional MCP tools.
 - [Retrieval-augmented QA lab](https://github.com/dmoliveira/ai-ml-core-notes/blob/main/docs/practice/lab-02-rag.md): RAG evaluation methodology, including retrieval and answer quality. The CV lists this as a skill.
+
+### Selected merged pull requests
+
+Checked the author (`dmoliveira`), merge status and files changed on 2026-12-12.
+
+| Project | Change |
+|---|---|
+| [vLLM #11034](https://github.com/vllm-project/vllm/pull/11034) | README announcement linking to the PyTorch ecosystem news |
+| [XGBoost #669](https://github.com/dmlc/xgboost/pull/669) | Corrected the link to a Julia prediction example in the demo README |
+| [DAIR.AI ML Papers Explained #3](https://github.com/dair-ai/ML-Papers-Explained/pull/3) | Added a link to an existing BERT tutorial in the index |
+| [ColorBrewer.jl #7](https://github.com/JuliaGraphics/ColorBrewer.jl/pull/7) | Changed the palette function’s Julia argument type from `String` to `AbstractString` |
 
 ## Related public coverage
 

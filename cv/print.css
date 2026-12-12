@@ -55,7 +55,7 @@ h3 { font-size: 11pt; margin: 3mm 0 1mm; }
 .positioning, .hero-summary a { font-weight: 700; }
 .proof-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: 1fr .89fr 1.13fr .98fr;
   gap: 3.5mm;
   padding: 0;
   margin-top: 3mm;
@@ -90,7 +90,9 @@ h3 { font-size: 11pt; margin: 3mm 0 1mm; }
 .system-card .metric-line { color: var(--accent); margin-bottom: 1mm; font-weight: 700; font-size: 9pt; }
 .system-card h3, .capability-card h3 { margin-bottom: .5mm; }
 .concise .projects-heading { margin: 3mm 0 1mm; }
-.project-links a, .clean-list a { color: var(--accent); font-weight: 700; }
+.project-links a, .project-note a, .clean-list a { color: var(--accent); font-weight: 700; }
+.project-links a::after, .project-note strong::after { content: " —"; }
+.project-note { font-size: 9.5pt; margin-top: 1.4mm; }
 .clean-list { margin-top: 1mm; }
 .project-links li + li, .clean-list li + li { margin-top: .8mm; }
 .education-row { list-style: none; margin-top: 2.5mm; padding: 0; }
@@ -111,7 +113,7 @@ h3 { font-size: 11pt; margin: 3mm 0 1mm; }
 .detailed .achievement-list li + li, .compact-list li + li { margin-top: 1.1mm; }
 .detailed .capability-grid { font-size: 10pt; }
 .print-page:last-child .compact-list li + li { margin-top: 2.1mm; }
-.print-page:last-child .compact-list a { color: var(--accent); }
+.print-page:last-child a { color: var(--accent); }
 .detailed .career-date { font-size: 9pt; }
 .compact-list + p { margin-top: 1.5mm; }
 
