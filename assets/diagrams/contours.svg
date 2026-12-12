@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 780 500" preserveAspectRatio="none" fill="none">
+  <defs>
+    <linearGradient id="fade">
+      <stop offset="0" stop-color="#087766" stop-opacity="0"/>
+      <stop offset=".22" stop-color="#087766" stop-opacity=".15"/>
+      <stop offset=".58" stop-color="#087766" stop-opacity=".44"/>
+      <stop offset="1" stop-color="#087766" stop-opacity=".6"/>
+    </linearGradient>
+    <path id="line" d="M0 455C211 480 182 93 395 232S640 157 860 68" stroke="url(#fade)" stroke-width=".9"/>
+    <g id="set">
+      <use xlink:href="#line"/>
+      <use xlink:href="#line" transform="translate(5 9) scale(1 .99)"/>
+      <use xlink:href="#line" transform="translate(10 18) scale(1 .98)"/>
+      <use xlink:href="#line" transform="translate(15 27) scale(1 .97)"/>
+      <use xlink:href="#line" transform="translate(20 36) scale(1 .96)"/>
+    </g>
+  </defs>
+  <g transform="translate(-60 -140) rotate(-9 420 250)">
+    <use xlink:href="#set"/>
+    <use xlink:href="#set" transform="translate(25 45) scale(1 .95)"/>
+    <use xlink:href="#set" transform="translate(50 88) scale(1 .90)"/>
+    <use xlink:href="#set" transform="translate(75 129) scale(1 .85)"/>
+    <use xlink:href="#set" transform="translate(100 167) scale(1 .80)"/>
+    <use xlink:href="#set" transform="translate(125 203) scale(1 .75)"/>
+    <use xlink:href="#set" transform="translate(150 237) scale(1 .70)"/>
+    <use xlink:href="#set" transform="translate(175 269) scale(1 .65)"/>
+    <use xlink:href="#set" transform="translate(200 299) scale(1 .60)"/>
+    <use xlink:href="#set" transform="translate(225 327) scale(1 .55)"/>
+  </g>
+</svg>
