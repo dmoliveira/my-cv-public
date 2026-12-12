@@ -412,7 +412,7 @@ h1 span, .second-line { white-space: nowrap; }
 .project-note + .project-note { margin-top: 10px; }
 .project-note a { font-weight: 600; }
 .toolkit-heading { margin: 32px 0 20px; }
-.skills-link { display: none; }
+.skills-link, .example-link { display: none; }
 .capability-card { padding-top: 16px; border-top: 1px solid var(--line); }
 .tools {
   display: block;
@@ -578,6 +578,7 @@ h1 span, .second-line { white-space: nowrap; }
 }
 
 @media (max-width: 365px) {
+  .hero-summary a { white-space: normal; }
   .proof-domain { font-size: .62rem; letter-spacing: .04em; }
   .proof-card { padding-inline: 12px; }
   .hero-top .button { padding-inline: 9px; }

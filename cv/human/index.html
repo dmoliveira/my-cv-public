@@ -138,11 +138,13 @@
     <link rel="preload" as="font" href="../../assets/fonts/dm-sans-latin.woff2" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="../site.css" />
     <link rel="stylesheet" href="profile.css" media="screen" />
+    <link rel="stylesheet" href="ranking.css" media="screen" />
     <link rel="stylesheet" href="skills.css" media="screen" />
     <link rel="stylesheet" href="../results.css" />
     <link rel="stylesheet" href="../print.css" media="print" />
     <script defer src="../site.js"></script>
     <script defer src="../charts.js"></script>
+    <script defer src="ranking.js"></script>
     <script defer src="skills.js"></script>
   </head>
   <body class="concise">
@@ -203,11 +205,11 @@
             <p class="current-role">Senior Engineering Manager <span class="divider">/</span> <span class="second-line">Principal AI</span></p>
             <p class="positioning">AI agents &amp; applied ML research <span class="divider">·</span> <span class="second-line">Search, recommendations &amp; personalisation</span></p>
             <p class="hero-summary">
-              At REA Group, I led three teams and designed <a href="#personalised-agents">realAssist</a>,
-              an AI agent that explains home valuations. At SEEK, I rebuilt personalised job search
-              and co-authored <a href="#recognition">ACM RecSys research</a> on fairness.
-              I created <a href="#ethos-eval">Ethos Eval</a>, which helped teams verify fixes faster and cut
-              weeks from AI agent development.
+              I led three teams at REA Group and designed <a href="#personalised-agents">realAssist</a>,
+              an AI agent that explains home valuations. I created <a href="#ethos-eval">Ethos Eval</a>
+              so teams could verify fixes faster, cutting weeks from AI agent development.
+              At SEEK, I rebuilt <a href="#reranking">personalised job search</a> and co-authored
+              <a href="#recognition">ACM RecSys research</a> on fairness.
             </p>
           </div>
           <div class="cta-row" role="group" aria-label="Contact and profiles">
@@ -307,7 +309,7 @@
                   <img class="company-mark" src="../../assets/logos/rea-group.svg" alt="" />
                   <span class="company-name">REA Group<span class="sr-only"> (opens in a new tab)</span></span>
                 </a>
-                <p class="date"><time datetime="2024-04">Apr 2024</time> — Present</p>
+                <p class="date"><time datetime="2025-07">Jul 2025</time> — Present</p>
                 <p class="location">Melbourne, Australia</p>
                 <figure class="scope-chart" data-replay="team size">
                   <figcaption><strong>3 teams</strong>Up to 18 data scientists and ML engineers</figcaption>
@@ -401,10 +403,10 @@
                 Progressed from Data Scientist to manager. Built and led a <strong>global team of about 10 data scientists</strong>.
               </li>
               <li>
-                Rebuilt <strong>personalised job search</strong> at JobsDB, reranking results based on each candidate’s recent activity.
+                Rebuilt <strong>personalised job search</strong> at JobsDB with Solr. Reranked jobs using each candidate’s recent activity.
               </li>
               <li>
-                Ran an estimated <strong>150–200 A/B tests</strong> at SEEK to guide changes to search, ranking and recommendations.
+                Ran an estimated <strong>150–200 A/B tests</strong>. Analysed results by market and user segment in Databricks.
               </li>
               <li>
                 Unified job recommendations across <strong>Australia, New Zealand and seven Asian markets</strong>.
@@ -429,7 +431,7 @@
                   <span>Original</span><b>100</b>
                   <span>Personalised</span><b>114</b>
                 </div>
-                <p>Interaction index · original = 100</p>
+                <p>Interaction index · original = 100 <a class="example-link" href="https://dmoliveira.github.io/my-cv-public/cv/human/#reranking">Try the ranking demo</a></p>
               </figure>
               <figure class="result" id="recommendations" data-replay="recommendation gains">
                 <figcaption>
@@ -443,6 +445,50 @@
                 <p>1× baseline · 12× peak in one market</p>
               </figure>
             </div>
+            <details class="rank-demo print-secondary" id="reranking">
+              <summary>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M3 5h3c6 0 6 14 12 14h3m-3-3 3 3-3 3M3 19h3c2 0 3.4-1.7 4.5-4m3-6C14.6 6.7 16 5 18 5h3m-3-3 3 3-3 3"/>
+                </svg>
+                <span>How personalised job ranking works</span>
+              </summary>
+              <p class="rank-fallback">At JobsDB, I used Solr to find jobs matching a query, then reordered those results using the candidate’s recent activity. Two people who search for the same job can see different roles first.</p>
+              <div class="rank-body" hidden>
+                <p>Choose what a candidate viewed before searching for <strong>“machine learning engineer”</strong>. The jobs and scores are illustrative.</p>
+                <div class="rank-controls">
+                  <fieldset>
+                    <legend>Last role viewed</legend>
+                    <label><input class="sr-only" type="radio" name="interest" value="agents" checked />AI agents</label>
+                    <label><input class="sr-only" type="radio" name="interest" value="search" />Search</label>
+                    <label><input class="sr-only" type="radio" name="interest" value="platforms" />ML platforms</label>
+                  </fieldset>
+                  <div class="rank-weight">
+                    <label for="weight">Weight on recent activity</label>
+                    <output for="weight" aria-hidden="true"></output>
+                    <input id="weight" type="range" min="0" max="100" step="5" value="35" />
+                  </div>
+                </div>
+                <div class="rank-view">
+                  <span class="metric-line" id="original-rank">Start<span class="sr-only">: order by search relevance</span></span>
+                  <span class="metric-line" id="new-rank">Reranked jobs</span>
+                  <span class="metric-line" aria-hidden="true">Score</span>
+                  <ol class="query-order" aria-labelledby="original-rank">
+                    <li data-score="96" data-skills="Python,PyTorch,CUDA"><span>ML Engineer</span></li>
+                    <li data-score="90" data-skills="Python,GPUs,Serving" data-interest="platforms"><span>Platform Engineer</span></li>
+                    <li data-score="84" data-skills="Python,Retrieval,Solr" data-interest="search"><span>Search Engineer</span></li>
+                    <li data-score="78" data-skills="LLMs,Retrieval,Tools" data-interest="agents"><span>AI Agent Engineer</span></li>
+                  </ol>
+                  <svg viewBox="0 0 100 400" preserveAspectRatio="none" aria-hidden="true"></svg>
+                  <ol class="new-order" aria-labelledby="new-rank"></ol>
+                </div>
+                <p class="rank-insight" role="status"></p>
+                <details class="rank-method">
+                  <summary>How the score is calculated</summary>
+                  <p>This example blends two scores out of 100. Search scores start at 96, 90, 84 and 78. The activity score is the percentage of skills shared with the last role viewed. Ties keep the original order.</p>
+                  <p class="rank-formula"></p>
+                </details>
+              </div>
+            </details>
           </article>
 
           <article class="experience-card">
@@ -484,11 +530,11 @@
         </div>
 
         <article class="framework" id="ethos-eval">
-          <h3>Ethos Eval <span>AI agent evaluation framework</span></h3>
+          <h3>Ethos Eval <span>AI agent evaluation framework</span> <a class="example-link" href="https://dmoliveira.github.io/my-cv-public/cv/human/#ethos-eval">Try a scenario</a></h3>
           <p>
-            I built Ethos Eval so teams could run model ablations and compare memory and orchestration strategies
-            on the same scenarios. Teams could add scenarios, check how changes affected behaviour and safety,
-            and rerun failing cases to verify fixes faster. This cut <strong>weeks from development</strong>.
+            I built Ethos Eval to run model ablations and compare memory and orchestration strategies
+            on the same scenarios. Teams could add their own cases and rerun failed behaviour and safety checks.
+            This helped them verify fixes faster and cut <strong>weeks from development</strong>.
           </p>
           <div class="scenario print-secondary" hidden>
             <div class="scenario-input">

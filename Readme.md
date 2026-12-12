@@ -25,7 +25,7 @@ I created **Ethos Eval** to help teams decide which agent changes to ship. We ra
 
 ### Senior Engineering Manager / Principal AI · [REA Group](https://www.rea-group.com/about-us/about-rea-group/)
 
-Melbourne, Australia · April 2024 — Present
+Melbourne, Australia · July 2025 — Present
 
 Previously Senior Tech Lead, Machine Learning (April 2024 – July 2025).
 
@@ -50,6 +50,8 @@ Melbourne, Australia · March 2017 — April 2024
 - Built hybrid recommenders with Spark, distributed training, collaborative filtering and XGBoost ranking. Replaced an error-prone email batch process with event-driven pipelines.
 - Evaluated relevance offline and load-tested recommendations against a response target of about 500 ms.
 - Co-developed a Reliability Score to help teams prioritise fixes to offline recommender tests. Studied how gaps in candidate activity data can introduce bias in job recommendations.
+
+[Try the personalised job ranking demo](https://dmoliveira.github.io/my-cv-public/cv/human/#reranking): keep the search query fixed, change the candidate’s interests and see how four fictional jobs change rank.
 
 ### Lead Data Scientist · [Catho](https://www.catho.com.br/ajuda/candidatos/sobre-a-catho/institucional/498/)
 
