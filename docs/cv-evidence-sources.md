@@ -21,6 +21,8 @@ Diego confirmed the following self-reported contribution wording on 2026-08-05: 
 
 Diego clarified on 2026-12-12 that his REA Group work included strategy for personalised AI agents, connections to property data and tool integrations. The CV illustrates that work through the homeowner assistant, memory provider assessment, and decisions about quality, safety, latency and cost.
 
+The [LinkedIn experience capture](../assets/images/2025-12-LinkedIn-Experiences.png) records Senior Tech Lead, Machine Learning (April 2024 – July 2025), followed by Senior Engineering Manager / Principal AI (July 2025 onwards). The recruiter CVs show the full REA tenure alongside the earlier role. The ATS CV dates both roles individually.
+
 ## Agent evaluation and inference
 
 Diego described **Ethos Eval** on 2026-12-12 as an extensible framework he created to evaluate AI agents across scenarios, including model ablations, memory and orchestration. He clarified that teams used scenario evaluations to assess behaviour and safety, decide what to change and verify fixes faster. He estimates this cut weeks from development. No A/B test was run for Ethos Eval. The controlled online experiments at SEEK were separate.
@@ -35,6 +37,7 @@ Diego also reported experience with personalised agents, cloud GPUs, fine-tuning
 | Multi-market recommendations | 5–10× gains in a primary recommendation metric; 12× peak in one market | Separate market-specific controlled experiments. The chart shows multiples of baseline (1×), not a result for every market or a confidence interval |
 | Catho recommendations | More than 115% uplift in a primary user engagement metric | Real-time candidate and hirer experience; self-reported |
 | Experimentation scale | Estimated 150–200 A/B tests | Total over Diego’s time at SEEK, not the sample size or number of trials for the JobsDB result |
+| SEEK Asia ranking | Over 100,000 features in 250 ms | Diego’s [2018 JuliaCon programme summary](https://juliacon.org/2018/talks.html#:~:text=Diego%20Marinho%20de%20Oliveira) describes feature processing for one example. The separate 500 ms figure refers to a service load-test target. Neither is a reported production percentile. |
 
 ## Public technical work
 
@@ -44,6 +47,21 @@ Diego also reported experience with personalised agents, cloud GPUs, fine-tuning
 - [FS-NER](https://github.com/dmoliveira/FSNER): Java implementation of the named entity recognition research published in the WWW ’13 Companion.
 - [Travel date planner](https://github.com/dmoliveira/adk-travel-agent): independent Google ADK demo with optional MCP tools.
 - [Retrieval-augmented QA lab](https://github.com/dmoliveira/ai-ml-core-notes/blob/main/docs/practice/lab-02-rag.md): RAG evaluation methodology, including retrieval and answer quality. The CV lists this as a skill.
+
+### Skills map and toolkit
+
+Each point represents a project, and a line means that project illustrates the selected skill. The positions and rotation are layout choices. Numbered markers identify the examples in the adjacent list. The map does not score proficiency, estimate similarity or count years of experience.
+
+The [saved LinkedIn skills page](../assets/images/2025-12-Linkedin-Skills.png) includes statistical modelling, information retrieval, natural language processing, recommender systems, Python, R, Java, Scala, Julia, Spark and scikit-learn. The experience capture and career notes describe the use of Spark, Redis, Docker, AWS, Terraform, Buildkite, Solr and XGBoost at SEEK. Additional project sources checked on 2026-12-12:
+
+| Project | Evidence for tools and methods |
+|---|---|
+| AI Observatory | [Evaluation code](https://github.com/dmoliveira/coding-agent-observability/blob/main/scripts/integrations/agent_evaluate.py) and [agreement summaries](https://github.com/dmoliveira/coding-agent-observability/blob/main/scripts/integrations/judgment_calibration.py) compare LM Studio model judgements against reference labels on synthetic cases. This is separate from Ethos Eval. |
+| LLM Server | [API](https://github.com/dmoliveira/llm-server/blob/main/src/llm_server/api.py) uses FastAPI and Pydantic; [dependencies](https://github.com/dmoliveira/llm-server/blob/main/pyproject.toml) include MLX-LM. |
+| Neighbourhood assistant | [Streamlit prototype](https://github.com/dmoliveira/neighbourhood_assistant_hack/blob/main/app.py) uses pandas, txtai and MiniLM embeddings to match preferences to neighbourhoods and listings. |
+| Travel date planner | [Agent definition](https://github.com/dmoliveira/adk-travel-agent/blob/main/app/agent.py) combines Google ADK, date calculations, web search and optional MCP tools. |
+| Coding tools | [ailoop state management](https://github.com/dmoliveira/ailoop/blob/main/src/ailoop/state.py) uses Python. The [image CLI](https://github.com/dmoliveira/codex-image-cli/blob/main/src/api.rs) uses Rust. |
+| Machine learning | [PyTorch example](https://github.com/dmoliveira/pytorch-tome/blob/main/train_nn.py) includes training, evaluation and early stopping. |
 
 ### Selected merged pull requests
 
@@ -58,7 +76,15 @@ Checked the author (`dmoliveira`), merge status and files changed on 2026-12-12.
 
 ## Related public coverage
 
-[Mediaweek coverage of realestate.com.au’s OpenAI-powered realAssist](https://www.mediaweek.com.au/rea-group-unveils-openai-powered-realassist/) and [REA’s AI Search guide](https://help.realestate.com.au/hc/en-us/articles/55860282166937-How-AI-Search-works-on-realestate-com-au) provide product context. The questions in the project cards illustrate how the products work. They are not quotes from customer logs.
+[Diego’s December 2025 launch post](https://www.linkedin.com/posts/dmztheone_rea-group-unveils-openai-powered-realassist-activity-7401930489135075328-ECX4) describes his design and engineering leadership for realAssist and his work on the original natural-language search solution. It credits the wider teams that delivered and scaled both products.
+
+[Mediaweek’s launch coverage](https://www.mediaweek.com.au/rea-group-unveils-openai-powered-realassist/) names OpenAI-powered realAssist and distinguishes the search pilot from its subsequent rollout. [REA’s product announcement](https://www.rea-group.com/about-us/news-and-insights/media-releases/ai-assistant-supporting-the-australian-property-journey-as-realestate-com-au-launches-nextgen-now-showcase/) and [AI Search guide](https://help.realestate.com.au/hc/en-us/articles/55860282166937-How-AI-Search-works-on-realestate-com-au) describe the search feature. The example questions in the CV are illustrative, not customer logs.
+
+## Technical talks
+
+- **GDG Melbourne, 29 October 2025.** [Organiser programme](https://gdg.community.dev/events/details/google-gdg-melbourne-presents-gdg-melbourne-oct-meetup/) and [21-minute recording](https://www.youtube.com/watch?v=1HZv7SJI48w) credit Diego Marinho, Senior Engineering Manager at REA Group, for “Fine-tuning LLMs for Query Understanding with Vertex AI”. The Vertex AI training approach, SageMaker model trials and initial AWS deployment are distinct claims.
+- **Monash DeepNeuron, 28 February 2025.** The [Immersion Day recap](https://deepneuron.org/blogs/mdn-x-rea-immersion-day-bridging-industry-and-education) names Danni Garcia and Diego Marinho as joint session leads for postgraduate AI students.
+- **JuliaCon 2018.** [Diego’s conference abstract](https://juliacon.org/2018/talks_workshops/90/index.html) describes the SEEK Asia homepage service, retrieval, learning to rank, Genie, XGBoost and AWS deployment. The CV cites the abstract, without asserting a recorded presentation.
 
 ## Company context
 
@@ -88,11 +114,11 @@ New figures supplied in private working notes are not published until Diego conf
 
 | Candidate claim | Confirmation required | Public status |
 |---|---|---|
-| Approximately 25% increase in homepage recommendation clicks | Metric definition, experiment duration, release year and disclosure permission | Pending; omitted |
-| 10% prediction precision improvement and 50% fewer unclassified users | Absolute vs relative change, evaluation population and disclosure permission | Pending; omitted |
-| Natural-language search released to 5% of traffic | Traffic definition, release timing and disclosure permission | Pending; omitted |
-| More than 20 million recommendation emails per day | Typical vs peak volume, covered markets and disclosure permission | Pending; omitted |
-| 20–50% increase in visits on peak days | Metric definition, markets, attribution and disclosure permission | Pending; omitted |
+| Homepage recommendation clicks | Metric definition, experiment duration, release year and disclosure permission | Pending; omitted |
+| Prediction precision and share of unclassified users | Absolute vs relative change, evaluation population and disclosure permission | Pending; omitted |
+| Natural-language search pilot traffic share | Traffic definition, release timing and disclosure permission | Pending; omitted |
+| Daily recommendation email volume | Typical vs peak volume, covered markets and disclosure permission | Pending; omitted |
+| Peak-day visit growth | Metric definition, markets, attribution and disclosure permission | Pending; omitted |
 
 The working experience notes are a private input and are not a tracked or published site artifact.
 
@@ -119,7 +145,7 @@ These descriptions connect the career journey without adding unverified business
 | 2010 | Applying neural networks to determine the socio-environmental factors responsible for potable water consumption | <https://doi.org/10.1109/ICSMC.2010.5641731> |
 | 2009 | The usage of Artificial Neural Networks in the classification and forecast of potable water consumption | <https://doi.org/10.1109/IJCNN.2009.5178914> |
 
-The explanations of recommender fairness and the offline reliability score are based on the [RecSys 2022 abstract](https://dl.acm.org/doi/10.1145/3523227.3547404) and [RecSys 2021 text](https://dl.acm.org/doi/fullHtml/10.1145/3460231.3474608). The human-readable CV highlights three publications on screen and two in the concise PDF; the ATS version retains all five.
+The [RecSys 2022 session](https://recsys.acm.org/recsys22/session-4/) describes the risk of bias when activity levels differ across groups. The [RecSys 2021 text](https://dl.acm.org/doi/fullHtml/10.1145/3460231.3474608) defines a 0–1 Reliability Score for the offline evaluation process, not model accuracy. The [original FS-NER paper](https://archives.iw3c2.org/www2013/companion/p597.pdf) lists Diego first, describes five filters and seven entity types, and reports faster runtime with similar recognition performance (sections 5.4 and 6). The human-readable CV highlights three publications on screen and two in the concise PDF; the ATS version retains all five.
 
 ## Education
 
@@ -128,7 +154,7 @@ The explanations of recommender fairness and the offline reliability score are b
 
 ## Awards
 
-Award text remains unlinked. No public organizer result was found that names Diego for the listed REA, Databricks, SEEK or PUC Minas awards. An organizer homepage or event description would provide context, not proof of the result.
+The [LinkedIn awards capture](../assets/images/2025-12-Honors-Awards.png) describes a multimodal accessibility prototype with user testing at REA Hackdays and an LLM recommendation assistant using learning to rank at the Databricks Gen-AI Australia Cup. Awards are self-reported. No public organiser result was found that names Diego for the listed REA, Databricks, SEEK or PUC Minas awards.
 
 ## Visual-policy decision
 

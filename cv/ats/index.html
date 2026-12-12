@@ -6,7 +6,7 @@
     <title>Diego Marinho de Oliveira | AI/ML Engineering &amp; Applied Research — ATS CV</title>
     <meta
       name="description"
-        content="Single-column CV for Diego Marinho de Oliveira. AI strategy, personalised AI agents, personalised job search, recommendations, research and open source."
+      content="Single-column CV for Diego Marinho de Oliveira. AI strategy, realAssist, personalised job search, recommendations, applied research and open source."
     />
     <meta name="robots" content="noindex,follow" />
     <meta name="theme-color" content="#ffffff" />
@@ -65,8 +65,8 @@
         <h2 id="summary-title">Professional Summary</h2>
         <p>
           AI/ML engineering leader with <strong>10+ years</strong> in search, recommendations and personalisation.
-          Managed <strong>up to 18 people across three teams</strong> at REA Group and helped shape its strategy for
-          personalised AI agents. Co-authored ACM RecSys research on evaluation and bias at SEEK.
+          Led <strong>up to 18 people across three teams</strong> at REA Group and designed realAssist, an AI agent for homeowners.
+          Co-authored ACM RecSys research on recommender evaluation and fairness at SEEK.
         </p>
         <p>
           <strong>Created Ethos Eval</strong>, an extensible AI agent evaluation framework that helped teams
@@ -80,15 +80,16 @@
 
         <article>
           <h3>Senior Engineering Manager / Principal AI — <a href="https://www.rea-group.com/about-us/about-rea-group/">REA Group</a></h3>
-          <p class="role-meta">Melbourne, Australia · April 2024 — Present</p>
+          <p class="role-meta">Melbourne, Australia · July 2025 — Present</p>
+          <p>Previously Senior Tech Lead, Machine Learning · April 2024 — July 2025</p>
           <ul>
-            <li>Built and led three data science and ML engineering teams. Set roadmaps and quarterly OKRs with Product, and mentored engineers through design reviews and pair programming.</li>
-            <li>Shaped the strategy for <strong>personalised AI agents</strong>, prioritising tool integrations, comparing long-term memory providers and defining quality and safety checks for release.</li>
-            <li>Built the <strong>agent framework and runtime</strong> for realestate.com.au’s first real-time AI assistant. Connected it to property data through tool calls and APIs, with streaming responses and guardrails.</li>
-            <li>Built natural-language property search using structured outputs from large language models (LLMs). Created the evaluation dataset and led deployment to AWS in <strong>one month</strong>.</li>
-            <li>Developed an LLM fine-tuning and evaluation framework to lower inference costs. Led ML engineers testing a fine-tuned model on Amazon SageMaker.</li>
-            <li>Kept responses within <strong>1–2 second service targets</strong> while managing inference costs with prompt caching and token-level accounting. Monitored time to first token, throughput and latency.</li>
-            <li>Introduced offline agent evaluations for quality and safety, live hallucination monitoring, tracing, audit logs and rate limits. Partnered with Security to pass penetration testing.</li>
+            <li>Built three data science and ML engineering teams. Set roadmaps and quarterly OKRs with Product and mentored engineers through design reviews and pair programming.</li>
+            <li>Led engineering for <a href="https://www.linkedin.com/posts/dmztheone_rea-group-unveils-openai-powered-realassist-activity-7401930489135075328-ECX4"><strong>realAssist</strong></a>, realestate.com.au’s first real-time AI assistant. Built the agent framework and runtime, connecting property data through APIs and tool calls.</li>
+            <li>Shaped REA Group’s strategy for <strong>personalised AI agents</strong>. Prioritised tool integrations, evaluated long-term memory providers and defined quality and safety checks for release.</li>
+            <li>Met <strong>1–2 second response targets</strong> for realAssist. Cached prompts and tracked per-token inference costs, time to first token, throughput and end-to-end latency.</li>
+            <li>Implemented offline agent evaluation, guardrails, live hallucination monitoring, tracing, audit logs and rate limits. Partnered with Security to pass penetration testing.</li>
+            <li>Built AI Search to convert natural-language requests into property filters using large language models (LLMs). Led the first AWS deployment in <strong>one month</strong>.</li>
+            <li>Built the test dataset and evaluated lower-cost, fine-tuned models on Amazon SageMaker.</li>
             <li>Designed real-time multimodal inference to extract <strong>45+ property attributes</strong> from photos and listing text. Led data labelling, transformer training, evaluation and serving.</li>
             <li>Rebuilt homepage recommendations using matrix factorisation and sliding training windows. Led the replacement of buyer and renter models using Google Cloud Vertex AI.</li>
           </ul>
@@ -98,12 +99,13 @@
           <h3>AI / Data Scientist Manager — <a href="https://au.seek.com/about">SEEK</a></h3>
           <p class="role-meta">Melbourne, Australia · March 2017 — April 2024</p>
           <ul>
-            <li>Advanced from Data Scientist to Senior Data Scientist and then manager. Built and led a global team of about 10 data scientists and hired across multiple AI teams.</li>
+            <li>Advanced from Data Scientist to manager, building a global team of about 10 data scientists.</li>
             <li>Rebuilt personalised job search at JobsDB with Solr, query expansion and reranking based on candidate activity. A Hong Kong A/B test showed a <strong>14% lift in overall user interaction</strong>.</li>
-            <li>Ran an estimated <strong>150–200 A/B tests</strong> over seven years at SEEK to guide changes to job search, ranking and recommendations. Load-tested recommendations against a response target of about 500 ms.</li>
+            <li>Ran an estimated <strong>150–200 A/B tests</strong> over seven years at SEEK across search, ranking and recommendations.</li>
             <li>Unified homepage, email and push recommendations for millions of users across Australia, New Zealand and seven Asian markets. Market-specific tests showed <strong>5–10× gains in a primary recommendation metric</strong>, peaking at 12× in one market.</li>
-            <li>Built hybrid retrieval and ranking with Spark, XGBoost and collaborative filtering. Replaced a fragile batch process for email recommendations with event-driven pipelines.</li>
-            <li>Co-developed a framework and reliability score for offline recommender evaluation. Studied how differences in candidate activity can introduce bias in job recommendations.</li>
+            <li>Built a Julia and XGBoost ranking service for the SEEK Asia homepage. The <a href="https://juliacon.org/2018/talks.html#:~:text=Diego%20Marinho%20de%20Oliveira">JuliaCon example</a> processed <strong>over 100,000 features in 250 ms</strong>.</li>
+            <li>Built event-driven email recommendations with Spark features and collaborative filtering.</li>
+            <li>Co-developed a Reliability Score for offline recommender tests and studied bias in job recommendations.</li>
           </ul>
         </article>
 
@@ -129,22 +131,22 @@
 
       <section aria-labelledby="skills-title">
         <h2 id="skills-title">Technical &amp; Leadership Skills</h2>
-        <p><strong>AI leadership:</strong> technical strategy, organisational design, hiring, mentoring, product roadmaps, OKRs, AI governance and cross-functional delivery with Product, Design, Security and Legal.</p>
-        <p><strong>Generative AI and agents:</strong> personalised AI agents, LLM orchestration, context management, long-term memory, tool calling, API integrations, structured outputs, guardrails and fine-tuning.</p>
-        <p><strong>Inference and evaluation:</strong> GPU inference, quantised models, prompt caching, latency and cost optimisation, retrieval-augmented generation (RAG) evaluation, A/B testing and observability.</p>
+        <p><strong>AI leadership:</strong> technical strategy, team design, hiring, mentoring, roadmaps, OKRs and AI governance.</p>
+        <p><strong>Generative AI and agents:</strong> LLM orchestration, context management, long-term memory, tool calling, API integrations, structured outputs, guardrails, fine-tuning, Google ADK and Model Context Protocol (MCP).</p>
+        <p><strong>Inference and evaluation:</strong> GPU inference, quantisation, prompt caching, latency and cost optimisation, retrieval-augmented generation (RAG) evaluation, A/B testing, OpenTelemetry and Langfuse.</p>
         <p><strong>Search, recommendations and personalisation:</strong> information retrieval, embeddings, hybrid and semantic search, learning to rank, reranking, sequential recommenders, Precision@K, Recall@K and mean average precision.</p>
-        <p><strong>ML engineering:</strong> Python, SQL, Scala, Java, Go, PyTorch, TensorFlow, scikit-learn, XGBoost, transformers, multimodal models, computer vision and distributed training.</p>
+        <p><strong>ML engineering:</strong> Python, SQL, Julia, Scala, Java, R, Rust, FastAPI, pandas, PyTorch, TensorFlow, scikit-learn, XGBoost, transformers, NLP, computer vision and distributed training.</p>
         <p><strong>Cloud and MLOps:</strong> AWS, SageMaker, Google Cloud (GCP), Vertex AI, BigQuery, Docker, Kubernetes, Terraform, CI/CD, Spark, Databricks, Solr, OpenSearch, Redis and vector databases.</p>
       </section>
 
       <section aria-labelledby="projects-title">
         <h2 id="projects-title">Independent AI Projects &amp; Open Source</h2>
         <ul>
-          <li><a href="https://github.com/dmoliveira/coding-agent-observability"><strong>AI Observatory</strong></a> — Built self-hosted tracing for coding agents with OpenTelemetry and Langfuse. Dashboards show tool calls, p95 latency, token usage and reported model costs.</li>
-          <li><a href="https://github.com/dmoliveira/llm-server"><strong>LLM Server</strong></a> — Built a Python service to manage 4-bit quantised models on Apple Silicon with MLX-LM, including memory estimates for model weights and the KV cache.</li>
-          <li><a href="https://github.com/dmoliveira/ailoop"><strong>ailoop</strong></a> — Released a Python CLI for repeatable coding agent tasks with saved progress, pause and resume controls and replayable run history.</li>
-          <li><a href="https://github.com/dmoliveira/adk-travel-agent"><strong>Travel date planner</strong></a> — Developed a Google ADK demo combining date calculations, web search and optional Model Context Protocol (MCP) tools.</li>
-          <li><strong>Merged contributions:</strong> Documentation updates to <a href="https://github.com/vllm-project/vllm/pull/11034">vLLM</a>, <a href="https://github.com/dmlc/xgboost/pull/669">XGBoost</a> and <a href="https://github.com/dair-ai/ML-Papers-Explained/pull/3">ML Papers Explained</a>, and a Julia string compatibility fix in <a href="https://github.com/JuliaGraphics/ColorBrewer.jl/pull/7">ColorBrewer.jl</a>.</li>
+          <li><a href="https://github.com/dmoliveira/coding-agent-observability"><strong>AI Observatory</strong></a> — Traced tool calls, p95 latency, token use and reported costs for coding agents.</li>
+          <li><a href="https://github.com/dmoliveira/llm-server"><strong>LLM Server</strong></a> — Built a FastAPI service to run 4-bit models on Apple Silicon and estimate KV cache memory.</li>
+          <li><a href="https://github.com/dmoliveira/ailoop"><strong>ailoop</strong></a> — Released a Python CLI to pause, resume and replay coding agent tasks.</li>
+          <li><a href="https://github.com/dmoliveira/adk-travel-agent"><strong>Travel date planner</strong></a> — Combined date calculations, web search and optional MCP tools in a Google ADK agent.</li>
+          <li><strong>Merged contributions:</strong> <a href="https://github.com/vllm-project/vllm/pull/11034">vLLM</a>, <a href="https://github.com/dmlc/xgboost/pull/669">XGBoost</a> and <a href="https://github.com/dair-ai/ML-Papers-Explained/pull/3">ML Papers Explained</a> docs; Julia compatibility fix in <a href="https://github.com/JuliaGraphics/ColorBrewer.jl/pull/7">ColorBrewer.jl</a>.</li>
         </ul>
       </section>
 
@@ -153,9 +155,18 @@
         <ul>
           <li><a href="https://doi.org/10.1145/3523227.3547404">Imbalanced Data Sparsity as a Source of Unfair Bias in Collaborative Filtering</a> (RecSys 2022).</li>
           <li><a href="https://doi.org/10.1145/3460231.3474608">Offline Evaluation Standards for Recommender Systems</a> (RecSys 2021).</li>
-          <li><a href="https://doi.org/10.1145/2487788.2488003">FS-NER: a lightweight filter-stream approach to named entity recognition on twitter data</a> (WWW ’13 Companion).</li>
+          <li><a href="https://doi.org/10.1145/2487788.2488003">FS-NER: A Lightweight Filter-Stream Approach to Named Entity Recognition on Twitter Data</a> (WWW ’13 Companion, first author).</li>
           <li><a href="https://doi.org/10.1109/ICSMC.2010.5641731">Applying neural networks to determine the socio-environmental factors responsible for potable water consumption</a> (SMC 2010).</li>
           <li><a href="https://doi.org/10.1109/IJCNN.2009.5178914">The usage of Artificial Neural Networks in the classification and forecast of potable water consumption</a> (IJCNN 2009).</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="talks-title">
+        <h2 id="talks-title">Technical Talks</h2>
+        <ul>
+          <li>GDG Melbourne (2025) — <a href="https://www.youtube.com/watch?v=1HZv7SJI48w">Fine-tuning LLMs for Query Understanding with Vertex AI</a>.</li>
+          <li>Monash DeepNeuron (2025) — Co-led a <a href="https://deepneuron.org/blogs/mdn-x-rea-immersion-day-bridging-industry-and-education">session on AI at REA Group</a> for postgraduate students.</li>
+          <li>JuliaCon (2018) — <a href="https://juliacon.org/2018/talks_workshops/90/index.html">Real-time job recommendations with Julia</a> (conference abstract).</li>
         </ul>
       </section>
 
@@ -168,18 +179,14 @@
       </section>
 
       <section aria-labelledby="awards-title">
-        <h2 id="awards-title">Awards</h2>
+        <h2 id="awards-title">Awards &amp; Languages</h2>
         <ul>
-          <li>Winner, REA Hackdays — Hack it Forward Award for Community, Social &amp; Environmental Good (2024).</li>
+          <li>Winner, REA Hackdays — Hack it Forward (2024), multimodal AI for accessible property listings.</li>
           <li>Top performer, Databricks Gen-AI Australia Cup (2023).</li>
           <li>Winner, SEEK International Volponi Award (2017).</li>
           <li>Student Medal for Excellence, B.Sc. Computer Science (2009).</li>
         </ul>
-      </section>
-
-      <section aria-labelledby="languages-title">
-        <h2 id="languages-title">Languages</h2>
-        <p>English (fluent), Portuguese (native), Spanish (basic).</p>
+        <p id="languages-title"><strong>Languages:</strong> English (fluent), Portuguese (native), Spanish (basic).</p>
       </section>
     </main>
     <footer class="wrap">

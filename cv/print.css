@@ -6,8 +6,8 @@ body {
 }
 
 .site-nav, .skip-link, footer, .cta-row, .closing-cta, picture, .portrait, .icon,
-.sr-only, .external-mark, .company-mark, .print-secondary, .section-summary,
-.career-detail, .system-source, .scope-chart, .detailed .eyebrow, .ats .eyebrow { display: none; }
+.sr-only, .company-mark, .print-secondary, .section-summary,
+.career-detail, .scope-chart, .detailed .eyebrow, .ats .eyebrow { display: none; }
 .print-contact[hidden] { display: block !important; }
 ul { padding-left: 4.5mm; }
 li { break-inside: avoid; }
@@ -53,6 +53,7 @@ h3 { font-size: 11pt; margin: 3mm 0 1mm; }
 }
 .eyebrow { margin-bottom: 1.5mm; }
 .positioning, .hero-summary a { font-weight: 700; }
+.hero-summary a { white-space: nowrap; }
 .proof-grid {
   display: grid;
   grid-template-columns: 1fr .89fr 1.13fr .98fr;
@@ -66,7 +67,7 @@ h3 { font-size: 11pt; margin: 3mm 0 1mm; }
 .proof-context { display: block; font-size: 9pt; }
 .concise h2 { margin: 4mm 0 2mm; }
 .concise h3 { margin: 0; }
-.experience-card, .early-career, .system-card, .capability-card, .compact-card, .education-item {
+.experience-card, .early-career, .system-card, .capability-card, .compact-card {
   padding-top: 1.8mm;
   border-top: .25mm solid #bbc9c5;
   break-inside: avoid;
@@ -76,7 +77,8 @@ h3 { font-size: 11pt; margin: 3mm 0 1mm; }
 .employer { display: flex; align-items: baseline; font-size: 9.5pt; }
 .company-lockup { font-weight: 700; color: var(--accent); }
 .employer .date { position: absolute; top: 0; right: 0; }
-.location::before, .location span::before { content: " · "; white-space: pre; }
+.location::before { content: " · "; white-space: pre; }
+.progression { font-size: 9pt; color: var(--muted); margin-bottom: 1mm; }
 .achievement-list li + li { margin-top: .6mm; }
 .early-career { font-size: 9pt; }
 .early-career > strong { font-size: 11pt; }
@@ -84,19 +86,29 @@ h3 { font-size: 11pt; margin: 3mm 0 1mm; }
 .career-journey li { margin-top: .7mm; }
 #systems, .ats #earlier-career, .print-page + .print-page { break-before: page; }
 #systems h2, #earlier-career h3, .print-page > h2:first-child { margin-top: 0; }
+.concise #capabilities .section-heading, .detailed #skills {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+.skills-link { font: bold 9pt Arial, sans-serif; letter-spacing: normal; color: var(--accent); }
 .concise .framework { margin-bottom: 3mm; }
 .framework h3 span::before { content: "· "; }
 .concise :is(.card-grid, .project-links, .capability-grid, .recognition-grid, .languages) { font-size: 9.6pt; }
 .system-card .metric-line { color: var(--accent); margin-bottom: 1mm; font-weight: 700; font-size: 9pt; }
 .system-card h3, .capability-card h3 { margin-bottom: .5mm; }
 .concise .projects-heading { margin: 3mm 0 1mm; }
-.project-links a, .project-note a, .clean-list a { color: var(--accent); font-weight: 700; }
+.project-links a, .project-note a, .work-list a, .recording strong { color: var(--accent); font-weight: 700; }
+.concise .achievement-list a strong, .system-card a, .detailed .achievement-list a { color: var(--accent); }
 .project-links a::after, .project-note strong::after { content: " —"; }
 .project-note { font-size: 9.5pt; margin-top: 1.4mm; }
 .clean-list { margin-top: 1mm; }
 .project-links li + li, .clean-list li + li { margin-top: .8mm; }
-.education-row { list-style: none; margin-top: 2.5mm; padding: 0; }
-.education-item > span { display: block; font-size: 9pt; }
+.education-row { margin-top: 2mm; font-size: 9.4pt; }
+.degrees, .work-list { list-style: none; padding: 0; margin-top: 1mm; }
+.work-list li + li, .degrees li + li { margin-top: .9mm; }
+.work-list .metric-line::after { content: " · "; }
+.degrees span { display: block; font-size: 9pt; }
 .languages { margin-top: 2mm; }
 
 /* Detailed CV: each .print-page starts a new sheet. */

@@ -11,9 +11,9 @@ linkedin: https://www.linkedin.com/in/dmztheone
 
 Melbourne, Australia · [Email](mailto:dmarinho.ai@gmail.com) · [LinkedIn](https://www.linkedin.com/in/dmztheone/) · [GitHub](https://github.com/dmoliveira)
 
-[View online](https://dmoliveira.github.io/my-cv-public/cv/human/) · [Two-page PDF](cv/pdf/Diego-Marinho-de-Oliveira-CV.pdf) · [Detailed PDF](cv/pdf/Diego-Marinho-de-Oliveira-Detailed-CV.pdf) · [ATS-friendly PDF](cv/pdf/Diego-Marinho-de-Oliveira-ATS-CV.pdf)
+[View online](https://dmoliveira.github.io/my-cv-public/cv/human/) · [Interactive skills map](https://dmoliveira.github.io/my-cv-public/cv/human/#capabilities) · [Two-page PDF](cv/pdf/Diego-Marinho-de-Oliveira-CV.pdf) · [Detailed PDF](cv/pdf/Diego-Marinho-de-Oliveira-Detailed-CV.pdf) · [ATS-friendly PDF](cv/pdf/Diego-Marinho-de-Oliveira-ATS-CV.pdf)
 
-I’ve spent **10+ years** building AI that helps people find homes and jobs. At REA Group, I led three teams and helped shape the company’s strategy for personalised AI agents. At SEEK, I rebuilt personalised job search and co-authored [ACM RecSys research](#applied-research) on evaluation and bias.
+I’ve spent **10+ years** building AI that helps people find homes and jobs. At REA Group, I led three teams and designed [realAssist](https://www.linkedin.com/posts/dmztheone_rea-group-unveils-openai-powered-realassist-activity-7401930489135075328-ECX4), an AI agent that explains home valuations. At SEEK, I rebuilt personalised job search and co-authored [ACM RecSys research](#applied-research) on evaluation and fairness.
 
 ## Ethos Eval · AI agent evaluation framework
 
@@ -25,10 +25,12 @@ I created **Ethos Eval** to help teams decide which agent changes to ship. We ra
 
 Melbourne, Australia · April 2024 — Present
 
+Previously Senior Tech Lead, Machine Learning (April 2024 – July 2025).
+
 - Built and managed **up to 18 data scientists and ML engineers across three teams**. Set technical roadmaps and quarterly goals with Product and coached engineers through design reviews and pair programming.
 - Shaped REA Group’s **strategy for personalised AI agents**, prioritising tool integrations, evaluating long-term memory providers and defining quality and safety checks for release.
-- Built the agent framework and runtime for realestate.com.au’s **first real-time AI assistant**. Connected it to property data so homeowners could ask about valuations and local market trends. Defined tool interfaces and implemented streaming and guardrails.
-- Built **natural-language property search** and led its deployment to AWS in **one month**. Used structured LLM outputs to translate queries into filters and developed the fine-tuning and evaluation framework for lower-cost model trials on Amazon SageMaker.
+- Led engineering for [**realAssist**](https://www.mediaweek.com.au/rea-group-unveils-openai-powered-realassist/), realestate.com.au’s first real-time AI assistant. Built its agent framework and runtime, connected property data through tools and implemented streaming and guardrails.
+- Built the LLM service behind [**AI Search**](https://www.rea-group.com/about-us/news-and-insights/media-releases/ai-assistant-supporting-the-australian-property-journey-as-realestate-com-au-launches-nextgen-now-showcase/) and led the first AWS deployment in **one month**. Translated natural-language queries into filters and built the fine-tuning and evaluation framework for lower-cost model trials on Amazon SageMaker.
 - Kept production responses within **1–2 second service targets** while managing inference costs with prompt caching and per-token cost tracking.
 - Introduced offline quality and safety tests, live hallucination monitoring, tracing, audit logs and rate limits. Partnered with Security to pass penetration testing.
 - Designed real-time multimodal inference to identify **45+ property attributes** from listing descriptions and photos. Led the team from data labelling to transformer evaluation and serving.
@@ -42,9 +44,10 @@ Melbourne, Australia · March 2017 — April 2024
 - Rebuilt **personalised job search** at JobsDB with Solr, query expansion and reranking based on recent candidate activity. A Hong Kong A/B test showed a **14% lift in overall user interaction**.
 - Ran an estimated **150–200 A/B tests** over seven years at SEEK to guide changes to job search, ranking and recommendations. Built experiment assignment rules and Databricks reports to compare results by market and user segment.
 - Unified recommendations for millions of users across Australia, New Zealand and **seven Asian markets**. Market-specific tests showed **5–10× gains in a primary recommendation metric**, peaking at 12× in one market.
+- Built a Julia and XGBoost ranking service for the SEEK Asia homepage. In the [example I reported for JuliaCon](https://juliacon.org/2018/talks.html#:~:text=Diego%20Marinho%20de%20Oliveira), it processed **over 100,000 features in 250 ms**.
 - Built hybrid recommenders with Spark, distributed training, collaborative filtering and XGBoost ranking. Replaced an error-prone email batch process with event-driven pipelines.
 - Evaluated relevance offline and load-tested recommendations against a response target of about 500 ms.
-- Co-developed a framework and reliability score for offline evaluation. Studied how gaps in candidate activity data can introduce bias in job recommendations.
+- Co-developed a Reliability Score to help teams prioritise fixes to offline recommender tests. Studied how gaps in candidate activity data can introduce bias in job recommendations.
 
 ### Lead Data Scientist · [Catho](https://www.catho.com.br/ajuda/candidatos/sobre-a-catho/institucional/498/)
 
@@ -62,8 +65,8 @@ Led a team building real-time recommendations for candidates and employers with 
 
 ## Independent AI projects and open source
 
-- [**AI Observatory**](https://github.com/dmoliveira/coding-agent-observability) — Self-hosted OpenTelemetry tracing for OpenCode sessions, model calls and tool use. Langfuse dashboards show p95 latency, errors, token use and reported costs.
-- [**LLM Server**](https://github.com/dmoliveira/llm-server) — Python service for running multiple MLX-LM servers on Apple Silicon. Estimates whether model weights and key-value caches will fit in shared memory.
+- [**AI Observatory**](https://github.com/dmoliveira/coding-agent-observability) — Self-hosted OpenTelemetry tracing for OpenCode sessions, model calls and tool use. Langfuse dashboards show p95 latency, errors, token use and reported costs. A local evaluator checks LM Studio judgements against reference labels on synthetic cases.
+- [**LLM Server**](https://github.com/dmoliveira/llm-server) — FastAPI service for running multiple MLX-LM servers on Apple Silicon. Estimates whether model weights and key-value caches will fit in shared memory.
 - [**ailoop**](https://github.com/dmoliveira/ailoop) — Python CLI for repeatable coding tasks in OpenCode, Codex and Claude Code, with saved progress, pause and resume controls, and replayable run history.
 - [**Travel date planner**](https://github.com/dmoliveira/adk-travel-agent) — Google ADK demo combining calendar calculations, web search and optional Model Context Protocol (MCP) tools.
 
@@ -73,17 +76,26 @@ Led a team building real-time recommendations for candidates and employers with 
 
 - [Imbalanced Data Sparsity as a Source of Unfair Bias in Collaborative Filtering](https://doi.org/10.1145/3523227.3547404) (RecSys 2022)
 - [Offline Evaluation Standards for Recommender Systems](https://doi.org/10.1145/3460231.3474608) (RecSys 2021)
-- [FS-NER: a lightweight filter-stream approach to named entity recognition on twitter data](https://doi.org/10.1145/2487788.2488003) (WWW ’13 Companion) · [Java implementation](https://github.com/dmoliveira/FSNER)
+- [FS-NER: A Lightweight Filter-Stream Approach to Named Entity Recognition on Twitter Data](https://doi.org/10.1145/2487788.2488003) (WWW ’13 Companion, first author) · [Java implementation](https://github.com/dmoliveira/FSNER)
 - [Applying neural networks to determine the socio-environmental factors responsible for potable water consumption](https://doi.org/10.1109/ICSMC.2010.5641731) (SMC 2010)
 - [The usage of Artificial Neural Networks in the classification and forecast of potable water consumption](https://doi.org/10.1109/IJCNN.2009.5178914) (IJCNN 2009)
 
+## Technical talks
+
+- [**GDG Melbourne, October 2025**](https://www.youtube.com/watch?v=1HZv7SJI48w) — Fine-tuning LLMs for Query Understanding with Vertex AI (21 min recording).
+- [**Monash DeepNeuron, February 2025**](https://deepneuron.org/blogs/mdn-x-rea-immersion-day-bridging-industry-and-education) — Co-led a session for postgraduate AI students on how REA applies machine learning at scale.
+- [**JuliaCon 2018**](https://juliacon.org/2018/talks_workshops/90/index.html) — Conference abstract on real-time job recommendations with Julia for SEEK Asia.
+
 ## Leadership & technical skills
 
+[Explore 12 projects by skill in 3D](https://dmoliveira.github.io/my-cv-public/cv/human/#capabilities) · [What I use](https://dmoliveira.github.io/my-cv-public/cv/human/#toolkit)
+
 - **Leadership:** AI strategy, organisational design, hiring, mentoring, roadmaps, OKRs and AI governance with Product, Security and Legal.
-- **Agents and LLMs:** agent orchestration, tool calling, context and memory, structured outputs, guardrails, fine-tuning, GPU inference, quantised model serving and cost optimisation.
+- **Agents and LLMs:** agent orchestration, Google ADK, MCP, tool calling, context and memory, structured outputs, guardrails, fine-tuning, GPU inference, quantised model serving and cost optimisation.
 - **Evaluation:** model ablations, retrieval-augmented generation (RAG) evaluation, offline benchmarks, A/B testing, observability, tracing, Langfuse, Arize Phoenix, Opik and Braintrust.
 - **Search, recommendations and personalisation:** information retrieval, embeddings, hybrid and semantic search, learning to rank, reranking, sequential recommenders and collaborative filtering.
-- **Engineering:** Python, SQL, Scala, Java, Go, PyTorch, TensorFlow, scikit-learn, XGBoost, Spark, multimodal transformers and distributed training.
+- **Data science:** Python, SQL, Julia, R, pandas, PyTorch, TensorFlow, scikit-learn, XGBoost, Spark, statistical modelling, NLP, multimodal transformers and distributed training.
+- **Engineering:** Scala, Java, Go, [Rust](https://github.com/dmoliveira/codex-image-cli), FastAPI, Pydantic and [semantic search with txtai and Streamlit](https://github.com/dmoliveira/neighbourhood_assistant_hack).
 - **Cloud and MLOps:** AWS, SageMaker, GCP, Vertex AI, BigQuery, Databricks, Docker, Kubernetes, Terraform, Buildkite, CI/CD, Solr, OpenSearch, Redis and vector databases.
 
 ## Education
@@ -93,8 +105,8 @@ Led a team building real-time recommendations for candidates and employers with 
 
 ## Awards
 
-- Winner, REA Hackdays — Hack it Forward Award for Community, Social & Environmental Good (2024)
-- Top performer, Databricks Gen-AI Australia Cup (2023)
+- Winner, REA Hackdays — Hack it Forward Award for Community, Social & Environmental Good (2024). Our team used multimodal AI to describe listing photos for people with vision impairment and refined the prototype through user testing.
+- Top performer, Databricks Gen-AI Australia Cup (2023). Our team combined LLMs and learning to rank in a real-time recommendation assistant.
 - Winner, SEEK International Volponi Award (2017)
 - Student Medal for Excellence, B.Sc. Computer Science (2009)
 

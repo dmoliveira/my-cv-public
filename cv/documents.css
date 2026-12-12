@@ -65,6 +65,7 @@ h1 { font-size: clamp(2.5rem, 5.6vw, 3.65rem); margin: 18px 0 8px; }
   border-bottom: 1px solid var(--line);
 }
 .print-page > p:not(.profile) { margin-top: 14px; }
+.skills-link { display: inline-block; font: 650 .93rem/1.5 "DM Sans", sans-serif; letter-spacing: normal; }
 .detail-career-heading { display: flex; gap: 2px 12px; flex-wrap: wrap; justify-content: space-between; }
 .capability-grid { gap: 16px 32px; }
 .capability-grid strong { display: block; }
