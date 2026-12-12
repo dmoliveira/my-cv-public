@@ -43,6 +43,11 @@ h1 { font-size: clamp(2.5rem, 5.6vw, 3.65rem); margin: 18px 0 8px; }
 .framework { padding: 24px 28px; }
 .framework h2 { font: 700 1.2rem/1.35 "DM Sans", sans-serif; letter-spacing: -.02em; }
 .framework p { margin-top: 9px; }
+.example-link { display: inline-block; font-size: .9rem; font-weight: 650; }
+.framework .example-link { margin-left: 12px; }
+.result .example-link { color: #a8efdc; font-size: inherit; }
+.result .example-link:focus-visible { outline-color: #a8efdc; box-shadow: none; }
+#jobsdb > p { display: flex; flex-wrap: wrap; gap: 4px 12px; justify-content: space-between; }
 .role-header {
   display: flex;
   justify-content: space-between;
@@ -91,6 +96,7 @@ h1 { font-size: clamp(2.5rem, 5.6vw, 3.65rem); margin: 18px 0 8px; }
 
 @media (max-width: 880px) {
   .speciality { display: block; margin-top: 3px; font-size: .96rem; }
+  .framework .example-link { margin: 8px 0 0; }
   .speciality span { display: none; }
 }
 

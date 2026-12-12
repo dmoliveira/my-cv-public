@@ -21,7 +21,7 @@ Diego confirmed the following self-reported contribution wording on 2026-08-05: 
 
 Diego clarified on 2026-12-12 that his REA Group work included strategy for personalised AI agents, connections to property data and tool integrations. The CV illustrates that work through the homeowner assistant, memory provider assessment, and decisions about quality, safety, latency and cost.
 
-The [LinkedIn experience capture](../assets/images/2025-12-LinkedIn-Experiences.png) records Senior Tech Lead, Machine Learning (April 2024 – July 2025), followed by Senior Engineering Manager / Principal AI (July 2025 onwards). The recruiter CVs show the full REA tenure alongside the earlier role. The ATS CV dates both roles individually.
+The [LinkedIn experience capture](../assets/images/2025-12-LinkedIn-Experiences.png) records Senior Tech Lead, Machine Learning (April 2024 – July 2025), followed by Senior Engineering Manager / Principal AI (July 2025 onwards). All three CVs date the two REA roles individually.
 
 ## Agent evaluation and inference
 
@@ -161,5 +161,7 @@ The [LinkedIn awards capture](../assets/images/2025-12-Honors-Awards.png) descri
 ## Visual-policy decision
 
 The charts animate the published comparisons as they enter the viewport. Animation timing does not encode elapsed time, traffic allocation or a series of measurements. The JobsDB bars meet at index 100 before revealing the 14-point difference; the recommendation chart marks the 5–10× range separately from the 12× peak. The branching A/B diagram belongs to SEEK’s experimentation work.
+
+The [ranking demo](https://dmoliveira.github.io/my-cv-public/cv/human/#reranking) uses four fictional jobs and a weighted average of sample search scores and skill overlap. It illustrates the principle of reranking after retrieval. It does not reproduce the JobsDB scoring function or provide the data for the measured 14% lift.
 
 The CV uses semantic HTML, CSS, official tracked REA/SEEK/Catho/Appus marks and neutral lettermark fallbacks for brands without reliable assets. Decorative marks are hidden in print so company names and dates remain selectable and ATS-safe. Generated corporate logos are intentionally excluded because they could misrepresent real brands. The career history has dates but no comparable time-series measure, so a trend chart would imply unsupported precision.

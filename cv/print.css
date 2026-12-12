@@ -92,6 +92,7 @@ h3 { font-size: 11pt; margin: 3mm 0 1mm; }
   justify-content: space-between;
 }
 .skills-link { font: bold 9pt Arial, sans-serif; letter-spacing: normal; color: var(--accent); }
+.example-link { float: right; color: var(--accent); font: bold 8.5pt Arial, sans-serif; letter-spacing: normal; }
 .concise .framework { margin-bottom: 3mm; }
 .framework h3 span::before { content: "· "; }
 .concise :is(.card-grid, .project-links, .capability-grid, .recognition-grid, .languages) { font-size: 9.6pt; }
