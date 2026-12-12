@@ -29,7 +29,7 @@
     <text class="name" x="64" y="211">Diego Marinho</text>
     <text class="name" x="64" y="296">de Oliveira</text>
     <text x="64" y="365" font-size="32" font-weight="700" letter-spacing="-.6">Senior Engineering Manager / Principal AI</text>
-    <text x="64" y="412" fill="#006c5e" font-size="26" font-weight="550">AI agents · LLMs · Search &amp; personalisation</text>
+    <text x="64" y="412" fill="#006c5e" font-size="24" font-weight="550">AI agents · Search · Recommendations · Personalisation</text>
   </g>
   <rect x="794" y="72" width="342" height="358" rx="30" fill="#fff" filter="url(#portrait-shadow)" />
   <image href="../../assets/photos/dmz-2-720.webp" x="800" y="78" width="330" height="346" preserveAspectRatio="xMidYMid slice" clip-path="url(#portrait-clip)" />

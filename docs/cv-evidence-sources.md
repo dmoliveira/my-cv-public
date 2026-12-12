@@ -6,7 +6,7 @@ This ledger separates public context from career claims supplied by Diego. Publi
 
 ## Production AI scope
 
-The concise CV highlights team size, time to production, the JobsDB interaction result and experimentation volume. These are self-reported career claims that remain qualified in the experience sections.
+The concise CV highlights team size, time to production, the JobsDB interaction result and the reach of SEEK recommendations. These are self-reported career claims that remain qualified in the experience sections.
 
 | Domain | Headline | Qualifier | Status |
 |---|---|---|---|
@@ -15,7 +15,7 @@ The concise CV highlights team size, time to production, the JobsDB interaction 
 | Personalised search | 14% lift | Overall user interaction in a controlled online experiment for JobsDB Hong Kong | Supplied by Diego in working experience notes |
 | Experimentation | 150+ tests | Online experiments across search, ranking and personalisation at SEEK | Previously published CV |
 | Agentic AI | First real-time conversational AI for realestate.com.au | Production agent framework and runtime with tool access, guardrails and request/response contracts; memory design, evaluation and vendor comparison | Confirmed by Diego on 2026-08-05 |
-| Recommenders | Seven Asian markets + ANZ | MY, SG, PH, TH, ID, HK and VN; gains remain separately qualified | Confirmed by Diego on 2026-08-04 |
+| Recommenders | 9 markets | Seven Asian markets (MY, SG, PH, TH, ID, HK and VN), Australia and New Zealand during Diego’s time at SEEK; gains remain separately qualified | Confirmed by Diego on 2026-08-04 |
 
 Diego confirmed the following self-reported contribution wording on 2026-08-05: Designed and implemented the end-to-end GenAI property-search solution, including evaluation and structured outputs; led its cloud-scale deployment in one month, helping change a search approach established over 25+ years. Designed and implemented the AI agent framework and production agentic runtime for realestate.com.au’s first production, real-time conversational AI—including tool access, guardrails and request/response contracts—and led the design, evaluation and vendor comparison for memory. Led the definition and rollout of AI governance controls across rate limiting, evaluation, monitoring and guardrails; partnered with Security to ensure the penetration test was completed and the solution passed its security checks.
 ## Agent evaluation and inference
@@ -28,10 +28,10 @@ Diego also reported experience with personalised agents, cloud GPUs, fine-tuning
 
 | Claim | Published wording | Qualification |
 |---|---|---|
-| JobsDB personalized search | 14% lift in overall user interaction | Controlled online experiment in Hong Kong; self-reported |
-| Multi-market recommendations | 5–10x gains in a primary recommendation metric; 12x peak in one market | Market-specific controlled experiments; does not imply uniform gains |
+| JobsDB personalised search | 14% lift in overall user interaction | Controlled online experiment in Hong Kong; the chart indexes the original search to 100 and personalised search to 114, not raw counts or percentage points |
+| Multi-market recommendations | 5–10× gains in a primary recommendation metric; 12× peak in one market | Separate market-specific controlled experiments. The chart shows multiples of baseline (1×), not a result for every market or a confidence interval |
 | Catho recommendations | More than 115% uplift in a primary user engagement metric | Real-time candidate and hirer experience; self-reported |
-| Experimentation scale | 150+ online experiments | Across search, ranking and personalization decisions |
+| Experimentation scale | 150+ online experiments | Across search, ranking and personalisation decisions |
 
 ## Public technical work
 

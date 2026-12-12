@@ -7,7 +7,7 @@ body {
 
 .site-nav, .skip-link, footer, .cta-row, .closing-cta, picture, .portrait, .icon,
 .sr-only, .external-mark, .company-mark, .print-secondary, .section-summary,
-.career-detail, .system-source, .detailed .eyebrow, .ats .eyebrow { display: none; }
+.career-detail, .system-source, .scope-chart, .detailed .eyebrow, .ats .eyebrow { display: none; }
 .print-contact[hidden] { display: block !important; }
 ul { padding-left: 4.5mm; }
 li { break-inside: avoid; }
