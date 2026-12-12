@@ -27,6 +27,8 @@ The [LinkedIn experience capture](../assets/images/2025-12-LinkedIn-Experiences.
 
 Diego described **Ethos Eval** on 2026-12-12 as an extensible framework he created to evaluate AI agents across scenarios, including model ablations, memory and orchestration. He clarified that teams used scenario evaluations to assess behaviour and safety, decide what to change and verify fixes faster. He estimates this cut weeks from development. No A/B test was run for Ethos Eval. The controlled online experiments at SEEK were separate.
 
+The interactive property-search example illustrates how to evaluate a follow-up request. It shows expected filters for three alternative follow-ups to the same starting request. The dialogue is illustrative; the example does not run a model, display a customer interaction or report an evaluation result.
+
 Diego also reported experience with personalised agents, cloud GPUs, fine-tuning, inference and cost optimisation. His project notes describe offline quality and safety evaluation, monitoring for hallucinations and user satisfaction, time to first token, throughput, streaming and fine-tuning trials. The 1–2 second figure refers to production response targets, not time to first token. GPU inference is a skill, without a claim about hardware at a specific employer.
 
 ## Published metric definitions
@@ -157,5 +159,7 @@ The [RecSys 2022 session](https://recsys.acm.org/recsys22/session-4/) describes 
 The [LinkedIn awards capture](../assets/images/2025-12-Honors-Awards.png) describes a multimodal accessibility prototype with user testing at REA Hackdays and an LLM recommendation assistant using learning to rank at the Databricks Gen-AI Australia Cup. Awards are self-reported. No public organiser result was found that names Diego for the listed REA, Databricks, SEEK or PUC Minas awards.
 
 ## Visual-policy decision
+
+The charts animate the published comparisons as they enter the viewport. Animation timing does not encode elapsed time, traffic allocation or a series of measurements. The JobsDB bars meet at index 100 before revealing the 14-point difference; the recommendation chart marks the 5–10× range separately from the 12× peak. The branching A/B diagram belongs to SEEK’s experimentation work.
 
 The CV uses semantic HTML, CSS, official tracked REA/SEEK/Catho/Appus marks and neutral lettermark fallbacks for brands without reliable assets. Decorative marks are hidden in print so company names and dates remain selectable and ATS-safe. Generated corporate logos are intentionally excluded because they could misrepresent real brands. The career history has dates but no comparable time-series measure, so a trend chart would imply unsupported precision.
