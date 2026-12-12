@@ -1,5 +1,8 @@
 title: Diego Marinho de Oliveira
-description: Senior AI/ML Leader | Production Agentic AI, Search & Recommender Platforms
+description: AI/ML engineering leader and creator of Ethos Eval | Personalised AI agents, LLM search and applied research
 theme: minima
 exclude:
   - Readme.md
+  - docs/cv-evidence-sources.md
+  - my_experiences.txt
+  - artifacts/

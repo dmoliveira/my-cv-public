@@ -1,5 +1,17 @@
 # Production design sources
 
+## CV downloads
+
+The three PDFs in `cv/pdf/` are exports of the HTML print layouts. Regenerate the matching download after a content or print CSS change. Serve the repository locally and open the page in Chrome. Choose **Print CV → Save as PDF**, A4, 100% scale, default margins, headers and footers off. The page styles set the margins and page breaks.
+
+| Source | Output under `cv/pdf/` | Pages |
+|---|---|---|
+| `cv/human/` | `Diego-Marinho-de-Oliveira-CV.pdf` | 2 |
+| `cv/human/detailed/` | `Diego-Marinho-de-Oliveira-Detailed-CV.pdf` | 3 |
+| `cv/ats/` | `Diego-Marinho-de-Oliveira-ATS-CV.pdf` | 2 |
+
+For headless Chrome, the equivalent Playwright `page.pdf` options are `format: "A4"`, `preferCSSPageSize: true`, `displayHeaderFooter: false` and `tagged: true`. Check the page count with `pdfinfo`, the contact and publication links with `pdfinfo -url`, and the ATS reading order with `pdftotext`.
+
 ## Recruiter CV social card
 
 - Source: `cv-social-card-1200x630.svg`

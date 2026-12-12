@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-AU">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>ATS-friendly CV | Diego Marinho de Oliveira — Senior AI/ML Leader</title>
+    <title>Diego Marinho de Oliveira | AI/ML Engineering &amp; Applied Research — ATS CV</title>
     <meta
       name="description"
-      content="Plain-text, ATS-friendly CV for Diego Marinho de Oliveira, Senior Engineering Manager and Principal AI."
+      content="Single-column CV for Diego Marinho de Oliveira. AI/ML engineering leadership, large language models, personalised agents, search and applied research."
     />
     <meta name="robots" content="noindex,follow" />
     <meta name="theme-color" content="#ffffff" />
@@ -158,6 +158,7 @@
         margin: 0 0 5px;
         font-size: clamp(1.75rem, 5vw, 2.35rem);
         line-height: 1.12;
+        text-wrap: balance;
       }
 
       .headline {
@@ -168,16 +169,14 @@
       }
 
       .contact {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 3px 9px;
+        overflow-wrap: anywhere;
         margin: 0;
         color: var(--muted);
         font-size: 0.9rem;
       }
 
       .contact span:not(:last-child)::after {
-        margin-left: 9px;
+        margin: 0 5px;
         color: #9aa5b4;
         content: "·";
       }
@@ -228,13 +227,9 @@
         font-weight: 700;
       }
 
-      .company-context {
-        margin-bottom: 7px;
-        font-size: 0.84rem;
-      }
-
-      .skill-line strong {
-        display: inline;
+      .contact span {
+        display: inline-block;
+        max-width: 100%;
       }
 
       @media (max-width: 560px) {
@@ -293,20 +288,19 @@
       @media print {
         @page {
           size: A4;
-          margin: 8mm 9mm;
+          margin: 11mm 13mm;
         }
 
         body {
           padding: 0;
           background: #ffffff;
           color: #000000;
-          font-size: 9.3pt;
-          line-height: 1.2;
+          font-size: 10pt;
+          line-height: 1.28;
         }
 
         .skip-link,
-        .cv-toolbar,
-        .company-context {
+        .cv-toolbar {
           display: none !important;
         }
 
@@ -324,27 +318,44 @@
         }
 
         h1 {
-          font-size: 21pt;
+          font-size: 23pt;
+        }
+
+        .headline {
+          font-size: 12pt;
+        }
+
+        .contact {
+          font-size: 9pt;
         }
 
         h2 {
-          margin: 2.6mm 0 1mm;
-          font-size: 9.5pt;
+          margin: 3mm 0 1.2mm;
+          font-size: 11pt;
           break-after: avoid;
         }
 
         h3 {
-          margin: 1.7mm 0 0.4mm;
-          font-size: 10pt;
+          margin: 3mm 0 0.4mm;
+          font-size: 11pt;
           break-after: avoid;
         }
 
-        article {
+        .role-meta {
+          font-size: 9.5pt;
+        }
+
+        article,
+        section[aria-labelledby="awards-title"] {
           break-inside: avoid;
         }
 
-        section[aria-labelledby="awards-title"] {
-          break-inside: avoid;
+        #earlier-career {
+          break-before: page;
+        }
+
+        #earlier-career h3 {
+          margin-top: 0;
         }
 
         p,
@@ -361,7 +372,7 @@
         }
 
         li {
-          margin-bottom: 0.35mm;
+          margin-bottom: 0.8mm;
           break-inside: avoid;
         }
 
@@ -377,17 +388,17 @@
     <nav class="cv-toolbar" aria-label="ATS-friendly CV navigation and actions">
       <span class="cv-toolbar__label" aria-current="page">ATS-friendly CV</span>
       <div class="cv-toolbar__actions">
-        <a class="cv-control cv-control--back" href="../../">← Back to main CV</a>
+        <a class="cv-control cv-control--back" href="../human/">← Concise CV</a>
         <a class="cv-control" href="../human/detailed/">Detailed CV</a>
-        <a class="cv-control" href="mailto:dmarinho.ai@gmail.com?subject=AI%2FML%20leadership%20opportunity">Email Diego</a>
-        <button class="cv-control" type="button" data-action="print" hidden>Print ATS PDF</button>
+        <a class="cv-control" href="../pdf/Diego-Marinho-de-Oliveira-ATS-CV.pdf" download>Download PDF</a>
+        <button class="cv-control" type="button" data-action="print" hidden>Print CV</button>
       </div>
     </nav>
 
     <main>
       <header>
         <h1>Diego Marinho de Oliveira</h1>
-        <p class="headline">Senior Engineering Manager / Principal AI · Production Agentic AI, Search &amp; Recommender Platforms</p>
+        <p class="headline">Senior Engineering Manager / Principal AI | Machine Learning &amp; Applied Research</p>
         <p class="contact">
           <span>Melbourne, Victoria, Australia</span>
           <span><a href="mailto:dmarinho.ai@gmail.com">dmarinho.ai@gmail.com</a></span>
@@ -397,105 +408,98 @@
       </header>
 
       <section aria-labelledby="summary-title">
-        <h2 id="summary-title">Executive Summary</h2>
-        <ul>
-          <li>
-            AI/ML leader with <strong>10+ years</strong> leading production AI products and platforms across search,
-            recommendations and agentic experiences in Oceania, Asia and South America.
-          </li>
-          <li>
-            Built and managed data science and machine learning engineering teams, including
-            <strong>up to 18 people across three teams</strong>, partnering with Product Managers, Heads of Product, Delivery Managers/Leads, UX/Design, Security, Legal, Consumer and GTM leaders.
-          </li>
-          <li>
-            Designed and implemented the agent framework and production runtime for realestate.com.au’s first real-time conversational AI, and led memory design, evaluation and vendor comparison.
-          </li>
-          <li>
-            Delivered measurable impact through <strong>150+ online experiments</strong>, multi-market platform
-            rollouts and production AI launches.
-          </li>
-        </ul>
-      </section>
-
-      <section aria-labelledby="impact-title">
-        <h2 id="impact-title">Selected Impact</h2>
-        <ul>
-          <li>Unified recommender systems across ANZ and seven Asian markets—MY, SG, PH, TH, ID, HK and VN—delivering <strong>5–10x gains in a primary recommendation metric</strong> and a <strong>12x peak uplift</strong> in one market.</li>
-          <li>Designed and implemented the end-to-end GenAI property-search solution and led its <strong>one-month</strong> cloud-scale deployment.</li>
-          <li>Delivered real-time multimodal computer vision extraction of <strong>45+ property attributes</strong>.</li>
-          <li>An end-to-end JobsDB AI search replacement delivered a <strong>14% lift in overall user interaction</strong> in a controlled Hong Kong experiment.</li>
-          <li>Served millions of users with real-time recommendations across homepage, email and push notifications.</li>
-        </ul>
+        <h2 id="summary-title">Professional Summary</h2>
+        <p>
+          AI/ML engineering leader with <strong>10+ years</strong> in search and personalisation.
+          Managed <strong>up to 18 people across three teams</strong> and built the runtime for realestate.com.au’s
+          first real-time conversational AI. Co-authored ACM RecSys research on evaluation and bias at SEEK.
+        </p>
+        <p>
+          <strong>Created Ethos Eval</strong>, an extensible AI agent evaluation framework that helped teams
+          cut weeks from development and verify fixes faster. Teams used model ablations and scenario-based
+          comparisons of memory and orchestration to assess agent behaviour and safety before release.
+        </p>
       </section>
 
       <section aria-labelledby="experience-title">
         <h2 id="experience-title">Professional Experience</h2>
 
         <article>
-          <h3>Senior Engineering Manager / Principal AI — Machine Learning, <a href="https://www.rea-group.com/about-us/about-rea-group/">REA Group</a></h3>
+          <h3>Senior Engineering Manager / Principal AI — <a href="https://www.rea-group.com/about-us/about-rea-group/">REA Group</a></h3>
           <p class="role-meta">Melbourne, Australia · April 2024 — Present</p>
-          <p class="company-context">Global digital property business; home to realestate.com.au.</p>
           <ul>
-            <li>Built and managed up to 18 data science and ML engineering professionals across three teams, aligning delivery with Product Managers, Heads of Product, Delivery Managers/Leads, UX/Design, Security, Legal, Consumer and GTM partners.</li>
-            <li>Designed and implemented the end-to-end GenAI property-search solution, including evaluation and structured outputs; led its cloud-scale deployment in one month, helping change a search approach established over 25+ years.</li>
-            <li>Built the fine-tuning and evaluation framework for subsequent model iteration.</li>
-            <li>Designed and implemented the AI agent framework and production agentic runtime for realestate.com.au’s first production, real-time conversational AI—including tool access, guardrails and request/response contracts—and led the design, evaluation and vendor comparison for memory.</li>
-            <li>Designed real-time multimodal inference combining listing text and images, then structured delivery across golden-set creation, evaluation and serving to expose 45+ property attributes.</li>
-            <li>Modernized a legacy homepage recommender through matrix-factorization training, sliding-window datasets, repeatable offline evaluation and a clear service API contract.</li>
-            <li>Led replacement of ageing buyer and renter prediction models, contributing the training pipeline, feature exploration and Vertex AI production approach.</li>
-            <li>Established GenAI observability for real-time monitoring, evaluation, tracing and operational debugging.</li>
-            <li>Owned GenAI economics and latency through prompt caching, token-level cost tracking and performance controls, keeping production responses within 1–2 second service-level targets.</li>
-            <li>Led the definition and rollout of AI governance controls across rate limiting, evaluation, monitoring and guardrails; partnered with Security to ensure the penetration test was completed and the solution passed its security checks.</li>
+            <li>Built and led three data science and ML engineering teams. Set roadmaps and quarterly OKRs with Product, and mentored engineers through design reviews and pair programming.</li>
+            <li>Designed and implemented the <strong>AI agent framework and runtime</strong> for a personalised property assistant, including tool calling, streaming and guardrails. Led long-term memory design and vendor evaluation.</li>
+            <li>Built natural-language property search using structured outputs from large language models (LLMs). Created the evaluation dataset and led deployment to AWS in <strong>one month</strong>.</li>
+            <li>Developed an LLM fine-tuning and evaluation framework to lower inference costs. Led ML engineers testing a fine-tuned model on Amazon SageMaker.</li>
+            <li>Kept responses within <strong>1–2 second service targets</strong> while managing inference costs with prompt caching and token-level accounting. Monitored time to first token, throughput and latency.</li>
+            <li>Introduced offline agent evaluations for quality and safety, live hallucination monitoring, tracing, audit logs and rate limits. Partnered with Security to pass penetration testing.</li>
+            <li>Designed real-time multimodal inference to extract <strong>45+ property attributes</strong> from photos and listing text. Led data labelling, transformer training, evaluation and serving.</li>
+            <li>Rebuilt homepage recommendations using matrix factorisation and sliding training windows. Led the replacement of buyer and renter models using Google Cloud Vertex AI.</li>
           </ul>
         </article>
 
         <article>
-          <h3>AI / Data Scientist Manager; Senior Data Scientist; Data Scientist — <a href="https://au.seek.com/about">SEEK</a></h3>
+          <h3>AI / Data Scientist Manager — <a href="https://au.seek.com/about">SEEK</a></h3>
           <p class="role-meta">Melbourne, Australia · March 2017 — April 2024</p>
-          <p class="company-context">Online employment marketplace operating across Australia, New Zealand and Asia.</p>
           <ul>
-            <li>Built and led a global data science team of approximately 10 while hiring across multiple AI teams.</li>
-            <li>Led the recommender platform transformation across multiple markets, producing 5–10x gains in a primary recommendation metric and a 12x peak uplift in one market.</li>
-            <li>Delivered a unified recommender platform across ANZ and seven Asian markets: Malaysia, Singapore, Philippines, Thailand, Indonesia, Hong Kong and Vietnam.</li>
-            <li>Designed and implemented the end-to-end JobsDB AI search replacement—from source-data ingestion and enrichment through synonym expansion, AI-enriched lists, retrieval and behaviour-aware reranking—delivering a 14% lift in overall user interaction in a controlled Hong Kong experiment.</li>
-            <li>Used 150+ online experiments to de-risk search, ranking and personalization decisions and compound gains in primary search, ranking and personalization metrics.</li>
-            <li>Re-architected high-volume email recommendations away from an error-prone legacy process using event-driven pipelines and collaborative and content-based methods.</li>
-            <li>Used offline evaluation, online testing and load tests to meet approximately 500 ms recommendation targets.</li>
+            <li>Advanced from Data Scientist to Senior Data Scientist and then manager. Built and led a global team of about 10 data scientists and hired across multiple AI teams.</li>
+            <li>Rebuilt JobsDB search with Solr, query expansion and personalised reranking based on recent candidate activity. A Hong Kong A/B test showed a <strong>14% lift in overall user interaction</strong>.</li>
+            <li>Unified homepage, email and push recommendations for millions of users across Australia, New Zealand and seven Asian markets. Market-specific tests showed <strong>5–10× gains in a primary recommendation metric</strong>, peaking at 12× in one market.</li>
+            <li>Built hybrid retrieval and ranking with Spark, XGBoost and collaborative filtering. Replaced a fragile batch process for email recommendations with event-driven pipelines.</li>
+            <li>Used <strong>150+ online experiments</strong> and offline relevance metrics to choose ranking and personalisation changes. Load-tested recommendations against a response target of about 500 ms.</li>
+            <li>Co-developed a framework and reliability score for offline recommender evaluation. Studied how differences in candidate activity can introduce bias in job recommendations.</li>
           </ul>
         </article>
 
         <article>
           <h3>Lead Data Scientist — <a href="https://www.catho.com.br/ajuda/candidatos/sobre-a-catho/institucional/498/">Catho</a></h3>
           <p class="role-meta">São Paulo, Brazil · July 2015 — February 2017</p>
-          <p class="company-context">Brazilian technology and online recruitment platform.</p>
           <ul>
-            <li>Led a small team of data scientists and engineers delivering production recommender systems for candidates and hirers, improving candidate and hirer experiences through real-time systems at scale and delivering more than 115% uplift in a primary user engagement metric.</li>
-            <li>Combined collaborative filtering, content-based ranking and NLP for production personalization across both sides of the hiring marketplace.</li>
+            <li>Led a team building real-time recommendations for candidates and employers using collaborative filtering and NLP. A primary user engagement metric grew by <strong>more than 115%</strong>.</li>
           </ul>
         </article>
 
-        <article>
-          <h3>Earlier AI/ML and Software Engineering Journey</h3>
-          <p class="role-meta">2006 — 2015</p>
+        <article id="earlier-career">
+          <h3>Earlier Experience</h3>
           <ul>
-            <li><strong>2013–2015 — RBS Group / Appus — Machine Learning Engineer:</strong> recommender systems, NLP, forecasting and classification using Python, Scala, Java, AWS, Redis and MongoDB.</li>
-            <li><strong>2013 — Zunnit Technologies — Machine Learning Specialist:</strong> large-scale information retrieval and content recommendations for commerce and news.</li>
-            <li><strong>2012–2013 — Vale / Visagio — Software Engineer:</strong> real-time Java/GWT operational software supporting iron-ore supply management.</li>
-            <li><strong>2009–2010 — TOTVS — Software Analyst:</strong> global HR software in C#/.NET.</li>
-            <li><strong>2006–2009 — Computational Intelligence Lab — Research Assistant:</strong> artificial neural networks for forecasting and peer-reviewed IEEE research.</li>
+            <li><strong>Machine Learning Engineer</strong>, RBS Group / Appus (2013–2015) — recommendations, NLP and forecasting.</li>
+            <li><strong>Machine Learning Specialist</strong>, Zunnit Technologies (2013) — retrieval and content recommendations.</li>
+            <li><strong>Software Engineer</strong>, Vale / Visagio (2012–2013) — real-time supply management software.</li>
+            <li><strong>Software Analyst</strong>, TOTVS (2009–2010) — HR software in C#/.NET.</li>
+            <li><strong>Research Assistant</strong>, Computational Intelligence Lab (2006–2009) — neural networks for forecasting.</li>
           </ul>
         </article>
       </section>
 
       <section aria-labelledby="skills-title">
-        <h2 id="skills-title">Capabilities</h2>
-        <p class="skill-line"><strong>Leadership:</strong> organization design, hiring, mentoring, executive OKRs, Product Manager and Head of Product partnership, Delivery leadership, UX/Design, Security, Legal, Consumer and GTM alignment.</p>
-        <p class="skill-line"><strong>Agentic AI and GenAI:</strong> AI agents, agent orchestration, tool calling, stateful workflows, memory, structured outputs, embeddings, evaluation and fine-tuning.</p>
-        <p class="skill-line"><strong>AI Search and Recommendations:</strong> information retrieval, hybrid and semantic search, search relevance, ranking and reranking, learning-to-rank, sequential recommenders and personalization.</p>
-        <p class="skill-line"><strong>Evaluation, Safety and MLOps:</strong> agent evaluation, continuous evaluation, A/B testing, observability, tracing, guardrails, AI governance, latency and cost control.</p>
-        <p class="skill-line"><strong>Cloud and Platforms:</strong> GCP, Vertex AI, AWS, BigQuery, Kubernetes, Terraform, CI/CD and data pipelines.</p>
-        <p class="skill-line"><strong>Machine Learning:</strong> PyTorch, TensorFlow, scikit-learn, XGBoost, LightGBM, CatBoost, Spark, transformers, embeddings, matrix factorization and clustering.</p>
-        <p class="skill-line"><strong>Languages and Datastores:</strong> Python, R, Julia, Java, Scala, Go, C/C++; SQL, Solr, OpenSearch, Elasticsearch, Redis, MongoDB, PostgreSQL and vector databases.</p>
+        <h2 id="skills-title">Technical &amp; Leadership Skills</h2>
+        <p><strong>AI leadership:</strong> technical strategy, organisational design, hiring, mentoring, product roadmaps, OKRs, AI governance and cross-functional delivery with Product, Design, Security and Legal.</p>
+        <p><strong>Generative AI and agents:</strong> personalised AI agents, LLM orchestration, context management, long-term memory, tool calling, structured outputs, guardrails and fine-tuning.</p>
+        <p><strong>Inference and evaluation:</strong> GPU inference, quantised models, prompt caching, latency and cost optimisation, retrieval-augmented generation (RAG) evaluation, A/B testing and observability.</p>
+        <p><strong>Search and recommendations:</strong> information retrieval, embeddings, hybrid and semantic search, learning to rank, reranking, sequential recommenders, Precision@K, Recall@K and mean average precision.</p>
+        <p><strong>ML engineering:</strong> Python, SQL, Scala, Java, Go, PyTorch, TensorFlow, scikit-learn, XGBoost, transformers, multimodal models, computer vision and distributed training.</p>
+        <p><strong>Cloud and MLOps:</strong> AWS, SageMaker, Google Cloud (GCP), Vertex AI, BigQuery, Docker, Kubernetes, Terraform, CI/CD, Spark, Databricks, Solr, OpenSearch, Redis and vector databases.</p>
+      </section>
+
+      <section aria-labelledby="projects-title">
+        <h2 id="projects-title">Independent AI Projects</h2>
+        <ul>
+          <li><a href="https://github.com/dmoliveira/coding-agent-observability"><strong>AI Observatory</strong></a> — Built self-hosted tracing for coding agents with OpenTelemetry and Langfuse. Dashboards show tool calls, p95 latency, token usage and reported model costs.</li>
+          <li><a href="https://github.com/dmoliveira/llm-server"><strong>LLM Server</strong></a> — Built a Python service to manage 4-bit quantised models on Apple Silicon with MLX-LM, including memory estimates for model weights and the KV cache.</li>
+          <li><a href="https://github.com/dmoliveira/adk-travel-agent"><strong>Travel date planner</strong></a> — Developed a Google ADK demo combining date calculations, web search and optional Model Context Protocol (MCP) tools.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="publications-title">
+        <h2 id="publications-title">Applied Research &amp; Publications</h2>
+        <ul>
+          <li><a href="https://doi.org/10.1145/3523227.3547404">Imbalanced Data Sparsity as a Source of Unfair Bias in Collaborative Filtering</a> (RecSys 2022).</li>
+          <li><a href="https://doi.org/10.1145/3460231.3474608">Offline Evaluation Standards for Recommender Systems</a> (RecSys 2021).</li>
+          <li><a href="https://doi.org/10.1145/2487788.2488003">FS-NER: a lightweight filter-stream approach to named entity recognition on twitter data</a> (WWW ’13 Companion).</li>
+          <li><a href="https://doi.org/10.1109/ICSMC.2010.5641731">Applying neural networks to determine the socio-environmental factors responsible for potable water consumption</a> (SMC 2010).</li>
+          <li><a href="https://doi.org/10.1109/IJCNN.2009.5178914">The usage of Artificial Neural Networks in the classification and forecast of potable water consumption</a> (IJCNN 2009).</li>
+        </ul>
       </section>
 
       <section aria-labelledby="education-title">
@@ -513,17 +517,6 @@
           <li>Top performer, Databricks Gen-AI Australia Cup (2023).</li>
           <li>Winner, SEEK International Volponi Award (2017).</li>
           <li>Student Medal for Excellence, B.Sc. Computer Science (2009).</li>
-        </ul>
-      </section>
-
-      <section aria-labelledby="publications-title">
-        <h2 id="publications-title">Selected Publications</h2>
-        <ul>
-          <li><a href="https://doi.org/10.1145/3523227.3547404">Imbalanced Data Sparsity as a Source of Unfair Bias in Collaborative Filtering</a> (RecSys 2022).</li>
-          <li><a href="https://doi.org/10.1145/3460231.3474608">Offline Evaluation Standards for Recommender Systems</a> (RecSys 2021).</li>
-          <li><a href="https://doi.org/10.1145/2487788.2488003">FS-NER: a lightweight filter-stream approach to named entity recognition on twitter data</a> (WWW ’13 Companion).</li>
-          <li><a href="https://doi.org/10.1109/ICSMC.2010.5641731">Applying neural networks to determine the socio-environmental factors responsible for potable water consumption</a> (SMC 2010).</li>
-          <li><a href="https://doi.org/10.1109/IJCNN.2009.5178914">The usage of Artificial Neural Networks in the classification and forecast of potable water consumption</a> (IJCNN 2009).</li>
         </ul>
       </section>
 

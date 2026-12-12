@@ -1,97 +1,98 @@
 ---
 name: Diego Marinho de Oliveira
-title: Senior AI/ML Leader — Agentic AI, Search & Recommender Platforms
+title: Senior Engineering Manager / Principal AI — Machine Learning & Applied Research
 location: Melbourne, Victoria, Australia
 email: dmarinho.ai@gmail.com
 linkedin: https://www.linkedin.com/in/dmztheone
 ---
 
 # Diego Marinho de Oliveira
-Senior AI/ML Leader | Production Agentic AI, Search & Recommender Platforms
+**Senior Engineering Manager / Principal AI** · AI agents, search, personalisation and applied ML research
 
-Melbourne, Victoria, Australia · dmarinho.ai@gmail.com · https://www.linkedin.com/in/dmztheone
+Melbourne, Australia · [Email](mailto:dmarinho.ai@gmail.com) · [LinkedIn](https://www.linkedin.com/in/dmztheone/) · [GitHub](https://github.com/dmoliveira)
 
-CV: [All versions](cv/) · [Concise CV](cv/human/) · [Detailed CV](cv/human/detailed/) · [ATS-friendly CV](cv/ats/)
+[View online](https://dmoliveira.github.io/my-cv-public/cv/human/) · [Two-page PDF](cv/pdf/Diego-Marinho-de-Oliveira-CV.pdf) · [Detailed PDF](cv/pdf/Diego-Marinho-de-Oliveira-Detailed-CV.pdf) · [ATS-friendly PDF](cv/pdf/Diego-Marinho-de-Oliveira-ATS-CV.pdf)
 
-## Executive Summary
-- Senior AI/ML engineering leader with 10+ years delivering production agentic AI, search, ranking, recommender, multimodal, and MLOps systems across Oceania, Asia, and South America.
-- Combines hands-on architecture and implementation with experience managing up to 18 data science and ML engineering professionals across three teams.
-- Partners across Product, Delivery, UX/Design, Security, Legal, Consumer, and Go-to-Market functions to turn ambiguous opportunities into measurable production outcomes.
+I’ve spent **10+ years** building AI that helps people find homes and jobs. At REA Group, I led three teams and built the agent runtime for realestate.com.au’s first real-time AI assistant. At SEEK, I rebuilt personalised job search and co-authored [ACM RecSys research](#applied-research) on evaluation and bias.
 
-## Selected Leadership and Production Impact
-- **First production, real-time conversational AI for realestate.com.au:** Designed and implemented the AI agent framework and production agentic runtime for realestate.com.au’s first production, real-time conversational AI—including tool access, guardrails and request/response contracts—and led the design, evaluation and vendor comparison for memory.
-- **GenAI property search:** Designed and implemented the end-to-end GenAI property-search solution, including evaluation and structured outputs; led its cloud-scale deployment in one month, helping change a search approach established over 25+ years.
-- **Real-time multimodal inference:** delivered 45+ property attributes from listing text and images for downstream search and listing experiences.
-- **Multi-market recommender platform:** unified real-time delivery across ANZ and MY, SG, PH, TH, ID, HK, and VN; produced 5–10x gains in a primary recommendation metric and a 12x peak in one market.
-- **Personalized JobsDB search:** Designed and implemented the end-to-end JobsDB AI search replacement—from source-data ingestion and enrichment through synonym expansion, AI-enriched lists, retrieval and behaviour-aware reranking—delivering a 14% lift in overall user interaction in a controlled Hong Kong experiment.
-- **Experimentation and reliability:** used 150+ online experiments plus offline evaluation and load testing to guide ranking, search, and personalization decisions at approximately 500 ms recommendation and 1–2 second GenAI service targets.
+## Ethos Eval · AI agent evaluation framework
 
-## Professional Experience
+I created **Ethos Eval** to help teams decide which agent changes to ship. We ran model ablations and compared memory and orchestration strategies on the same scenarios to assess behaviour and safety. The results helped us iterate and verify fixes faster, **cutting weeks from development**. Teams can extend the framework to new tasks.
 
-### Senior Engineering Manager / Principal AI — Machine Learning, [REA Group](https://www.rea-group.com/about-us/about-rea-group/) (Melbourne, Australia)
-April 2024 — Present
-- Built and managed up to 18 DS/MLE professionals across three teams spanning Agentic AI, AI search, multimodal enrichment, and personalization; aligned delivery with Product Managers, Heads of Product, Delivery Managers/Leads, UX/Design, Security, Legal, Consumer, and GTM partners.
-- Designed and implemented the end-to-end GenAI property-search solution, including evaluation and structured outputs; led its cloud-scale deployment in one month, helping change a search approach established over 25+ years.
-- Built the fine-tuning and evaluation framework for subsequent model iteration.
-- Designed and implemented the AI agent framework and production agentic runtime for realestate.com.au’s first production, real-time conversational AI—including tool access, guardrails and request/response contracts—and led the design, evaluation and vendor comparison for memory.
-- Designed real-time multimodal inference combining listing text and images, then structured delivery across golden-set creation, evaluation, and serving to expose 45+ property attributes.
-- Modernized a legacy homepage recommender through matrix-factorization training, sliding-window datasets, repeatable offline evaluation, and a clear service API contract.
-- Led replacement of ageing buyer and renter prediction models, contributing the training pipeline, feature exploration, and Vertex AI production approach.
-- Established GenAI observability for real-time monitoring, evaluation, tracing, and operational debugging so teams could ship with clearer reliability and accountability.
-- Owned GenAI economics and latency, managing input/output and caching costs while keeping production responses within 1-2s SLAs.
-- Led the definition and rollout of AI governance controls across rate limiting, evaluation, monitoring and guardrails; partnered with Security to ensure the penetration test was completed and the solution passed its security checks.
-### AI / Data Scientist Manager; Senior Data Scientist; Data Scientist, [SEEK](https://au.seek.com/about) (Melbourne, Australia)
-March 2017 — April 2024
-- Built and led a global DS team of ~10 while hiring across multiple AI teams and expanding the organization's ability to ship search, recommendation, and experimentation systems.
-- Led the recommender platform transformation across multiple markets, producing 5-10x gains in a primary recommendation metric and a 12x peak in one market.
-- Delivered a unified recommender platform across ANZ and seven Asian markets: Malaysia, Singapore, Philippines, Thailand, Indonesia, Hong Kong, and Vietnam.
-- Designed and implemented the end-to-end JobsDB AI search replacement—from source-data ingestion and enrichment through synonym expansion, AI-enriched lists, retrieval and behaviour-aware reranking—delivering a 14% lift in overall user interaction in a controlled Hong Kong experiment.
-- Used 150+ online experiments to de-risk ranking, search, and personalization decisions and compound gains in primary search, ranking, and personalization metrics.
-- Re-architected high-volume email recommendations away from an error-prone legacy process using event-driven pipelines and collaborative and content-based methods.
-- Designed systems with offline evaluation, online testing, and load tests to meet SLAs (~500ms for recs).
+## Professional experience
 
-### Lead Data Scientist, [Catho](https://www.catho.com.br/ajuda/candidatos/sobre-a-catho/institucional/498/) (São Paulo, Brazil)
-July 2015 — February 2017
-- Led a small team of data scientists and engineers delivering production recommender systems for candidates and hirers, improving candidate and hirer experiences through real-time systems at scale, including >115% uplift in a primary user engagement metric.
+### Senior Engineering Manager / Principal AI · [REA Group](https://www.rea-group.com/about-us/about-rea-group/)
 
-### Earlier AI/ML and Software Engineering Journey
-2006 — 2015
+Melbourne, Australia · April 2024 — Present
+
+- Built and managed **up to 18 data scientists and ML engineers across three teams**. Set technical roadmaps and quarterly goals with Product and coached engineers through design reviews and pair programming.
+- Designed and implemented the agent framework for a **personalised property assistant**. Built tool interfaces, streaming and guardrails, and led long-term memory design and vendor evaluation.
+- Built **natural-language property search** and led its deployment to AWS in **one month**. Used structured LLM outputs to translate queries into filters and developed the fine-tuning and evaluation framework for lower-cost model trials on Amazon SageMaker.
+- Kept production responses within **1–2 second service targets** while managing inference costs with prompt caching and per-token cost tracking.
+- Introduced offline quality and safety tests, live hallucination monitoring, tracing, audit logs and rate limits. Partnered with Security to pass penetration testing.
+- Designed real-time multimodal inference to identify **45+ property attributes** from listing descriptions and photos. Led the team from data labelling to transformer evaluation and serving.
+- Rebuilt homepage recommendations with matrix factorisation and sliding training windows. Led the replacement of buyer and renter models, developing the training pipeline and exploring deployment on Vertex AI.
+
+### AI / Data Scientist Manager · [SEEK](https://au.seek.com/about)
+
+Melbourne, Australia · March 2017 — April 2024
+
+- Advanced from Data Scientist to Senior Data Scientist and then manager. Built and led a **global team of about 10 data scientists** and hired across several AI teams.
+- Rebuilt JobsDB search with query expansion, Solr retrieval and personalised reranking based on recent activity. A Hong Kong A/B test showed a **14% lift in overall user interaction**.
+- Unified recommendations for millions of users across Australia, New Zealand and **seven Asian markets**. Market-specific tests showed **5–10× gains in a primary recommendation metric**, peaking at 12× in one market.
+- Built hybrid recommenders with Spark, distributed training, collaborative filtering and XGBoost ranking. Replaced an error-prone email batch process with event-driven pipelines.
+- Used **150+ online experiments**, offline relevance metrics and load tests to select ranking changes and meet a recommendation response target of about 500 ms.
+- Co-developed a framework and reliability score for offline evaluation. Studied how gaps in candidate activity data can introduce bias in job recommendations.
+
+### Lead Data Scientist · [Catho](https://www.catho.com.br/ajuda/candidatos/sobre-a-catho/institucional/498/)
+
+São Paulo, Brazil · July 2015 — February 2017
+
+Led a team building real-time recommendations for candidates and employers with collaborative filtering and NLP. A primary user engagement metric rose by **more than 115%**.
+
+### Earlier experience
+
 - 2013–2015 — Machine Learning Engineer, [RBS Group](https://www.gruporbs.com.br/) / [Appus](https://www.appus.com/): built recommender, NLP, forecasting, and classification solutions using Python, Scala, Java, AWS, Redis, and MongoDB.
 - 2013 — Machine Learning Specialist, Zunnit Technologies: developed large-scale information retrieval and content recommendation for commerce and news using Java and Python.
 - 2012–2013 — Software Engineer, [Vale](https://vale.com/) / [Visagio](https://visagio.com/en): delivered a real-time Java/GWT operational system supporting iron-ore supply management.
 - 2009–2010 — Software Analyst, [TOTVS](https://en.totvs.com/): developed global HR software in C#/.NET.
 - 2006–2009 — Research Assistant, Computational Intelligence Lab: applied artificial neural networks to forecasting, co-authoring peer-reviewed IEEE research.
 
-## Education
-- M.Sc. Computer Science, [Universidade Federal de Minas Gerais](https://www.ufmg.br/) (2010-2012)
-- B.Sc. Computer Science, [Pontifícia Universidade Católica de Minas Gerais](https://www.pucminas.br/) (2006-2009)
+## Independent AI projects
 
-## Awards
-- Winner, REA Hackdays 2024 — Hack it Forward Award for Community, Social & Environmental Good (2024)
-- Top performer, Databricks Gen-AI Australia Cup (2023)
-- Winner, SEEK International Volponi Award (2017)
-- Student Medal for Excellence, B.Sc. Computer Science (2009)
+- [**AI Observatory**](https://github.com/dmoliveira/coding-agent-observability) — Self-hosted OpenTelemetry tracing for coding agents. Langfuse dashboards show tool calls, p95 latency, token usage and reported model costs.
+- [**LLM Server**](https://github.com/dmoliveira/llm-server) — Python service for running 4-bit quantised models on Apple Silicon with MLX-LM. Estimates memory requirements for weights and the KV cache.
+- [**Travel date planner**](https://github.com/dmoliveira/adk-travel-agent) — Google ADK demo combining calendar calculations, web search and optional Model Context Protocol (MCP) tools.
 
-## Publications (Selected)
+## Applied research
+
 - [Imbalanced Data Sparsity as a Source of Unfair Bias in Collaborative Filtering](https://doi.org/10.1145/3523227.3547404) (RecSys 2022)
 - [Offline Evaluation Standards for Recommender Systems](https://doi.org/10.1145/3460231.3474608) (RecSys 2021)
 - [FS-NER: a lightweight filter-stream approach to named entity recognition on twitter data](https://doi.org/10.1145/2487788.2488003) (WWW ’13 Companion)
 - [Applying neural networks to determine the socio-environmental factors responsible for potable water consumption](https://doi.org/10.1109/ICSMC.2010.5641731) (SMC 2010)
 - [The usage of Artificial Neural Networks in the classification and forecast of potable water consumption](https://doi.org/10.1109/IJCNN.2009.5178914) (IJCNN 2009)
 
-## Skills
-Leadership: org design, hiring, mentoring, executive OKRs, and alignment across Product, Delivery, UX/Design, Security, Legal, Consumer, and GTM.
-AI/ML Systems: ranking, retrieval, AI search, hybrid search, reranking, search relevance, semantic search, sequential recommenders, online experimentation, A/B testing, learning-to-rank.
-GenAI/LLMs: agentic AI, AI agents, agent orchestration, tool calling, stateful agents, memory, structured outputs, embeddings, agent evaluation, continuous evaluation, and fine-tuning.
-ML Techniques: transformers, embeddings, matrix factorization, clustering, and offline evaluation.
-Tools: PyTorch, TensorFlow, scikit-learn, Pandas, XGBoost, LightGBM, CatBoost, Spark, Hadoop, FastAPI.
-Cloud/MLOps: GCP, Vertex AI, AWS, BigQuery, Kubernetes, Terraform, Buildkite, CI/CD, observability, tracing, data pipelines.
-Observability: Arize AX/Phoenix, Langfuse, Opik, Braintrust, New Relic, PagerDuty, W&B.
-Datastores: SQL, Solr, OpenSearch, Elasticsearch, Redis, MongoDB, PostgreSQL, vector databases.
-Languages: Python, R, Julia, Java, Scala, Go, C/C++.
+## Leadership & technical skills
 
-## Core Expertise
-AI/ML leadership across search, recommendations, and agentic systems; building production GenAI and LLM platforms with retrieval, ranking, reranking, tool calling, stateful agents, memory, observability, evaluation, guardrails, AI governance, and MLOps discipline.
+- **Leadership:** AI strategy, organisational design, hiring, mentoring, roadmaps, OKRs and AI governance with Product, Security and Legal.
+- **Agents and LLMs:** agent orchestration, tool calling, context and memory, structured outputs, guardrails, fine-tuning, GPU inference, quantised model serving and cost optimisation.
+- **Evaluation:** model ablations, retrieval-augmented generation (RAG) evaluation, offline benchmarks, A/B testing, observability, tracing, Langfuse, Arize Phoenix, Opik and Braintrust.
+- **Search and recommendations:** information retrieval, embeddings, hybrid and semantic search, learning to rank, reranking, sequential recommenders and collaborative filtering.
+- **Engineering:** Python, SQL, Scala, Java, Go, PyTorch, TensorFlow, scikit-learn, XGBoost, Spark, multimodal transformers and distributed training.
+- **Cloud and MLOps:** AWS, SageMaker, GCP, Vertex AI, BigQuery, Databricks, Docker, Kubernetes, Terraform, Buildkite, CI/CD, Solr, OpenSearch, Redis and vector databases.
+
+## Education
+
+- M.Sc. Computer Science, [Universidade Federal de Minas Gerais](https://www.ufmg.br/) (2010–2012)
+- B.Sc. Computer Science, [Pontifícia Universidade Católica de Minas Gerais](https://www.pucminas.br/) (2006–2009)
+
+## Awards
+
+- Winner, REA Hackdays — Hack it Forward Award for Community, Social & Environmental Good (2024)
+- Top performer, Databricks Gen-AI Australia Cup (2023)
+- Winner, SEEK International Volponi Award (2017)
+- Student Medal for Excellence, B.Sc. Computer Science (2009)
 
 ## Languages
+
 English (fluent), Portuguese (native), Spanish (basic).
