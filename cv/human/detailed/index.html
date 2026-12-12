@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Diego Marinho de Oliveira | AI/ML Engineering &amp; Applied Research — Detailed CV</title>
-  <meta name="description" content="AI/ML leadership at REA Group and SEEK, Ethos Eval, LLM inference, search, recommendations, personalisation and ACM RecSys research." />
+  <meta name="description" content="Diego Marinho de Oliveira: personalised AI agents and strategy at REA Group, personalised job search and recommendations at SEEK, research and open-source work." />
   <meta name="author" content="Diego Marinho de Oliveira" />
   <meta name="robots" content="noindex,follow" />
   <meta name="theme-color" content="#ffffff" />
@@ -62,9 +62,9 @@
       </header>
       <p class="profile">
         I’ve spent <strong>10+ years</strong> helping people find homes and jobs through search, recommendations and personalisation.
-        At REA Group, I led three teams and built the runtime for realestate.com.au’s first real-time
-        conversational AI. At SEEK, I rebuilt job search, increasing overall user interaction by
-        <a href="#jobsdb"><strong>14% in a Hong Kong A/B test</strong></a>, and co-authored ACM RecSys research on evaluation and bias.
+        At REA Group, I led three teams and helped shape the company’s strategy for personalised AI agents.
+        At SEEK, I rebuilt personalised job search for JobsDB. A Hong Kong A/B test showed a
+        <a href="#jobsdb"><strong>14% lift in overall user interaction</strong></a>.
       </p>
 
       <article class="framework" aria-labelledby="ethos-eval">
@@ -90,10 +90,11 @@
           <li>Set technical roadmaps and quarterly goals with Product and Delivery. Coached engineers through pair programming, design reviews and joint analysis of model results.</li>
         </ul>
 
-        <h3>Personalised AI assistant for homeowners</h3>
+        <h3>Personalised AI agents: strategy and integrations</h3>
         <ul class="achievement-list">
-          <li>Designed and implemented the agent framework and runtime so homeowners could ask about their property’s value and local market trends. Defined how the agent calls tools, handles results and streams answers.</li>
-          <li>Led long-term memory design and compared vendors for follow-up conversations. Established offline evaluations for answer quality and safety, then monitored hallucinations and user satisfaction in production.</li>
+          <li>Helped set REA Group’s strategy for personalised AI agents. Prioritised tool integrations and compared long-term memory providers for follow-up conversations, weighing answer quality, safety, latency and cost.</li>
+          <li>Designed and built the agent framework and runtime for realestate.com.au’s first real-time AI assistant. Connected the assistant to property data so homeowners could ask about valuations and local market trends.</li>
+          <li>Defined the request and response formats for tool calls and streamed answers. Evaluated quality and safety offline, then monitored hallucinations and user satisfaction in production.</li>
           <li>Kept responses within <strong>1–2 second service targets</strong> while managing costs through prompt caching and token-level accounting. Tracked time to first token, tokens per second and total latency.</li>
           <li>Introduced tracing, audit logs, rate limits and guardrails. Partnered with Security and Legal on release controls. The service passed penetration testing.</li>
         </ul>
@@ -142,13 +143,13 @@
 
         <h3>Experimentation and applied research</h3>
         <ul class="achievement-list">
-          <li>Used <strong>150+ online experiments</strong> to decide which search, ranking and personalisation changes to release. Built tools to compare mean average precision, Precision@K and Recall@K offline before A/B testing.</li>
-          <li>Implemented experiment assignment and segmentation rules. Built Databricks reports to compare results by market, date range and user segment.</li>
+          <li>Ran an estimated <strong>150–200 A/B tests</strong> over seven years at SEEK to guide changes to job search, ranking and recommendations. Evaluated relevance offline using mean average precision, Precision@K and Recall@K.</li>
+          <li>Implemented test group assignment and segmentation rules. Built Databricks reports to compare results by market, date range and user segment.</li>
         </ul>
         <div class="results" id="search-results">
           <figure class="result" id="jobsdb">
             <figcaption>
-              <span class="result-title">JobsDB · Personalised search</span>
+              <span class="result-title">JobsDB · Personalised job search</span>
               <strong>14% lift</strong>
               Overall user interaction in a Hong Kong A/B test.
             </figcaption>
@@ -203,20 +204,22 @@
           <strong>ACM RecSys 2021</strong> · <a href="https://doi.org/10.1145/3460231.3474608">Offline Evaluation Standards for Recommender Systems</a>.
           Co-developed a framework and reliability score that helped teams at SEEK identify gaps in offline testing and prioritise improvements.
         </li>
-        <li><strong>WWW ’13 Companion</strong> · <a href="https://doi.org/10.1145/2487788.2488003">FS-NER: a lightweight filter-stream approach to named entity recognition on twitter data</a>.</li>
+        <li><strong>WWW ’13 Companion</strong> · <a href="https://doi.org/10.1145/2487788.2488003">FS-NER: a lightweight filter-stream approach to named entity recognition on twitter data</a> · <a href="https://github.com/dmoliveira/FSNER">Java implementation</a>.</li>
       </ul>
 
-      <h2 id="projects">Independent AI projects</h2>
+      <h2 id="projects">Independent AI projects &amp; open source</h2>
       <ul class="compact-list">
-        <li><a href="https://github.com/dmoliveira/coding-agent-observability"><strong>AI Observatory</strong></a> — Built a self-hosted observability stack for coding agents. OpenTelemetry traces connect sessions, model generations and tool calls. Langfuse dashboards show latency percentiles, token use and reported costs.</li>
-        <li><a href="https://github.com/dmoliveira/llm-server"><strong>LLM Server</strong></a> — Built a Python service to run multiple MLX-LM servers on Apple Silicon. Supports 4-bit quantised models from Hugging Face and estimates the memory required for weights and the key-value (KV) cache.</li>
+        <li><a href="https://github.com/dmoliveira/coding-agent-observability"><strong>AI Observatory</strong></a> — Connected OpenCode sessions, model calls and tool use with OpenTelemetry traces. Built self-hosted Langfuse dashboards for p95 latency, errors, token use and reported costs.</li>
+        <li><a href="https://github.com/dmoliveira/llm-server"><strong>LLM Server</strong></a> — Built a Python service for running multiple MLX-LM servers on Apple Silicon. It estimates whether model weights and key-value caches will fit in shared memory.</li>
+        <li><a href="https://github.com/dmoliveira/ailoop"><strong>ailoop</strong></a> — Released a Python CLI that runs repeatable tasks in OpenCode, Codex and Claude Code. It saves progress, supports pause and resume, and keeps a replayable run history.</li>
         <li><a href="https://github.com/dmoliveira/adk-travel-agent"><strong>Travel date planner</strong></a> — Developed a Google Agent Development Kit (ADK) demo that combines calendar calculations with web search and optional Model Context Protocol (MCP) tools.</li>
       </ul>
+      <p><strong>Merged contributions:</strong> Added the PyTorch ecosystem announcement to the <a href="https://github.com/vllm-project/vllm/pull/11034">vLLM README</a>, corrected a Julia demo link in <a href="https://github.com/dmlc/xgboost/pull/669">XGBoost</a> and added a BERT tutorial link to <a href="https://github.com/dair-ai/ML-Papers-Explained/pull/3">ML Papers Explained</a>. Updated <a href="https://github.com/JuliaGraphics/ColorBrewer.jl/pull/7">ColorBrewer.jl</a> to accept different Julia string types.</p>
 
       <h2 id="skills">Leadership &amp; technical skills</h2>
       <div class="capability-grid">
         <p><strong>Engineering leadership:</strong> AI strategy, team design, hiring, mentoring, product roadmaps, OKRs and AI governance.</p>
-        <p><strong>Agentic AI:</strong> personalised AI agents, orchestration, tool calling, context management, memory, structured outputs and guardrails.</p>
+        <p><strong>Agentic AI:</strong> personalised AI agents, orchestration, tool calling, API integrations, context management, memory, structured outputs and guardrails.</p>
         <p><strong>Model development:</strong> LLM fine-tuning, multimodal transformers, model ablation, GPU inference, quantised model serving, caching and cost optimisation.</p>
         <p><strong>Search, recommendations and personalisation:</strong> embeddings, hybrid and semantic search, learning to rank, collaborative filtering, retrieval-augmented generation (RAG) evaluation, A/B testing and tracing.</p>
         <p><strong>Cloud and MLOps:</strong> AWS, SageMaker, Google Cloud, Vertex AI, Kubernetes, Docker, Terraform, CI/CD, Databricks and BigQuery.</p>
