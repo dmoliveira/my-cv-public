@@ -19,6 +19,8 @@ I’ve spent **10+ years** building AI that helps people find homes and jobs. At
 
 I created **Ethos Eval** to help teams decide which agent changes to ship. We ran model ablations and compared memory and orchestration strategies on the same scenarios to assess behaviour and safety. The results helped us iterate and verify fixes faster, **cutting weeks from development**. Teams can extend the framework to new tasks.
 
+[Try an example scenario](https://dmoliveira.github.io/my-cv-public/cv/human/#ethos-eval): change a property search request, then explore what to check in the model, memory and tool calls.
+
 ## Professional experience
 
 ### Senior Engineering Manager / Principal AI · [REA Group](https://www.rea-group.com/about-us/about-rea-group/)
