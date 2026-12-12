@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title description">
-  <title id="title">Diego Marinho de Oliveira — Senior AI/ML Leader</title>
-  <desc id="description">Social preview card for Diego Marinho de Oliveira, focused on production agentic AI, search and recommender systems.</desc>
+  <title id="title">Diego Marinho de Oliveira — AI/ML Engineering &amp; Applied Research</title>
+  <desc id="description">Senior Engineering Manager / Principal AI. Creator of Ethos Eval and co-author of ACM RecSys research.</desc>
   <defs>
     <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#ffffff" />
@@ -26,14 +26,14 @@
   <path d="M64 64H710" stroke="#1559c5" stroke-opacity="0.16" />
 
   <g font-family="Arial, Helvetica, sans-serif">
-    <text x="64" y="104" fill="#0d3f8f" font-size="20" font-weight="700" letter-spacing="3">AI/ML LEADERSHIP</text>
+    <text x="64" y="104" fill="#0d3f8f" font-size="20" font-weight="700" letter-spacing="3">AI/ML LEADERSHIP &amp; APPLIED RESEARCH</text>
     <text x="64" y="197" fill="#102033" font-size="66" font-weight="700" letter-spacing="-2">Diego Marinho</text>
     <text x="64" y="270" fill="#102033" font-size="66" font-weight="700" letter-spacing="-2">de Oliveira</text>
-    <text x="64" y="338" fill="#102033" font-size="31" font-weight="700">Senior AI/ML Leader</text>
-    <text x="64" y="390" fill="#1559c5" font-size="26" font-weight="700">Production Agentic AI · Search · Recommenders</text>
+    <text x="64" y="338" fill="#102033" font-size="31" font-weight="700">Senior Engineering Manager / Principal AI</text>
+    <text x="64" y="390" fill="#1559c5" font-size="26" font-weight="700">AI agents · LLMs · Search &amp; personalisation</text>
     <line x1="64" y1="446" x2="700" y2="446" stroke="#d2deed" stroke-width="2" />
-    <text x="64" y="506" fill="#506176" font-size="22" font-weight="600">Career experience:</text>
-    <text x="64" y="548" fill="#102033" font-size="25" font-weight="700">REA Group · SEEK · Catho</text>
+    <text x="64" y="506" fill="#102033" font-size="25" font-weight="700">Creator of Ethos Eval · ACM RecSys co-author</text>
+    <text x="64" y="548" fill="#506176" font-size="22" font-weight="600">REA Group · SEEK · Catho</text>
   </g>
 
   <rect x="814" y="112" width="334" height="406" rx="54" fill="url(#portrait-border)" filter="url(#portrait-shadow)" />

@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-AU">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Diego Marinho de Oliveira | AI/ML Leader</title>
+    <title>Diego Marinho de Oliveira | AI/ML Engineering &amp; Applied Research</title>
     <meta
       name="description"
-      content="Senior AI/ML leader delivering production agentic AI, search and recommender platforms; managed up to 18 people across three AI/ML teams and achieved a 14% personalized-search interaction lift."
+      content="Melbourne AI/ML leader and creator of Ethos Eval. Led three teams at REA Group, built production LLM agents and co-authored ACM RecSys research at SEEK."
     />
     <meta name="author" content="Diego Marinho de Oliveira" />
     <meta name="robots" content="index,follow,max-image-preview:large" />
@@ -25,10 +25,10 @@
 
     <meta property="og:type" content="profile" />
     <meta property="og:site_name" content="Diego Marinho de Oliveira — CV" />
-    <meta property="og:title" content="Diego Marinho de Oliveira — Senior AI/ML Leader" />
+    <meta property="og:title" content="Diego Marinho de Oliveira — AI/ML Engineering &amp; Applied Research" />
     <meta
       property="og:description"
-      content="Production AI leadership across agentic systems, search and recommender platforms; managed up to 18 people across three AI/ML teams, with a 14% search lift and multi-market impact."
+      content="Led three AI teams at REA Group. Built the agent runtime for realestate.com.au’s first AI assistant, created Ethos Eval and published at ACM RecSys."
     />
     <meta property="og:url" content="https://dmoliveira.github.io/my-cv-public/cv/human/" />
     <meta
@@ -40,16 +40,16 @@
     <meta property="og:image:height" content="630" />
     <meta
       property="og:image:alt"
-      content="Diego Marinho de Oliveira, Senior AI/ML Leader in agentic AI, search and recommenders"
+      content="Diego Marinho de Oliveira, Senior Engineering Manager / Principal AI, specialising in AI agents, search and personalisation"
     />
     <meta property="profile:first_name" content="Diego" />
     <meta property="profile:last_name" content="Marinho de Oliveira" />
 
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Diego Marinho de Oliveira — Senior AI/ML Leader" />
+    <meta name="twitter:title" content="Diego Marinho de Oliveira — AI/ML Engineering &amp; Applied Research" />
     <meta
       name="twitter:description"
-      content="Production AI leadership across agentic systems, AI search and recommender platforms."
+      content="Creator of Ethos Eval. AI agents and LLM search at REA Group, personalised recommendations at SEEK and research at ACM RecSys."
     />
     <meta
       name="twitter:image"
@@ -57,7 +57,7 @@
     />
     <meta
       name="twitter:image:alt"
-      content="Diego Marinho de Oliveira, Senior AI/ML Leader in agentic AI, search and recommenders"
+      content="Diego Marinho de Oliveira, Senior Engineering Manager / Principal AI, specialising in AI agents, search and personalisation"
     />
 
     <script type="application/ld+json">
@@ -66,15 +66,15 @@
         "@type": "ProfilePage",
         "@id": "https://dmoliveira.github.io/my-cv-public/cv/human/#profile",
         "url": "https://dmoliveira.github.io/my-cv-public/cv/human/",
-        "name": "Diego Marinho de Oliveira — AI/ML Leadership Profile",
-        "dateModified": "2026-08-04",
+        "name": "Diego Marinho de Oliveira — AI/ML Engineering & Applied Research",
+        "dateModified": "2026-12-12",
         "mainEntity": {
           "@type": "Person",
           "@id": "https://dmoliveira.github.io/my-cv-public/cv/human/#person",
           "name": "Diego Marinho de Oliveira",
           "url": "https://dmoliveira.github.io/my-cv-public/cv/human/",
           "image": "https://dmoliveira.github.io/my-cv-public/assets/photos/dmz-2.png",
-          "description": "Senior AI/ML leader delivering production AI platforms across agentic AI, search and recommender systems.",
+          "description": "AI/ML engineering leader specialising in personalised AI agents, LLM search and recommender systems. Creator of Ethos Eval and co-author of ACM RecSys research on evaluation and fairness.",
           "jobTitle": "Senior Engineering Manager / Principal AI",
           "email": "mailto:dmarinho.ai@gmail.com",
           "homeLocation": {
@@ -91,15 +91,21 @@
             "https://github.com/dmoliveira"
           ],
           "knowsAbout": [
-            "Production artificial intelligence",
-            "Agentic AI and AI agents",
-            "AI search and information retrieval",
+            "AI/ML engineering leadership",
+            "Personalised AI agents",
+            "Large language models (LLMs)",
+            "Search and information retrieval",
             "Recommender systems",
             "Multimodal AI",
-            "Online experimentation"
+            "Online experimentation",
+            "Recommender system evaluation and fairness"
           ],
           "skills": [
-            "Agent orchestration",
+            "Technical strategy and mentoring",
+            "Agent orchestration and tool calling",
+            "AI agent evaluation and model ablation studies",
+            "LLM fine-tuning and evaluation",
+            "GPU inference and cost optimisation",
             "Search ranking and reranking",
             "AI evaluation and observability",
             "AI guardrails and governance",
@@ -276,13 +282,21 @@
       .hero-top {
         display: grid;
         grid-template-columns: minmax(0, 1fr) 188px;
-        gap: clamp(24px, 5vw, 64px);
+        grid-template-areas: "name portrait" "profile portrait";
+        gap: 0 clamp(24px, 4vw, 48px);
         align-items: start;
       }
 
-      .eyebrow,
-      .section-kicker,
-      .role-label {
+      .hero-top > picture {
+        grid-area: portrait;
+        align-self: center;
+      }
+
+      .hero-profile {
+        grid-area: profile;
+      }
+
+      .eyebrow {
         margin: 0;
         color: var(--accent-dark);
         font-size: 0.78rem;
@@ -339,29 +353,17 @@
         font-weight: 700;
       }
 
-      .employer-trust {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 4px 8px;
-        align-items: center;
-        margin: -6px 0 0;
-        color: var(--muted);
-        font-size: 0.86rem;
-        font-weight: 650;
-      }
-
-      .employer-trust strong,
-      .employer-trust a {
-        color: var(--ink);
-        font-weight: 750;
-      }
-
       .hero-summary {
         max-width: 72ch;
         margin: 18px 0 0;
         color: #31445a;
         font-size: clamp(1rem, 1.6vw, 1.13rem);
         line-height: 1.65;
+      }
+
+      .hero-summary a {
+        font-weight: 700;
+        white-space: nowrap;
       }
 
       .portrait {
@@ -377,6 +379,7 @@
       .cta-row {
         display: flex;
         flex-wrap: wrap;
+        align-items: center;
         gap: 10px;
         margin-top: 20px;
       }
@@ -384,9 +387,9 @@
       .utility-row {
         display: flex;
         flex-wrap: wrap;
-        gap: 2px 16px;
+        gap: 2px 20px;
         align-items: center;
-        margin-top: 10px;
+        margin-left: 10px;
       }
 
       .utility-action {
@@ -396,9 +399,9 @@
         padding: 7px 1px;
         border: 0;
         background: transparent;
-        color: var(--muted);
+        color: var(--accent-dark);
         font: inherit;
-        font-size: 0.82rem;
+        font-size: 0.9rem;
         font-weight: 720;
         text-decoration: underline;
         text-decoration-color: rgba(80, 97, 118, 0.45);
@@ -409,81 +412,6 @@
       .utility-action:hover {
         color: var(--accent-dark);
         text-decoration-color: currentColor;
-      }
-
-      .cv-options {
-        position: relative;
-        min-width: 0;
-      }
-
-      .cv-options > summary {
-        list-style: none;
-      }
-
-      .cv-options > summary::-webkit-details-marker {
-        display: none;
-      }
-
-      .cv-options > summary::after {
-        margin-left: 4px;
-        content: "▾";
-      }
-
-      .cv-options[open] > summary::after {
-        content: "▴";
-      }
-
-      .cv-options__panel {
-        position: absolute;
-        z-index: 30;
-        top: calc(100% + 8px);
-        left: 0;
-        width: min(680px, calc(100vw - 48px));
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 8px;
-        padding: 12px;
-        border: 1px solid var(--line);
-        border-radius: 14px;
-        background: var(--surface-soft);
-        box-shadow: 0 18px 42px rgba(16, 32, 51, 0.18);
-      }
-
-      .cv-options__intro {
-        grid-column: 1 / -1;
-        margin: 0;
-        color: var(--muted);
-        font-size: 0.82rem;
-      }
-
-      .cv-option {
-        min-width: 0;
-        min-height: 54px;
-        padding: 9px 10px;
-        border: 1px solid var(--line);
-        border-radius: 10px;
-        background: #ffffff;
-        color: var(--accent-dark);
-        font: inherit;
-        text-align: left;
-        text-decoration: none;
-        cursor: pointer;
-      }
-
-      .cv-option strong,
-      .cv-option span {
-        display: block;
-      }
-
-      .cv-option span {
-        margin-top: 2px;
-        color: var(--muted);
-        font-size: 0.76rem;
-      }
-
-      .cv-option:hover {
-        border-color: rgba(21, 89, 197, 0.45);
-        text-decoration: none;
       }
 
       .button {
@@ -698,29 +626,12 @@
       }
 
       .section-heading {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) minmax(240px, 0.7fr);
-        gap: 28px;
-        align-items: end;
-        margin-bottom: 24px;
-      }
-
-      .section-title-row {
         display: flex;
-        gap: 10px;
-        align-items: center;
-      }
-
-      .section-symbol {
-        width: 24px;
-        height: 24px;
-        flex: 0 0 24px;
-        color: var(--accent-dark);
-        fill: none;
-        stroke: currentColor;
-        stroke-width: 1.75;
-        stroke-linecap: round;
-        stroke-linejoin: round;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 28px;
+        align-items: baseline;
+        margin-bottom: 24px;
       }
 
       h2 {
@@ -732,9 +643,7 @@
       }
 
       .section-summary {
-        margin: 0;
-        color: var(--muted);
-        font-size: 0.98rem;
+        font-weight: 700;
       }
 
       .experience-list {
@@ -870,18 +779,6 @@
         font-size: 0.82em;
       }
 
-      .market-context {
-        max-width: 76ch;
-        margin: 5px 0 0;
-        color: var(--muted);
-        font-size: 0.82rem;
-        line-height: 1.45;
-      }
-
-      .market-context a {
-        font-weight: 700;
-      }
-
       .date {
         margin: 0;
         padding: 5px 10px;
@@ -912,27 +809,6 @@
       strong {
         color: var(--ink);
         font-weight: 800;
-      }
-
-      .tag-row {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 7px;
-        margin-top: 16px;
-      }
-
-      .tag {
-        display: inline-flex;
-        align-items: center;
-        min-height: 28px;
-        padding: 4px 9px;
-        border: 1px solid #dce6f4;
-        border-radius: 999px;
-        background: var(--accent-soft);
-        color: #294e80;
-        font-size: 0.76rem;
-        font-weight: 700;
-        line-height: 1.2;
       }
 
       .early-career {
@@ -981,6 +857,20 @@
         gap: 16px;
       }
 
+      .framework {
+        scroll-margin-top: 24px;
+        margin-bottom: 16px;
+        padding: 18px 22px;
+        border-left: 4px solid var(--accent);
+        background: var(--surface-soft);
+      }
+
+      .framework p {
+        margin: 0;
+        max-width: 92ch;
+        color: #35495e;
+      }
+
       .system-card,
       .capability-card,
       .compact-card {
@@ -990,25 +880,6 @@
         border-radius: 22px;
         background: var(--surface);
         box-shadow: 0 12px 30px rgba(16, 32, 51, 0.05);
-      }
-
-      .system-card {
-        display: flex;
-        min-height: 260px;
-        flex-direction: column;
-      }
-
-      .system-number {
-        width: 36px;
-        height: 36px;
-        display: grid;
-        place-items: center;
-        margin-bottom: 18px;
-        border-radius: 10px;
-        background: var(--accent-soft);
-        color: var(--accent-dark);
-        font-size: 0.82rem;
-        font-weight: 850;
       }
 
       .system-card h3,
@@ -1023,18 +894,27 @@
         color: var(--muted);
       }
 
-      .system-card .tag-row {
-        margin-top: auto;
-        padding-top: 10px;
+      .system-card p:last-child {
+        margin-bottom: 0;
       }
 
-      .system-link {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        margin-top: 4px;
-        font-size: 0.9rem;
-        font-weight: 760;
+      .projects-heading {
+        margin: 24px 0 8px;
+      }
+
+      .project-links {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        color: var(--muted);
+      }
+
+      .project-links li + li {
+        margin-top: 6px;
+      }
+
+      .project-links a {
+        font-weight: 750;
       }
 
       .system-source {
@@ -1052,9 +932,9 @@
         font-weight: 760;
       }
 
-      .metric-line {
-        margin: 4px 0 12px !important;
-        color: var(--signal) !important;
+      .system-card .metric-line {
+        margin-bottom: 6px;
+        color: var(--signal);
         font-size: 0.88rem;
         font-weight: 800;
       }
@@ -1220,12 +1100,6 @@
           margin-bottom: 0;
         }
 
-        .employer-trust {
-          margin-top: 7px;
-          font-size: 0.76rem;
-          line-height: 1.35;
-        }
-
         .portrait {
           width: 84px;
           height: 84px;
@@ -1244,12 +1118,6 @@
           grid-template-columns: repeat(2, minmax(0, 1fr));
           gap: 8px;
           margin-top: 18px;
-        }
-
-        .cv-options__panel {
-          right: 0;
-          left: auto;
-          grid-template-columns: 1fr;
         }
 
         .career-journey {
@@ -1272,9 +1140,10 @@
         }
 
         .utility-row {
-          display: flex;
-          gap: 0 14px;
-          margin-top: 6px;
+          grid-column: 1 / -1;
+          justify-content: space-between;
+          gap: 0 10px;
+          margin: 0;
         }
 
         .utility-action {
@@ -1318,7 +1187,6 @@
           padding: 48px 2px 0;
         }
 
-        .section-heading,
         .experience-header {
           grid-template-columns: 1fr;
           gap: 9px;
@@ -1351,14 +1219,6 @@
         .recognition-grid,
         .education-row {
           grid-template-columns: 1fr;
-        }
-
-        .system-card {
-          min-height: 0;
-        }
-
-        .system-card .tag-row {
-          margin-top: 8px;
         }
 
         .closing-cta {
@@ -1431,17 +1291,13 @@
           letter-spacing: 0.09em;
         }
 
-        .cta-row {
-          grid-template-columns: 1fr;
-        }
-
         .utility-row {
-          display: flex;
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
         }
 
         .button {
-          justify-content: flex-start;
-          padding-inline: 14px;
+          padding-inline: 6px;
         }
 
         .mobile-jump nav {
@@ -1460,9 +1316,6 @@
           word-break: normal;
         }
 
-        .proof-value-line {
-          display: block;
-        }
       }
 
       /* Executive editorial screen system, informed by the selected A2 design study. */
@@ -1496,7 +1349,7 @@
 
         .hero {
           margin: 0 -40px;
-          padding: 38px 40px 26px;
+          padding: 32px 40px 0;
           border: 0;
           border-bottom: 1px solid var(--line);
           border-radius: 22px 22px 0 0;
@@ -1521,14 +1374,14 @@
 
         .hero-top {
           grid-template-columns: minmax(0, 1fr) 172px;
-          gap: clamp(24px, 4vw, 48px);
         }
 
         h1 {
-          max-width: 730px;
-          margin: 8px 0 8px;
-          font-size: clamp(2.5rem, 5.15vw, 4.15rem);
+          max-width: none;
+          margin: 6px 0 10px;
+          font-size: clamp(2.5rem, 5vw, 4rem);
           line-height: 1;
+          text-wrap: balance;
         }
 
         .current-role {
@@ -1536,13 +1389,8 @@
         }
 
         .positioning {
-          margin-bottom: 14px;
+          margin: 0;
           font-size: clamp(0.98rem, 1.7vw, 1.12rem);
-        }
-
-        .employer-trust {
-          margin-top: -3px;
-          font-size: 0.82rem;
         }
 
         .portrait {
@@ -1567,21 +1415,16 @@
         }
 
         .hero-summary {
-          max-width: 68ch;
+          max-width: 78ch;
           margin-top: 14px;
           font-size: clamp(1rem, 1.45vw, 1.08rem);
           line-height: 1.55;
         }
 
-        .utility-row {
-          margin-top: 4px;
-        }
-
         .proof-grid {
           gap: 0;
-          margin-top: 16px;
+          margin-top: 22px;
           border-top: 1px solid var(--line);
-          border-bottom: 1px solid var(--line);
         }
 
         .proof-card {
@@ -1596,26 +1439,26 @@
           border-right: 0;
         }
 
-        .proof-domain,
-        .proof-context {
-          font-size: 0.75rem;
+        .proof-domain {
+          font-size: 0.72rem;
         }
 
         .proof-value {
           margin-top: 5px;
           font-family: Georgia, "Times New Roman", serif;
-          font-size: clamp(1.16rem, 1.8vw, 1.42rem);
+          font-size: clamp(1.28rem, 2.2vw, 1.7rem);
           font-weight: 700;
           letter-spacing: -0.02em;
         }
 
         .proof-context {
           margin-top: 4px;
-          line-height: 1.35;
+          font-size: 0.84rem;
+          line-height: 1.4;
         }
 
         .site-nav {
-          top: 8px;
+          top: 0;
           margin: 0 -40px;
           padding: 7px 40px;
           border: 0;
@@ -1636,7 +1479,7 @@
         }
 
         #experience {
-          padding-top: 44px;
+          padding-top: 30px;
         }
 
         .section-heading {
@@ -1646,16 +1489,8 @@
           border-bottom: 1px solid var(--line);
         }
 
-        .section-title-row {
-          gap: 0;
-        }
-
-        .section-symbol {
-          display: none;
-        }
-
         h2 {
-          font-size: clamp(2rem, 3.8vw, 2.8rem);
+          font-size: clamp(2rem, 3.3vw, 2.45rem);
         }
 
         .section-summary {
@@ -1711,19 +1546,9 @@
         }
 
         .achievement-list {
-          gap: 6px;
-          max-width: 85ch;
+          gap: 8px;
+          max-width: 95ch;
           line-height: 1.5;
-        }
-
-        .tag-row {
-          gap: 6px;
-          margin-top: 12px;
-        }
-
-        .tag {
-          min-height: 25px;
-          padding: 3px 8px;
         }
 
         .early-career {
@@ -1741,8 +1566,8 @@
           --career-column-gap: 12px;
           grid-template-columns: 1fr;
           gap: 0;
-          padding-inline-start: 2rem;
-          list-style-position: outside;
+          padding-inline-start: 0;
+          list-style: none;
         }
 
         .career-journey li {
@@ -1754,17 +1579,9 @@
           border-top: 0;
         }
 
-        .career-journey li::marker {
-          color: var(--muted);
-          font-weight: 700;
-          font-variant-numeric: tabular-nums;
-        }
-
         .career-heading {
-          grid-template-columns: var(--career-mark-column) minmax(0, 1fr);
-          grid-template-areas:
-            "mark identity"
-            "mark date";
+          grid-template-columns: var(--career-mark-column) minmax(0, 1fr) auto;
+          grid-template-areas: "mark identity date";
           column-gap: var(--career-column-gap);
           row-gap: 2px;
           align-items: start;
@@ -1812,17 +1629,9 @@
           box-shadow: none;
         }
 
-        .system-card--feature {
-          min-height: 228px;
+        .system-card {
           padding: 21px;
           border-radius: 14px;
-        }
-
-        .system-number {
-          width: 32px;
-          height: 32px;
-          margin-bottom: 11px;
-          border-radius: 8px;
         }
 
         .system-source {
@@ -1830,48 +1639,6 @@
           padding: 8px 12px;
           border-radius: 0;
           background: transparent;
-        }
-
-        .system-card--compact {
-          min-height: 0;
-          grid-column: 1 / -1;
-          display: grid;
-          grid-template-columns: 42px minmax(230px, 0.75fr) minmax(0, 1.25fr);
-          grid-template-areas:
-            "number title copy"
-            "number metric copy"
-            "number tags copy";
-          gap: 2px 18px;
-          align-items: start;
-          padding: 15px 18px;
-          border-radius: 10px;
-        }
-
-        .system-card--compact .system-number {
-          grid-area: number;
-          margin: 0;
-        }
-
-        .system-card--compact h3 {
-          grid-area: title;
-          margin: 0;
-        }
-
-        .system-card--compact .metric-line {
-          grid-area: metric;
-          margin: 3px 0 0 !important;
-        }
-
-        .system-card--compact > p:not(.metric-line) {
-          grid-area: copy;
-          margin: 0;
-        }
-
-        .system-card--compact .tag-row {
-          grid-area: tags;
-          align-self: end;
-          margin: 7px 0 0;
-          padding: 0;
         }
 
         .capability-grid,
@@ -1988,12 +1755,13 @@
 
         .hero {
           margin: 0 -18px;
-          padding: 22px 18px 20px;
+          padding: 22px 18px 0;
           border-radius: 18px 18px 0 0;
         }
 
         .hero-top {
           grid-template-columns: minmax(0, 1fr) 84px;
+          grid-template-areas: "name portrait" "profile profile";
           gap: 14px;
         }
 
@@ -2004,18 +1772,22 @@
         }
 
         h1 {
-          font-size: clamp(2rem, 10vw, 2.85rem);
+          margin-bottom: 0;
+          font-size: clamp(1.85rem, 8.3vw, 2.85rem);
         }
 
         .positioning {
           margin-bottom: 0;
         }
 
-        .employer-trust,
         .eyebrow,
-        .proof-domain,
         .proof-context {
           font-size: 0.75rem;
+        }
+
+        .proof-domain {
+          font-size: 0.64rem;
+          letter-spacing: 0.045em;
         }
 
         .hero-summary {
@@ -2030,7 +1802,7 @@
 
         .proof-grid {
           grid-template-columns: repeat(2, minmax(0, 1fr));
-          margin-top: 14px;
+          margin-top: 6px;
         }
 
         .proof-card {
@@ -2046,7 +1818,7 @@
         }
 
         .proof-value {
-          font-size: clamp(1.12rem, 5vw, 1.35rem);
+          font-size: clamp(1.12rem, 4.7vw, 1.35rem);
         }
 
         .mobile-jump {
@@ -2096,7 +1868,11 @@
         .career-journey {
           --career-column-gap: 8px;
           gap: 0;
-          padding-inline-start: 2rem;
+        }
+
+        .career-heading {
+          grid-template-columns: var(--career-mark-column) minmax(0, 1fr);
+          grid-template-areas: "mark identity" "mark date";
         }
 
         .career-journey li {
@@ -2107,24 +1883,9 @@
           font-size: 0.75rem;
         }
 
-        .system-card--feature {
-          min-height: 0;
+        .system-card {
           padding: 18px;
           border-radius: 12px;
-        }
-
-        .system-card--compact {
-          display: flex;
-          padding: 18px;
-          border-radius: 12px;
-        }
-
-        .system-card--compact .system-number {
-          margin-bottom: 9px;
-        }
-
-        .system-card--compact .tag-row {
-          margin-top: 8px;
         }
 
         .capability-grid,
@@ -2158,6 +1919,26 @@
         }
       }
 
+      @media screen and (max-width: 540px) {
+        .hero-profile .divider,
+        .eyebrow .divider {
+          display: none;
+        }
+
+        .eyebrow .second-line,
+        .hero-profile .second-line {
+          display: block;
+        }
+
+        .current-role {
+          font-size: 1.05rem;
+        }
+
+        .positioning {
+          line-height: 1.4;
+        }
+      }
+
       @media screen and (max-width: 360px) {
         .page-shell {
           padding-inline: 14px;
@@ -2176,6 +1957,10 @@
           width: 72px;
           height: 72px;
           border-radius: 16px;
+        }
+
+        h1 {
+          font-size: 7.9vw;
         }
 
         .eyebrow {
@@ -2223,7 +2008,7 @@
       @media print {
         @page {
           size: A4;
-          margin: 8mm 9mm;
+          margin: 11mm 13mm;
         }
 
         html {
@@ -2235,8 +2020,8 @@
           background: #ffffff;
           color: #111111;
           font-family: Arial, Helvetica, sans-serif;
-          font-size: 9pt;
-          line-height: 1.25;
+          font-size: 10pt;
+          line-height: 1.3;
         }
 
         .page-shell {
@@ -2251,13 +2036,9 @@
         .utility-row,
         .mobile-actions,
         .portrait,
-        .screen-only,
         .closing-cta,
         footer,
-        .tag-row,
-        .section-symbol,
         .external-mark,
-        .market-context,
         .company-mark,
         .career-mark,
         .system-source {
@@ -2266,7 +2047,7 @@
 
         .hero {
           overflow: visible;
-          padding: 0 0 4mm;
+          padding: 0 0 3mm;
           border: 0;
           border-bottom: 1px solid #aeb9c7;
           border-radius: 0;
@@ -2283,18 +2064,19 @@
           display: block;
         }
 
-        h1 {
-          margin: 1mm 0;
-          font-family: Georgia, "Times New Roman", serif;
-          font-size: 23pt;
-          letter-spacing: -0.03em;
+        .eyebrow {
+          font-size: 8pt;
         }
 
-        .eyebrow,
-        .section-kicker,
-        .role-label {
-          font-size: 8pt;
-          letter-spacing: 0.08em;
+        .hero-summary a {
+          white-space: normal;
+        }
+
+        h1 {
+          margin: 0 0 1mm;
+          font-family: Georgia, "Times New Roman", serif;
+          font-size: 25pt;
+          letter-spacing: -0.03em;
         }
 
         .current-role {
@@ -2304,43 +2086,40 @@
 
         .positioning {
           margin-bottom: 1mm;
-          font-size: 9.5pt;
-        }
-
-        .employer-trust {
-          margin: 0 0 1mm;
-          font-size: 8pt;
+          font-size: 10pt;
         }
 
         .hero-summary {
           max-width: none;
           margin: 2mm 0 0;
           color: #222222;
-          font-size: 9.1pt;
-          line-height: 1.24;
+          font-size: 10pt;
+          line-height: 1.3;
         }
 
         .print-contact {
           display: block !important;
           margin: 1.5mm 0 0;
-          font-size: 8pt;
+          font-size: 9pt;
         }
 
         .proof-grid {
           grid-template-columns: repeat(4, minmax(0, 1fr));
-          gap: 2mm;
+          gap: 3mm;
           margin-top: 3mm;
         }
 
         .proof-card {
-          padding: 2mm;
-          border: 1px solid #ccd4df;
-          border-radius: 2mm;
+          padding: 1.5mm 0 0;
+          border: 0;
+          border-top: 1px solid #aeb9c7;
+          border-radius: 0;
           background: #ffffff;
         }
 
         .proof-value {
-          font-size: 14pt;
+          margin-top: 1mm;
+          font-size: 13pt;
         }
 
         .proof-domain {
@@ -2349,8 +2128,9 @@
         }
 
         .proof-context {
-          margin-top: 0;
-          font-size: 8pt;
+          margin-top: 0.6mm;
+          font-size: 8.8pt;
+          line-height: 1.25;
         }
 
         .content-section {
@@ -2365,7 +2145,7 @@
         h2 {
           margin: 0.5mm 0 0;
           font-family: Georgia, "Times New Roman", serif;
-          font-size: 14pt;
+          font-size: 16pt;
           break-after: avoid;
         }
 
@@ -2374,13 +2154,14 @@
         }
 
         .experience-list {
-          gap: 2mm;
+          gap: 3mm;
         }
 
         .experience-card {
-          padding: 2.5mm 3mm;
-          border: 1px solid #cbd4df;
-          border-radius: 2mm;
+          padding: 1.5mm 0 0;
+          border: 0;
+          border-top: 1px solid #cbd4df;
+          border-radius: 0;
           box-shadow: none;
           break-inside: avoid;
         }
@@ -2397,13 +2178,13 @@
 
         h3 {
           margin: 0;
-          font-size: 9.3pt;
+          font-size: 11pt;
           break-after: avoid;
         }
 
         .organization,
         .date {
-          font-size: 8pt;
+          font-size: 9.5pt;
         }
 
         .date {
@@ -2428,16 +2209,26 @@
         }
 
         .early-career {
-          margin: 1mm 0 0;
-          padding: 1.5mm 2mm;
-          font-size: 8pt;
+          margin: 0;
+          padding: 1.5mm 0 0;
+          border: 0;
+          border-top: 1px solid #cbd4df;
+          border-radius: 0;
+          background: none;
+          font-size: 9pt;
           break-inside: avoid;
+        }
+
+        .early-career > strong {
+          margin-bottom: 1mm;
+          font-size: 11pt;
         }
 
         .career-journey {
           display: block;
           margin: 0;
-          padding-left: 4mm;
+          padding-left: 0;
+          list-style: none;
         }
 
         .career-journey li {
@@ -2449,6 +2240,10 @@
           gap: 2mm;
         }
 
+        .career-date {
+          font-size: 9pt;
+        }
+
         .career-detail {
           display: none;
         }
@@ -2458,28 +2253,36 @@
           padding-top: 0;
         }
 
+        .framework {
+          margin-bottom: 3mm;
+          padding: 1mm 0 1mm 3mm;
+          background: none;
+        }
+
+        .framework p {
+          max-width: none;
+          color: #222222;
+        }
+
         .card-grid,
         .capability-grid,
         .recognition-grid,
         .education-row {
           grid-template-columns: repeat(2, minmax(0, 1fr));
-          gap: 2mm;
+          gap: 2.5mm 6mm;
         }
 
         .system-card,
         .capability-card,
         .compact-card {
           min-height: 0;
-          padding: 2.5mm 3mm;
-          border: 1px solid #cbd4df;
-          border-radius: 2mm;
+          padding: 2mm 0 0;
+          border: 0;
+          border-top: 1px solid #cbd4df;
+          border-radius: 0;
           background: #ffffff;
           box-shadow: none;
           break-inside: avoid;
-        }
-
-        .system-number {
-          display: none;
         }
 
         .system-card p,
@@ -2489,18 +2292,27 @@
         .languages {
           margin-bottom: 1mm;
           color: #222222;
-          font-size: 8.1pt;
-          line-height: 1.22;
+          font-size: 9.6pt;
+          line-height: 1.3;
         }
 
-        .metric-line {
-          margin: 0.5mm 0 1mm !important;
-          color: #174f45 !important;
-          font-size: 8.1pt !important;
+        .system-card .metric-line {
+          margin: 0 0 1mm;
+          font-size: 9pt;
         }
 
-        .system-link {
-          display: none;
+        .projects-heading {
+          margin: 3mm 0 1mm;
+        }
+
+        .project-links {
+          color: #222222;
+          font-size: 9.6pt;
+        }
+
+        .project-links a {
+          color: var(--accent-dark);
+          text-decoration: underline;
         }
 
         .clean-list {
@@ -2523,13 +2335,16 @@
         }
 
         .education-item {
-          padding: 2mm;
-          border-radius: 1.5mm;
+          padding: 2mm 0 0;
+          border: 0;
+          border-top: 1px solid #cbd4df;
+          border-radius: 0;
+          background: none;
         }
 
         .education-item span {
           margin-top: 0;
-          font-size: 8pt;
+          font-size: 9pt;
         }
 
         a {
@@ -2546,15 +2361,8 @@
       <header class="hero" id="overview">
         <div class="hero-top">
           <div>
-            <p class="eyebrow">Melbourne, Australia · AI/ML leadership</p>
+            <p class="eyebrow">Melbourne, Australia <span class="divider">·</span> <span class="second-line">10+ years in AI/ML</span></p>
             <h1>Diego Marinho de Oliveira</h1>
-            <p class="current-role">Senior Engineering Manager / Principal AI</p>
-            <p class="positioning">Production Agentic AI, Search &amp; Recommender Platforms</p>
-            <p class="employer-trust">
-              <strong>Industry career since 2009</strong><span aria-hidden="true">·</span>
-              <span>AI leadership across property and employment marketplaces</span><span aria-hidden="true">·</span>
-              <a href="#career-history">9 industry organisations</a>
-            </p>
           </div>
           <picture>
             <source
@@ -2572,6 +2380,16 @@
               fetchpriority="high"
             />
           </picture>
+          <div class="hero-profile">
+            <p class="current-role">Senior Engineering Manager <span class="divider">/</span> <span class="second-line">Principal AI</span></p>
+            <p class="positioning">AI agents, search &amp; personalisation <span class="divider">·</span> <span class="second-line">Applied ML research</span></p>
+            <p class="hero-summary">
+              At REA Group, I led three teams and built the agent runtime for realestate.com.au’s first
+              real-time AI assistant. I created <a href="#ethos-eval">Ethos Eval</a>, which helped teams
+              cut weeks from AI agent development and fix issues faster. At SEEK, I co-authored <a href="#recognition">ACM RecSys research</a>
+              on evaluation and bias in job recommendations.
+            </p>
+          </div>
         </div>
 
         <div class="cta-row" role="group" aria-label="Contact and CV actions">
@@ -2579,53 +2397,42 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zm0 2 9 6 9-6H3zm18 10V9.4l-8.45 5.63a1 1 0 0 1-1.1 0L3 9.4V17h18z" /></svg>
             Email Diego
           </a>
-          <details class="cv-options">
-            <summary class="button">CV options</summary>
-            <div class="cv-options__panel">
-              <p class="cv-options__intro">Choose the format that best suits your review.</p>
-              <a class="cv-option" href="detailed/" data-track="detailed-cv-primary"><strong>Detailed CV</strong><span>Expanded leadership history</span></a>
-              <button class="cv-option" type="button" data-action="print" data-track="print-concise" data-track-manual hidden><strong>Print concise PDF</strong><span>Two-page summary of this CV</span></button>
-              <a class="cv-option" href="../../cv/ats/" data-track="ats"><strong>ATS-friendly CV</strong><span>Simple, keyword-rich layout</span></a>
-            </div>
-          </details>
-        </div>
-
-        <p class="hero-summary">
-          AI/ML leader with <strong>10+ years</strong> shipping production systems across Oceania, Asia and South
-          America—managing up to 18 data science and ML engineering professionals across three teams, from strategy to consumer and business impact in agents,
-          search, recommendations and multimodal AI.
-        </p>
-
-        <div class="utility-row" role="group" aria-label="Professional profiles">
-          <a class="utility-action" href="https://www.linkedin.com/in/dmztheone/" target="_blank" rel="me noopener noreferrer" data-track="linkedin">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
-          <a class="utility-action screen-only" href="https://github.com/dmoliveira" target="_blank" rel="me noopener noreferrer" data-track="github">GitHub<span class="sr-only"> (opens in a new tab)</span></a>
+          <a class="button" href="../pdf/Diego-Marinho-de-Oliveira-CV.pdf" download data-track="download-concise">Download PDF</a>
+          <div class="utility-row">
+            <a class="utility-action" href="detailed/" data-track="detailed-cv-primary">Detailed CV</a>
+            <a class="utility-action" href="../ats/" data-track="ats">ATS-friendly CV</a>
+            <a class="utility-action" href="https://www.linkedin.com/in/dmztheone/" target="_blank" rel="me noopener noreferrer" data-track="linkedin">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
+            <a class="utility-action" href="https://github.com/dmoliveira" target="_blank" rel="me noopener noreferrer" data-track="github">GitHub<span class="sr-only"> (opens in a new tab)</span></a>
+          </div>
         </div>
         <p class="print-contact" hidden>
-          Melbourne, Victoria, Australia · dmarinho.ai@gmail.com · linkedin.com/in/dmztheone
+          <a href="mailto:dmarinho.ai@gmail.com">dmarinho.ai@gmail.com</a> ·
+          <a href="https://www.linkedin.com/in/dmztheone/">linkedin.com/in/dmztheone</a> ·
+          <a href="https://github.com/dmoliveira">github.com/dmoliveira</a>
         </p>
 
         <section aria-labelledby="production-scope-title">
           <h2 class="sr-only" id="production-scope-title">Production AI scope</h2>
           <ul class="proof-grid">
             <li class="proof-card">
-              <span class="proof-domain">Agentic AI</span>
-              <strong class="proof-value">First conversational AI</strong>
-              <span class="proof-context">Real-time at realestate.com.au</span>
+              <span class="proof-domain">Team leadership</span>
+              <strong class="proof-value">Up to 18</strong>
+              <span class="proof-context">Data scientists and ML engineers across three teams</span>
             </li>
             <li class="proof-card">
-              <span class="proof-domain">Personalized search</span>
+              <span class="proof-domain">LLM search</span>
+              <strong class="proof-value">1 month</strong>
+              <span class="proof-context">From design to live property search on AWS</span>
+            </li>
+            <li class="proof-card">
+              <span class="proof-domain">JobsDB search</span>
               <strong class="proof-value">14% lift</strong>
-              <span class="proof-context">Overall user interaction · JobsDB HK</span>
+              <span class="proof-context">Overall user interaction in a Hong Kong A/B test</span>
             </li>
             <li class="proof-card">
-              <span class="proof-domain">Recommenders</span>
-              <strong class="proof-value">7 Asia + ANZ</strong>
-              <span class="proof-context">MY, SG, PH, TH, ID, HK and VN</span>
-            </li>
-            <li class="proof-card">
-              <span class="proof-domain">Leadership</span>
-              <strong class="proof-value">Up to 18 people</strong>
-              <span class="proof-context">Managed across three AI/ML teams and cross-functional delivery</span>
+              <span class="proof-domain">Experimentation</span>
+              <strong class="proof-value">150+ tests</strong>
+              <span class="proof-context">Online experiments in search, ranking and personalisation</span>
             </li>
           </ul>
         </section>
@@ -2634,9 +2441,9 @@
       <nav class="site-nav" aria-label="CV sections">
         <div class="nav-links">
           <a href="#experience">Experience</a>
-          <a href="#systems">AI systems</a>
-          <a href="#capabilities">Capabilities</a>
-          <a href="#recognition">Recognition</a>
+          <a href="#systems">AI projects</a>
+          <a href="#capabilities">Skills</a>
+          <a href="#recognition">Research &amp; education</a>
         </div>
         <a class="nav-contact" href="mailto:dmarinho.ai@gmail.com?subject=AI%2FML%20leadership%20opportunity">Contact Diego</a>
       </nav>
@@ -2645,97 +2452,85 @@
         <summary>Jump to a section</summary>
         <nav aria-label="Mobile CV sections">
           <a href="#experience">Experience</a>
-          <a href="#systems">AI systems</a>
-          <a href="#capabilities">Capabilities</a>
-          <a href="#recognition">Recognition</a>
+          <a href="#systems">AI projects</a>
+          <a href="#capabilities">Skills</a>
+          <a href="#recognition">Research &amp; education</a>
         </nav>
       </details>
 
       <section class="content-section" id="experience" aria-labelledby="experience-title">
         <div class="section-heading">
-          <div>
-            <p class="section-kicker">Career</p>
-            <div class="section-title-row">
-              <svg class="section-symbol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="7" width="18" height="13" rx="2" /><path d="M9 7V4h6v3M3 12h18m-11 0v2h4v-2" /></svg>
-              <h2 id="experience-title" tabindex="-1">Professional experience</h2>
-            </div>
-          </div>
-          <p class="section-summary">
-            A record of building teams and shipping measurable AI systems across property, employment and hiring marketplaces.
-          </p>
+          <h2 id="experience-title" tabindex="-1">Professional experience</h2>
+          <a class="section-summary" href="detailed/">View detailed CV →</a>
         </div>
 
         <div class="experience-list">
           <article class="experience-card experience-card--current">
             <header class="experience-header">
               <div>
-                <p class="role-label">Current role</p>
                 <h3>Senior Engineering Manager / Principal AI</h3>
                 <p class="organization">Machine Learning · <a class="company-lockup" href="https://www.rea-group.com/about-us/about-rea-group/" target="_blank" rel="noopener noreferrer"><span class="company-mark" aria-hidden="true"><img src="../../assets/logos/rea-group.svg" alt="" /></span><span>REA Group<span class="sr-only"> (opens in a new tab)</span><span class="external-mark" aria-hidden="true">↗</span></span></a> · Melbourne, Australia</p>
-                <p class="market-context">Global digital property business · home to realestate.com.au.</p>
               </div>
               <p class="date"><time datetime="2024-04">Apr 2024</time> — Present</p>
             </header>
             <ul class="achievement-list">
               <li>
-                Built and managed up to <strong>18 data science and ML engineering professionals across three teams</strong>, partnering with Product Managers, Heads of Product, Delivery Managers/Leads, UX/Design, Security, Legal, Consumer and GTM leaders.
+                Built and managed <strong>three teams</strong> with up to 18 data scientists and ML engineers.
+                Set the AI roadmap with Product and coached engineers through design reviews and pair programming.
               </li>
               <li>
-                Designed and implemented the end-to-end GenAI property-search solution, including evaluation and structured outputs; led its cloud-scale deployment in <strong>one month</strong>, helping change a search approach established over <strong>25+ years</strong>.
+                Designed and built the <strong>AI agent framework and runtime</strong> for homeowners to ask about
+                property values and local market trends. Led the design and evaluation of long-term memory.
               </li>
               <li>
-                Designed and implemented the AI agent framework and production agentic runtime for realestate.com.au’s <strong>first production, real-time conversational AI</strong>—including tool access, guardrails and request/response contracts—and led the design, evaluation and vendor comparison for memory.
+                Built <strong>natural-language property search</strong> and led its deployment on AWS in one month.
+                Developed the LLM fine-tuning and evaluation framework to reduce inference costs.
+              </li>
+              <li>
+                Kept production responses within <strong>1–2 second service targets</strong> while controlling
+                inference spend with prompt caching and per-token cost tracking.
+              </li>
+              <li>
+                Introduced offline quality and safety tests, live monitoring for hallucinations and guardrails
+                on tool use. Worked with Security to pass penetration testing.
               </li>
               <li class="print-secondary">
-                Designed real-time multimodal inference across golden-set creation, evaluation and serving, combining
-                listing text and images to expose <strong>45+ property attributes</strong>.
-              </li>
-              <li class="print-secondary">
-                Owned GenAI economics and latency through prompt caching, token-level cost tracking and performance
-                controls, keeping production responses within <strong>1–2 second</strong> service-level targets.
-              </li>
-              <li>
-                Led the definition and rollout of AI governance controls across rate limiting, evaluation, monitoring and guardrails; partnered with Security to ensure the penetration test was completed and the solution passed its security checks.
+                Designed a <strong>multimodal transformer</strong> that identifies 45+ property features in real time
+                from listing photos and descriptions.
               </li>
             </ul>
-            <div class="tag-row" role="group" aria-label="REA role capabilities">
-              <span class="tag">Agentic AI</span><span class="tag">AI agents</span><span class="tag">AI search</span>
-              <span class="tag">Multimodal AI</span><span class="tag">Evaluation</span><span class="tag">Governance</span>
-            </div>
           </article>
 
           <article class="experience-card">
             <header class="experience-header">
               <div>
-                <h3>AI / Data Scientist Manager; Senior Data Scientist; Data Scientist</h3>
+                <h3>AI / Data Scientist Manager</h3>
                 <p class="organization"><a class="company-lockup" href="https://au.seek.com/about" target="_blank" rel="noopener noreferrer"><span class="company-mark" aria-hidden="true"><img src="../../assets/logos/seek.svg" alt="" /></span><span>SEEK<span class="sr-only"> (opens in a new tab)</span><span class="external-mark" aria-hidden="true">↗</span></span></a> · Melbourne, Australia</p>
-                <p class="market-context">Online employment marketplace operating across Australia, New Zealand and Asia.</p>
               </div>
               <p class="date"><time datetime="2017-03">Mar 2017</time> — <time datetime="2024-04">Apr 2024</time></p>
             </header>
             <ul class="achievement-list">
               <li>
-                Built and led a global data science team of approximately 10 while hiring across multiple AI teams.
+                Advanced from Data Scientist to Senior Data Scientist and then manager. Built and led a
+                <strong>global team of about 10 data scientists</strong> and hired across multiple AI teams.
               </li>
               <li>
-                Across controlled online experiments in ANZ and seven Asian markets, delivered
-                <strong>5–10x gains in a primary recommendation metric</strong>, with a <strong>12x peak uplift</strong> in one market.
+                Rebuilt JobsDB search to rerank jobs using each candidate’s recent activity. A Hong Kong
+                A/B test showed a <strong>14% lift in overall user interaction</strong>.
               </li>
               <li>
-                Delivered a unified recommender platform across ANZ and <strong>seven Asian markets</strong>—MY, SG, PH, TH, ID, HK and VN—serving millions of users across real-time homepage, email and push experiences.
+                Unified recommendations for millions of jobseekers across <strong>Australia, New Zealand and seven
+                Asian markets</strong>, serving the homepage, email and push notifications.
               </li>
               <li>
-                Designed and implemented the end-to-end JobsDB AI search replacement—from source-data ingestion and enrichment through synonym expansion, AI-enriched lists, retrieval and behaviour-aware reranking—delivering a <strong>14% lift in overall user interaction</strong> in a controlled Hong Kong experiment.
+                Used <strong>150+ online experiments</strong> to select search and ranking changes.
+                Market-specific tests showed 5–10× gains in a primary recommendation metric, peaking at 12× in one market.
               </li>
-              <li class="print-secondary">
-                Used <strong>150+ online experiments</strong> to de-risk search, ranking and personalization decisions,
-                alongside offline evaluation and load testing for approximately 500 ms recommendation targets.
+              <li>
+                Co-developed a <strong>reliability score for offline evaluation</strong> that helped SEEK teams
+                identify flaws in how they tested recommenders before live experiments.
               </li>
             </ul>
-            <div class="tag-row" role="group" aria-label="SEEK role capabilities">
-              <span class="tag">Recommender systems</span><span class="tag">Search ranking</span>
-              <span class="tag">Experimentation</span><span class="tag">Multi-market platforms</span>
-            </div>
           </article>
 
           <article class="experience-card">
@@ -2743,23 +2538,19 @@
               <div>
                 <h3>Lead Data Scientist</h3>
                 <p class="organization"><a class="company-lockup" href="https://www.catho.com.br/ajuda/candidatos/sobre-a-catho/institucional/498/" target="_blank" rel="noopener noreferrer"><span class="company-mark" aria-hidden="true"><img src="../../assets/logos/catho-logo.jpg" alt="" /></span><span>Catho<span class="sr-only"> (opens in a new tab)</span><span class="external-mark" aria-hidden="true">↗</span></span></a> · São Paulo, Brazil</p>
-                <p class="market-context">Brazilian technology and online recruitment platform.</p>
               </div>
               <p class="date"><time datetime="2015-07">Jul 2015</time> — <time datetime="2017-02">Feb 2017</time></p>
             </header>
             <ul class="achievement-list">
               <li>
-                Led a small team of data scientists and engineers delivering production recommender systems for candidates and hirers, improving both candidate and hirer experiences through real-time systems at scale, including <strong>more than 115% uplift in a primary user engagement metric</strong>.
-              </li>
-              <li class="print-secondary">
-                Delivered hybrid recommenders combining collaborative filtering and content-based methods, applying
-                NLP and machine learning to hiring-marketplace challenges.
+                Led the team that built real-time recommendations for candidates and employers.
+                A primary user engagement metric rose by <strong>more than 115%</strong>.
               </li>
             </ul>
           </article>
 
           <div class="early-career" id="career-history">
-            <strong>Earlier AI/ML and software engineering journey · <time datetime="2006">2006</time> — <time datetime="2015">2015</time></strong>
+            <strong>Earlier experience</strong>
             <ol class="career-journey">
               <li><span class="career-heading"><span class="career-mark career-mark--wordmark" aria-hidden="true"><img src="../../assets/logos/appus.png" alt="" /></span><span class="career-identity"><b>Machine Learning Engineer</b> · <span class="career-employer-group"><a href="https://www.gruporbs.com.br/">RBS Group</a> / <a href="https://www.appus.com/">Appus</a></span></span><span class="career-date"><time datetime="2013">2013</time>–<time datetime="2015">2015</time></span></span><span class="career-detail">Built recommender systems, NLP, forecasting and classification with Python, Scala, Java, AWS, Redis and MongoDB.</span></li>
               <li><span class="career-heading"><span class="career-mark" aria-hidden="true">ZUN</span><span class="career-identity"><b>Machine Learning Specialist</b> · Zunnit Technologies</span><span class="career-date"><time datetime="2013">2013</time></span></span><span class="career-detail">Developed large-scale information retrieval and content recommendations for commerce and news using Java and Python.</span></li>
@@ -2773,105 +2564,99 @@
 
       <section class="content-section" id="systems" aria-labelledby="systems-title">
         <div class="section-heading">
-          <div>
-            <p class="section-kicker">Selected work</p>
-            <div class="section-title-row">
-              <svg class="section-symbol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="7" height="7" rx="1" /><rect x="14" y="4" width="7" height="7" rx="1" /><rect x="8.5" y="15" width="7" height="6" rx="1" /><path d="M6.5 11v2h11v-2M12 13v2" /></svg>
-              <h2 id="systems-title">AI systems shipped</h2>
-            </div>
-          </div>
-          <p class="section-summary">
-            Representative systems spanning AI agents, multimodal inference, information retrieval and recommendations.
-          </p>
+          <h2 id="systems-title">Selected AI projects</h2>
         </div>
+
+        <article class="framework" id="ethos-eval">
+          <h3>Ethos Eval · AI agent evaluation framework</h3>
+          <p>
+            I built Ethos Eval to help teams decide which agent changes to ship. Teams ran model ablations
+            and compared memory and orchestration strategies on the same scenarios to see how each change
+            affected behaviour and safety. They can extend the framework to new tasks.
+          </p>
+        </article>
 
         <div class="card-grid">
-          <article class="system-card system-card--feature">
-            <span class="system-number" aria-hidden="true">01</span>
-            <h3>First real-time conversational AI</h3>
-            <p class="metric-line">Production · consumer-facing · scalable in cloud</p>
+          <article class="system-card">
+            <p class="metric-line">REA Group · Personalised AI agents</p>
+            <h3>“Why has my home’s value changed?”</h3>
             <p>
-              Designed and implemented the AI agent framework and production agentic runtime for realestate.com.au’s first production, real-time conversational AI—including tool access, guardrails and request/response contracts—and led the design, evaluation and vendor comparison for memory.
+              Built the interfaces that let the assistant call tools and stream answers about a homeowner’s
+              property. Compared memory providers for follow-up conversations and tracked answer quality,
+              time to first token and cost in production.
             </p>
-            <div class="tag-row"><span class="tag">AI agents</span><span class="tag">Tool use</span><span class="tag">Observability</span></div>
           </article>
 
-          <article class="system-card system-card--feature">
-            <span class="system-number" aria-hidden="true">02</span>
-            <h3>GenAI property search</h3>
-            <p class="metric-line">Helped change a 25+ year search approach in one month</p>
+          <article class="system-card">
+            <p class="metric-line">REA Group · LLM fine-tuning</p>
+            <h3>“Three bedrooms in Richmond under $2m”</h3>
             <p>
-              Designed and implemented the end-to-end GenAI property-search solution, including evaluation and structured outputs; led its cloud-scale deployment in one month, helping change a search approach established over 25+ years.
+              Used structured LLM outputs to turn everyday language into search filters. Created a reference
+              set of queries and expected filters, then led engineers testing a lower-cost, fine-tuned model
+              on Amazon SageMaker.
             </p>
-            <div class="tag-row"><span class="tag">Generative AI</span><span class="tag">AI search</span><span class="tag">Production</span></div>
           </article>
 
-          <p class="system-source"><strong>Related public coverage:</strong> <a href="https://www.mediaweek.com.au/rea-group-unveils-openai-powered-realassist/" target="_blank" rel="noopener noreferrer">realestate.com.au’s AI search and conversational experience — Mediaweek<span class="sr-only"> (opens in a new tab)</span> <span aria-hidden="true">↗</span></a></p>
-
-          <article class="system-card system-card--compact">
-            <span class="system-number" aria-hidden="true">03</span>
-            <h3>Unified recommender platform</h3>
-            <p class="metric-line">ANZ + seven Asian markets</p>
+          <article class="system-card">
+            <p class="metric-line">REA Group · Multimodal inference</p>
+            <h3>Finding 45+ features in property listings</h3>
             <p>
-              Replaced isolated market solutions with a reusable platform serving millions across real-time homepage, email and push recommendations in MY, SG, PH, TH, ID, HK, VN and ANZ.
+              Combined photos and listing text in a transformer to identify features such as solar panels
+              and fireplaces in real time. Led the team from human and AI labelling through evaluation
+              and model serving.
             </p>
-            <div class="tag-row"><span class="tag">Recommenders</span><span class="tag">Ranking</span><span class="tag">Experimentation</span></div>
           </article>
 
-          <article class="system-card system-card--compact">
-            <span class="system-number" aria-hidden="true">04</span>
-            <h3>Multimodal attribute extraction</h3>
-            <p class="metric-line">45+ property attributes in real time</p>
+          <article class="system-card">
+            <p class="metric-line">SEEK · Recommender systems</p>
+            <h3>Matching jobs to candidate preferences</h3>
             <p>
-              Delivered production computer vision and multimodal transformer inference that extracted semantic
-              property-photo attributes for downstream search and listing quality.
+              Combined candidate behaviour with multilingual job content for retrieval and ranking.
+              Measured precision and recall before A/B testing, and load-tested the service against
+              a response target of about 500 ms.
             </p>
-            <div class="tag-row"><span class="tag">Multimodal AI</span><span class="tag">Computer vision</span><span class="tag">Transformers</span></div>
           </article>
+          <p class="system-source"><strong>Related public coverage:</strong> <a href="https://www.mediaweek.com.au/rea-group-unveils-openai-powered-realassist/">OpenAI-powered realAssist</a> · <a href="https://help.realestate.com.au/hc/en-us/articles/55860282166937-How-AI-Search-works-on-realestate-com-au">How AI Search works on realestate.com.au</a></p>
         </div>
+        <h3 class="projects-heading">Open-source projects</h3>
+        <ul class="project-links">
+          <li><a href="https://github.com/dmoliveira/coding-agent-observability">AI Observatory</a> — Traced coding agents with OpenTelemetry and built Langfuse dashboards for tool calls, p95 latency, token use and reported costs.</li>
+          <li><a href="https://github.com/dmoliveira/llm-server">LLM Server</a> — Built a Python service to run 4-bit quantised models on Apple Silicon with MLX-LM and estimate memory needs for model weights and the KV cache.</li>
+        </ul>
       </section>
 
       <section class="content-section" id="capabilities" aria-labelledby="capabilities-title">
         <div class="section-heading">
-          <div>
-            <p class="section-kicker">Expertise</p>
-            <div class="section-title-row">
-              <svg class="section-symbol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16" /><circle cx="9" cy="6" r="2" /><circle cx="15" cy="12" r="2" /><circle cx="7" cy="18" r="2" /></svg>
-              <h2 id="capabilities-title">Leadership + technical depth</h2>
-            </div>
-          </div>
-          <p class="section-summary">
-            Hands-on technical judgement paired with team, product and operating leadership for production AI.
-          </p>
+          <h2 id="capabilities-title">Leadership &amp; technical skills</h2>
         </div>
 
         <div class="capability-grid">
           <article class="capability-card">
-            <h3>Agentic AI &amp; GenAI</h3>
+            <h3>Engineering leadership</h3>
             <p>
-              AI agents, agent orchestration, tool calling, stateful workflows, memory, structured outputs, embeddings,
-              evaluation, guardrails and fine-tuning.
+              AI strategy, team design, hiring, mentoring, technical roadmaps, quarterly OKRs and AI governance
+              with Product, Security and Legal.
             </p>
           </article>
           <article class="capability-card">
-            <h3>AI search &amp; recommendations</h3>
+            <h3>LLMs &amp; agentic AI</h3>
             <p>
-              Information retrieval, hybrid and semantic search, search relevance, ranking and reranking,
-              learning-to-rank, sequential recommenders and large-scale personalization.
+              Agent orchestration, tool calling, context and memory, structured outputs, guardrails,
+              fine-tuning and retrieval-augmented generation (RAG) evaluation.
             </p>
           </article>
           <article class="capability-card">
-            <h3>Evaluation, safety &amp; MLOps</h3>
+            <h3>Inference &amp; MLOps</h3>
             <p>
-              Agent evaluation, continuous evaluation, online experimentation, observability, tracing, guardrails,
-              AI governance, latency and cost control across AWS, GCP and Vertex AI.
+              GPU inference, prompt caching, cost and latency optimisation, model monitoring, tracing,
+              AWS SageMaker, Google Cloud Vertex AI, Docker and Kubernetes.
             </p>
           </article>
           <article class="capability-card">
-            <h3>Teams &amp; strategy</h3>
+            <h3>Machine learning &amp; search</h3>
             <p>
-              Organization design, hiring, mentoring, executive OKRs and cross-functional product strategy—translating
-              AI opportunities into reliable systems, reusable platforms and measurable outcomes.
+              Python, SQL, PyTorch, XGBoost, Spark, embeddings, hybrid and semantic search, learning to rank,
+              collaborative filtering and online experimentation.
             </p>
           </article>
         </div>
@@ -2879,34 +2664,25 @@
 
       <section class="content-section" id="recognition" aria-labelledby="recognition-title">
         <div class="section-heading">
-          <div>
-            <p class="section-kicker">Research &amp; recognition</p>
-            <div class="section-title-row">
-              <svg class="section-symbol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 3h8v5a4 4 0 0 1-8 0V3Z" /><path d="M8 5H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4m-4 1v5m-4 4h8m-6-4h4" /></svg>
-              <h2 id="recognition-title">Grounded in the field</h2>
-            </div>
-          </div>
-          <p class="section-summary">
-            Industry recognition, recommender-systems research and a computer science foundation.
-          </p>
+          <h2 id="recognition-title">Research &amp; education</h2>
         </div>
 
         <div class="recognition-grid">
-          <article class="compact-card">
-            <h3>Selected recognition</h3>
-            <ul class="clean-list">
-              <li>Winner, REA Hackdays — Hack it Forward Award for Community, Social &amp; Environmental Good (2024)</li>
-              <li>Top performer, Databricks Gen-AI Australia Cup (2023)</li>
-              <li class="print-secondary">Winner, SEEK International Volponi Award (2017)</li>
-              <li class="print-secondary">Student Medal for Excellence, B.Sc. Computer Science (2009)</li>
-            </ul>
-          </article>
           <article class="compact-card">
             <h3>Selected publications</h3>
             <ul class="clean-list">
               <li><a href="https://doi.org/10.1145/3523227.3547404" target="_blank" rel="noopener noreferrer"><strong>Imbalanced Data Sparsity as a Source of Unfair Bias in Collaborative Filtering</strong> <span class="sr-only"> (opens in a new tab)</span><span class="external-mark" aria-hidden="true">↗</span></a> · RecSys 2022</li>
               <li><a href="https://doi.org/10.1145/3460231.3474608" target="_blank" rel="noopener noreferrer"><strong>Offline Evaluation Standards for Recommender Systems</strong> <span class="sr-only"> (opens in a new tab)</span><span class="external-mark" aria-hidden="true">↗</span></a> · RecSys 2021</li>
               <li class="print-secondary"><a href="https://doi.org/10.1145/2487788.2488003" target="_blank" rel="noopener noreferrer"><strong>FS-NER: a lightweight filter-stream approach to named entity recognition on twitter data</strong> <span class="sr-only"> (opens in a new tab)</span><span class="external-mark" aria-hidden="true">↗</span></a> · WWW ’13 Companion</li>
+            </ul>
+          </article>
+          <article class="compact-card">
+            <h3>Awards</h3>
+            <ul class="clean-list">
+              <li>Winner, REA Hackdays — Hack it Forward Award for Community, Social &amp; Environmental Good (2024)</li>
+              <li>Top performer, Databricks Gen-AI Australia Cup (2023)</li>
+              <li>Winner, SEEK International Volponi Award (2017)</li>
+              <li class="print-secondary">Student Medal for Excellence, B.Sc. Computer Science (2009)</li>
             </ul>
           </article>
         </div>
@@ -2925,10 +2701,10 @@
       </section>
 
       <section class="closing-cta" aria-labelledby="contact-title">
-        <h2 id="contact-title">Let’s discuss production AI leadership.</h2>
+        <h2 id="contact-title">Get in touch</h2>
         <p>
-          For senior AI/ML leadership, agentic AI platform, search or recommendation opportunities, email me or connect
-          on LinkedIn.
+          I’m interested in AI engineering leadership and principal-level roles that combine applied research
+          with building products.
         </p>
         <div class="cta-row">
           <a
@@ -2947,7 +2723,10 @@
       </section>
 
       <footer>
-        <p>Concise CV · <a href="detailed/">Detailed CV</a> · <a href="../../cv/ats/">ATS-friendly CV</a></p>
+        <p>
+          <a href="detailed/">Detailed CV</a> · <a href="../ats/">ATS-friendly CV</a>
+          <button class="utility-action" type="button" data-action="print" data-track="print-concise" data-track-manual hidden>Print CV</button>
+        </p>
       </footer>
     </main>
 

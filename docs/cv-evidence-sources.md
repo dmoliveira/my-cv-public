@@ -1,23 +1,28 @@
 # CV evidence and source ledger
 
-Last reviewed: 2026-08-05
+Last reviewed: 2026-12-12
 
 This ledger separates public context from career claims supplied by Diego. Public company pages support marketplace context; they do not independently verify Diego's employment or delivery metrics.
 
 ## Production AI scope
 
-The four summary cards use equal visual weight and one claim per card. These are self-reported career claims that remain qualified in the detailed CV sections.
+The concise CV highlights team size, time to production, the JobsDB interaction result and experimentation volume. These are self-reported career claims that remain qualified in the experience sections.
 
 | Domain | Headline | Qualifier | Status |
 |---|---|---|---|
-| Agentic AI | First real-time conversational AI for realestate.com.au | Production agent framework and runtime with tool access, guardrails and request/response contracts; memory design, evaluation and vendor comparison | Self-reported; confirmed by Diego on 2026-08-05 |
-| Personalized search | 14% lift | Overall user interaction in a controlled online experiment for JobsDB Hong Kong | Self-reported; supplied by Diego in working experience notes |
-| Recommenders | Seven Asian markets + ANZ | MY, SG, PH, TH, ID, HK and VN; gains remain separately qualified | Self-reported; confirmed by Diego on 2026-08-04 |
-| Leadership | Up to 18 people | Across three AI/ML teams plus Product, Delivery, UX/Design, Security, Legal, Consumer and GTM stakeholders | Self-reported; confirmed by Diego on 2026-08-05 |
+| Leadership | Up to 18 people | Total data scientists and ML engineers across three teams | Confirmed by Diego on 2026-08-05 |
+| LLM search | One month | Initial natural-language property search deployment on AWS; later fine-tuning and SageMaker experiments are separate | Deployment confirmed on 2026-08-05; additional context from Diego’s working notes |
+| Personalised search | 14% lift | Overall user interaction in a controlled online experiment for JobsDB Hong Kong | Supplied by Diego in working experience notes |
+| Experimentation | 150+ tests | Online experiments across search, ranking and personalisation at SEEK | Previously published CV |
+| Agentic AI | First real-time conversational AI for realestate.com.au | Production agent framework and runtime with tool access, guardrails and request/response contracts; memory design, evaluation and vendor comparison | Confirmed by Diego on 2026-08-05 |
+| Recommenders | Seven Asian markets + ANZ | MY, SG, PH, TH, ID, HK and VN; gains remain separately qualified | Confirmed by Diego on 2026-08-04 |
 
 Diego confirmed the following self-reported contribution wording on 2026-08-05: Designed and implemented the end-to-end GenAI property-search solution, including evaluation and structured outputs; led its cloud-scale deployment in one month, helping change a search approach established over 25+ years. Designed and implemented the AI agent framework and production agentic runtime for realestate.com.au’s first production, real-time conversational AI—including tool access, guardrails and request/response contracts—and led the design, evaluation and vendor comparison for memory. Led the definition and rollout of AI governance controls across rate limiting, evaluation, monitoring and guardrails; partnered with Security to ensure the penetration test was completed and the solution passed its security checks.
+## Agent evaluation and inference
 
+Diego described **Ethos Eval** on 2026-12-12 as an extensible framework he created to evaluate AI agents across scenarios, including model ablations, memory and orchestration. He clarified that teams used scenario evaluations to assess behaviour and safety, decide what to change and verify fixes faster. He estimates this cut weeks from development. No A/B test was run for Ethos Eval. The controlled online experiments at SEEK were separate.
 
+Diego also reported experience with personalised agents, cloud GPUs, fine-tuning, inference and cost optimisation. His project notes describe offline quality and safety evaluation, monitoring for hallucinations and user satisfaction, time to first token, throughput, streaming and fine-tuning trials. The 1–2 second figure refers to production response targets, not time to first token. GPU inference is a skill, without a claim about hardware at a specific employer.
 
 ## Published metric definitions
 
@@ -28,11 +33,16 @@ Diego confirmed the following self-reported contribution wording on 2026-08-05: 
 | Catho recommendations | More than 115% uplift in a primary user engagement metric | Real-time candidate and hirer experience; self-reported |
 | Experimentation scale | 150+ online experiments | Across search, ranking and personalization decisions |
 
-The primary human CV uses the 14% result in the top proof grid because it communicates an outcome more directly than experiment volume.
+## Public technical work
+
+- [AI Observatory](https://github.com/dmoliveira/coding-agent-observability) and its [dashboard documentation](https://github.com/dmoliveira/coding-agent-observability/blob/main/docs/agent-observability.md): self-hosted Langfuse, OpenTelemetry, traces, latency percentiles, token counts and reported costs.
+- [LLM Server](https://github.com/dmoliveira/llm-server): local MLX-LM serving on Apple Silicon. The [catalogue](https://github.com/dmoliveira/llm-server/blob/main/src/llm_server/catalog.py) lists 4-bit models and the [capacity estimator](https://github.com/dmoliveira/llm-server/blob/main/src/llm_server/capacity.py) accounts for weights and KV cache.
+- [Travel date planner](https://github.com/dmoliveira/adk-travel-agent): independent Google ADK demo with optional MCP tools.
+- [Retrieval-augmented QA lab](https://github.com/dmoliveira/ai-ml-core-notes/blob/main/docs/practice/lab-02-rag.md): RAG evaluation methodology, including retrieval and answer quality. The CV lists this as a skill.
 
 ## Related public coverage
 
-[Mediaweek coverage of realestate.com.au’s OpenAI-powered realAssist](https://www.mediaweek.com.au/rea-group-unveils-openai-powered-realassist/) provides public product context for the conversational AI and GenAI property-search cards. It does not independently verify Diego’s personal contribution, so the CV labels it “Related public coverage,” not evidence.
+[Mediaweek coverage of realestate.com.au’s OpenAI-powered realAssist](https://www.mediaweek.com.au/rea-group-unveils-openai-powered-realassist/) and [REA’s AI Search guide](https://help.realestate.com.au/hc/en-us/articles/55860282166937-How-AI-Search-works-on-realestate-com-au) provide product context. The questions in the project cards illustrate how the products work. They are not quotes from customer logs.
 
 ## Company context
 
@@ -93,7 +103,7 @@ These descriptions connect the career journey without adding unverified business
 | 2010 | Applying neural networks to determine the socio-environmental factors responsible for potable water consumption | <https://doi.org/10.1109/ICSMC.2010.5641731> |
 | 2009 | The usage of Artificial Neural Networks in the classification and forecast of potable water consumption | <https://doi.org/10.1109/IJCNN.2009.5178914> |
 
-The human-readable CV intentionally highlights three publications; the ATS version retains all five.
+The explanations of recommender fairness and the offline reliability score are based on the [RecSys 2022 abstract](https://dl.acm.org/doi/10.1145/3523227.3547404) and [RecSys 2021 text](https://dl.acm.org/doi/fullHtml/10.1145/3460231.3474608). The human-readable CV highlights three publications on screen and two in the concise PDF; the ATS version retains all five.
 
 ## Education
 
