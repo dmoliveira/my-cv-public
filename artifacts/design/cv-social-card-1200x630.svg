@@ -1,42 +1,39 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title description">
   <title id="title">Diego Marinho de Oliveira — AI/ML Engineering &amp; Applied Research</title>
   <desc id="description">Senior Engineering Manager / Principal AI. Creator of Ethos Eval and co-author of ACM RecSys research.</desc>
+  <style>
+    @font-face { font-family: "DM Sans"; src: url("../../assets/fonts/dm-sans-latin.woff2"); font-weight: 400 800; }
+    @font-face { font-family: Newsreader; src: url("../../assets/fonts/newsreader-latin.woff2"); font-weight: 400 650; }
+    text { font-family: "DM Sans", Arial, sans-serif; }
+    .name { font: 550 86px Newsreader, Georgia, serif; letter-spacing: -3px; }
+  </style>
   <defs>
-    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#ffffff" />
-      <stop offset="0.62" stop-color="#f5f9ff" />
-      <stop offset="1" stop-color="#eaf2ff" />
-    </linearGradient>
-    <linearGradient id="portrait-border" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#ffffff" />
-      <stop offset="1" stop-color="#bfd4f5" />
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="0.3">
+      <stop offset="0" stop-color="#fdfdfa" />
+      <stop offset=".55" stop-color="#f7faf6" />
+      <stop offset="1" stop-color="#deefea" />
     </linearGradient>
     <clipPath id="portrait-clip">
-      <rect x="828" y="126" width="306" height="378" rx="42" />
+      <rect x="800" y="78" width="330" height="346" rx="24" />
     </clipPath>
     <filter id="portrait-shadow" x="-30%" y="-30%" width="160%" height="170%">
-      <feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#102033" flood-opacity="0.22" />
+      <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#102e35" flood-opacity="0.18" />
     </filter>
   </defs>
 
   <rect width="1200" height="630" fill="url(#background)" />
-  <circle cx="1065" cy="84" r="210" fill="none" stroke="#1559c5" stroke-opacity="0.08" stroke-width="46" />
-  <circle cx="1065" cy="84" r="126" fill="none" stroke="#1559c5" stroke-opacity="0.08" stroke-width="2" />
-  <circle cx="735" cy="590" r="170" fill="#087361" fill-opacity="0.05" />
-  <path d="M64 64H710" stroke="#1559c5" stroke-opacity="0.16" />
-
-  <g font-family="Arial, Helvetica, sans-serif">
-    <text x="64" y="104" fill="#0d3f8f" font-size="20" font-weight="700" letter-spacing="3">AI/ML LEADERSHIP &amp; APPLIED RESEARCH</text>
-    <text x="64" y="197" fill="#102033" font-size="66" font-weight="700" letter-spacing="-2">Diego Marinho</text>
-    <text x="64" y="270" fill="#102033" font-size="66" font-weight="700" letter-spacing="-2">de Oliveira</text>
-    <text x="64" y="338" fill="#102033" font-size="31" font-weight="700">Senior Engineering Manager / Principal AI</text>
-    <text x="64" y="390" fill="#1559c5" font-size="26" font-weight="700">AI agents · LLMs · Search &amp; personalisation</text>
-    <line x1="64" y1="446" x2="700" y2="446" stroke="#d2deed" stroke-width="2" />
-    <text x="64" y="506" fill="#102033" font-size="25" font-weight="700">Creator of Ethos Eval · ACM RecSys co-author</text>
-    <text x="64" y="548" fill="#506176" font-size="22" font-weight="600">REA Group · SEEK · Catho</text>
+  <image href="../../assets/diagrams/contours.svg" x="615" y="0" width="585" height="492" preserveAspectRatio="none" />
+  <image href="../../assets/logos/dm.svg" x="64" y="68" width="52" height="32" />
+  <g fill="#102e35">
+    <text x="140" y="91" fill="#006c5e" font-size="18" font-weight="750" letter-spacing="2.2">AI/ML LEADERSHIP &amp; APPLIED RESEARCH</text>
+    <text class="name" x="64" y="211">Diego Marinho</text>
+    <text class="name" x="64" y="296">de Oliveira</text>
+    <text x="64" y="365" font-size="32" font-weight="700" letter-spacing="-.6">Senior Engineering Manager / Principal AI</text>
+    <text x="64" y="412" fill="#006c5e" font-size="26" font-weight="550">AI agents · LLMs · Search &amp; personalisation</text>
   </g>
-
-  <rect x="814" y="112" width="334" height="406" rx="54" fill="url(#portrait-border)" filter="url(#portrait-shadow)" />
-  <image href="../../assets/photos/dmz-2-376.webp" x="828" y="126" width="306" height="378" preserveAspectRatio="xMidYMid slice" clip-path="url(#portrait-clip)" />
-  <rect x="828" y="126" width="306" height="378" rx="42" fill="none" stroke="#ffffff" stroke-opacity="0.78" stroke-width="4" />
+  <rect x="794" y="72" width="342" height="358" rx="30" fill="#fff" filter="url(#portrait-shadow)" />
+  <image href="../../assets/photos/dmz-2-720.webp" x="800" y="78" width="330" height="346" preserveAspectRatio="xMidYMid slice" clip-path="url(#portrait-clip)" />
+  <rect y="484" width="1200" height="146" fill="#0c3a3d"/>
+  <text x="64" y="564" fill="white" font-size="27" font-weight="650">Creator of Ethos Eval · ACM RecSys co-author</text>
+  <text x="1136" y="564" fill="#9de3d2" text-anchor="end" font-size="24" font-weight="600">REA Group · SEEK · Catho</text>
 </svg>

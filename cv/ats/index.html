@@ -12,393 +12,47 @@
     <meta name="theme-color" content="#ffffff" />
     <link rel="icon" type="image/png" sizes="64x64" href="../../assets/icons/diego-64.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="../../assets/icons/diego-180.png" />
-    <style>
-      :root {
-        color-scheme: light;
-        --ink: #111827;
-        --muted: #465467;
-        --accent: #123f8c;
-        --soft: #edf3ff;
-        --line: #d7dee8;
-        --surface: #ffffff;
-        --canvas: #f4f6f9;
-        --max-width: 860px;
-      }
-
-      *,
-      *::before,
-      *::after {
-        box-sizing: border-box;
-      }
-
-      html {
-        scroll-behavior: smooth;
-      }
-
-      body {
-        margin: 0;
-        padding: 28px 18px 64px;
-        background: var(--canvas);
-        color: var(--ink);
-        font-family: Arial, Helvetica, sans-serif;
-        font-size: 16px;
-        line-height: 1.5;
-      }
-
-      a {
-        color: var(--accent);
-        text-underline-offset: 0.18em;
-      }
-
-      a:focus-visible,
-      button:focus-visible {
-        outline: 3px solid #ffffff;
-        outline-offset: 2px;
-        border-radius: 4px;
-        box-shadow: 0 0 0 6px var(--accent);
-      }
-
-      [hidden] {
-        display: none !important;
-      }
-
-      .skip-link {
-        position: fixed;
-        z-index: 10;
-        top: 8px;
-        left: 8px;
-        transform: translateY(-160%);
-        padding: 8px 12px;
-        border-radius: 6px;
-        background: var(--ink);
-        color: #ffffff;
-        font-weight: 700;
-      }
-
-      .skip-link:focus {
-        transform: translateY(0);
-      }
-
-      .cv-toolbar {
-        max-width: var(--max-width);
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        flex-wrap: wrap;
-        gap: 8px 14px;
-        margin: 0 auto 12px;
-        padding: 8px;
-        border: 1px solid var(--line);
-        border-radius: 14px;
-        background: rgba(255, 255, 255, 0.94);
-        box-shadow: 0 8px 24px rgba(17, 24, 39, 0.08);
-      }
-
-      .cv-toolbar__label {
-        padding: 0 6px;
-        color: var(--muted);
-        font: 800 0.75rem/1 Arial, Helvetica, sans-serif;
-        letter-spacing: 0.09em;
-        text-transform: uppercase;
-        white-space: nowrap;
-      }
-
-      .cv-toolbar__actions {
-        display: flex;
-        flex: 1 1 auto;
-        justify-content: flex-end;
-        flex-wrap: wrap;
-        gap: 8px;
-      }
-
-      .cv-control {
-        min-width: 44px;
-        min-height: 44px;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        padding: 9px 13px;
-        border: 1px solid var(--line);
-        border-radius: 9px;
-        background: var(--surface);
-        color: var(--accent);
-        font: 700 0.88rem/1 Arial, Helvetica, sans-serif;
-        text-decoration: none;
-        cursor: pointer;
-        transition: border-color 150ms ease, background 150ms ease, color 150ms ease;
-      }
-
-      .cv-control:hover {
-        border-color: #91a9ce;
-        background: var(--soft);
-        color: var(--accent);
-      }
-
-      .cv-control--back {
-        border-color: #aac0df;
-        background: var(--soft);
-      }
-
-      main {
-        max-width: var(--max-width);
-        margin: 0 auto;
-        padding: clamp(26px, 6vw, 52px);
-        border: 1px solid var(--line);
-        border-radius: 16px;
-        background: var(--surface);
-        box-shadow: 0 16px 42px rgba(17, 24, 39, 0.08);
-      }
-
-      header {
-        padding-bottom: 18px;
-        border-bottom: 2px solid var(--ink);
-      }
-
-      h1 {
-        margin: 0 0 5px;
-        font-size: clamp(1.75rem, 5vw, 2.35rem);
-        line-height: 1.12;
-        text-wrap: balance;
-      }
-
-      .headline {
-        margin: 0 0 8px;
-        color: var(--accent);
-        font-size: 1.05rem;
-        font-weight: 700;
-      }
-
-      .contact {
-        overflow-wrap: anywhere;
-        margin: 0;
-        color: var(--muted);
-        font-size: 0.9rem;
-      }
-
-      .contact span:not(:last-child)::after {
-        margin: 0 5px;
-        color: #9aa5b4;
-        content: "·";
-      }
-
-      h2 {
-        margin: 26px 0 8px;
-        padding-bottom: 4px;
-        border-bottom: 1px solid var(--line);
-        color: var(--accent);
-        font-size: 0.96rem;
-        letter-spacing: 0.08em;
-        line-height: 1.25;
-        text-transform: uppercase;
-      }
-
-      h3 {
-        margin: 17px 0 2px;
-        font-size: 1rem;
-        line-height: 1.35;
-      }
-
-      p,
-      li {
-        color: var(--muted);
-      }
-
-      p {
-        margin: 0 0 7px;
-      }
-
-      ul {
-        margin: 6px 0 0;
-        padding-left: 1.2rem;
-      }
-
-      li {
-        margin-bottom: 5px;
-        padding-left: 0.15rem;
-      }
-
-      strong {
-        color: var(--ink);
-      }
-
-      .role-meta {
-        margin-bottom: 4px;
-        font-size: 0.9rem;
-        font-weight: 700;
-      }
-
-      .contact span {
-        display: inline-block;
-        max-width: 100%;
-      }
-
-      @media (max-width: 560px) {
-        body {
-          padding: 10px 8px 42px;
-        }
-
-        main {
-          padding: 22px 18px;
-          border-radius: 10px;
-        }
-
-        .cv-toolbar {
-          align-items: stretch;
-          margin-bottom: 8px;
-        }
-
-        .cv-toolbar__label {
-          flex: 1 0 100%;
-          padding: 4px 6px 2px;
-        }
-
-        .cv-toolbar__actions {
-          width: 100%;
-          justify-content: flex-start;
-        }
-
-        .cv-control {
-          flex: 1 1 150px;
-        }
-
-        .contact {
-          display: block;
-        }
-
-        .contact span {
-          display: block;
-          margin-bottom: 3px;
-        }
-
-        .contact span:not(:last-child)::after {
-          content: "";
-        }
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        html {
-          scroll-behavior: auto;
-        }
-
-        .cv-control {
-          transition: none;
-        }
-      }
-
-      @media print {
-        @page {
-          size: A4;
-          margin: 11mm 13mm;
-        }
-
-        body {
-          padding: 0;
-          background: #ffffff;
-          color: #000000;
-          font-size: 10pt;
-          line-height: 1.28;
-        }
-
-        .skip-link,
-        .cv-toolbar {
-          display: none !important;
-        }
-
-        main {
-          max-width: none;
-          margin: 0;
-          padding: 0;
-          border: 0;
-          border-radius: 0;
-          box-shadow: none;
-        }
-
-        header {
-          padding-bottom: 2.5mm;
-        }
-
-        h1 {
-          font-size: 23pt;
-        }
-
-        .headline {
-          font-size: 12pt;
-        }
-
-        .contact {
-          font-size: 9pt;
-        }
-
-        h2 {
-          margin: 3mm 0 1.2mm;
-          font-size: 11pt;
-          break-after: avoid;
-        }
-
-        h3 {
-          margin: 3mm 0 0.4mm;
-          font-size: 11pt;
-          break-after: avoid;
-        }
-
-        .role-meta {
-          font-size: 9.5pt;
-        }
-
-        article,
-        section[aria-labelledby="awards-title"] {
-          break-inside: avoid;
-        }
-
-        #earlier-career {
-          break-before: page;
-        }
-
-        #earlier-career h3 {
-          margin-top: 0;
-        }
-
-        p,
-        li {
-          color: #111111;
-        }
-
-        p {
-          margin-bottom: 0.8mm;
-        }
-
-        ul {
-          margin-top: 0.7mm;
-        }
-
-        li {
-          margin-bottom: 0.8mm;
-          break-inside: avoid;
-        }
-
-        a {
-          color: #000000;
-          text-decoration: none;
-        }
-      }
-    </style>
+    <link rel="preload" as="font" href="../../assets/fonts/dm-sans-latin.woff2" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../site.css" />
+    <link rel="stylesheet" href="../documents.css" media="screen" />
+    <link rel="stylesheet" href="../print.css" media="print" />
+    <script defer src="../site.js"></script>
   </head>
-  <body>
+  <body id="top" class="ats">
     <a class="skip-link" href="#summary-title">Skip to CV content</a>
-    <nav class="cv-toolbar" aria-label="ATS-friendly CV navigation and actions">
-      <span class="cv-toolbar__label" aria-current="page">ATS-friendly CV</span>
-      <div class="cv-toolbar__actions">
-        <a class="cv-control cv-control--back" href="../human/">← Concise CV</a>
-        <a class="cv-control" href="../human/detailed/">Detailed CV</a>
-        <a class="cv-control" href="../pdf/Diego-Marinho-de-Oliveira-ATS-CV.pdf" download>Download PDF</a>
-        <button class="cv-control" type="button" data-action="print" hidden>Print CV</button>
+    <nav class="site-nav" aria-label="CV navigation">
+      <div class="bar wrap">
+        <a class="brand" href="../human/" aria-label="Diego Marinho de Oliveira — Concise CV">
+          <img src="../../assets/logos/dm.svg" alt="" width="52" height="32" />
+        </a>
+        <div class="nav-links">
+          <a href="#experience-title">Experience</a>
+          <a href="#skills-title">Skills</a>
+          <a href="#projects-title">AI projects</a>
+          <a href="#publications-title">Research</a>
+        </div>
+        <details class="formats-menu">
+          <summary>CV formats</summary>
+          <div class="menu-panel">
+            <a href="../human/">Concise CV<span>2 pages</span></a>
+            <a href="../human/detailed/">Detailed CV<span>3 pages</span></a>
+            <a href="./" aria-current="page">ATS-friendly CV<span>2 pages</span></a>
+            <a href="../">Compare formats <span aria-hidden="true">→</span></a>
+            <button type="button" data-action="print" hidden>Print CV</button>
+          </div>
+        </details>
+        <a class="button download" href="../pdf/Diego-Marinho-de-Oliveira-ATS-CV.pdf" download>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg>
+          Download PDF
+        </a>
       </div>
     </nav>
 
     <main>
       <header>
+        <p class="eyebrow">ATS-friendly CV · 2 pages</p>
         <h1>Diego Marinho de Oliveira</h1>
-        <p class="headline">Senior Engineering Manager / Principal AI | Machine Learning &amp; Applied Research</p>
+        <p class="headline">Senior Engineering Manager <span>/ Principal AI</span> <span class="speciality"><span>|</span> Machine Learning &amp; Applied Research</span></p>
         <p class="contact">
           <span>Melbourne, Victoria, Australia</span>
           <span><a href="mailto:dmarinho.ai@gmail.com">dmarinho.ai@gmail.com</a></span>
@@ -525,15 +179,10 @@
         <p>English (fluent), Portuguese (native), Spanish (basic).</p>
       </section>
     </main>
-
-    <script>
-      (function () {
-        "use strict";
-        var printButton = document.querySelector("[data-action='print']");
-        if (!printButton) return;
-        printButton.hidden = false;
-        printButton.addEventListener("click", function () { window.print(); });
-      })();
-    </script>
+    <footer class="wrap">
+      <a href="mailto:dmarinho.ai@gmail.com">dmarinho.ai@gmail.com</a>
+      <a href="../">All CV formats</a>
+      <a href="#top">Back to top ↑</a>
+    </footer>
   </body>
 </html>

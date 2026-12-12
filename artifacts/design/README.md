@@ -2,7 +2,7 @@
 
 ## CV downloads
 
-The three PDFs in `cv/pdf/` are exports of the HTML print layouts. Regenerate the matching download after a content or print CSS change. Serve the repository locally and open the page in Chrome. Choose **Print CV → Save as PDF**, A4, 100% scale, default margins, headers and footers off. The page styles set the margins and page breaks.
+The three PDFs in `cv/pdf/` are exports of the HTML print layouts. Regenerate the matching download after a content or print CSS change. Serve the repository locally and open the page in Chrome. Choose **CV formats → Print CV → Save as PDF**, A4, 100% scale, default margins, headers and footers off. `cv/print.css` sets the margins and page breaks.
 
 | Source | Output under `cv/pdf/` | Pages |
 |---|---|---|
@@ -17,13 +17,14 @@ For headless Chrome, the equivalent Playwright `page.pdf` options are `format: "
 - Source: `cv-social-card-1200x630.svg`
 - Published export: `../../assets/social/diego-cv-1200x630.jpg`
 - Critical text and portrait stay inside a 64 px safe zone.
-- Typography uses Arial/Helvetica only; the portrait is the tracked real headshot derivative.
+- The site and card use local Latin variable fonts [DM Sans](https://fonts.google.com/specimen/DM+Sans) and [Newsreader](https://fonts.google.com/specimen/Newsreader). Their SIL Open Font Licences are in `assets/fonts/`.
+- The portrait is the tracked real headshot derivative. Regenerate its high-density WebP with `cwebp -q 88 -resize 720 720 assets/photos/dmz-2.png -o assets/photos/dmz-2-720.webp`.
 
 Reproducible export from the repository root:
 
 1. Serve the repository on `http://127.0.0.1:4174`.
 2. Open `/artifacts/design/cv-social-card-1200x630.svg` in headless Chrome with a 1200×630 viewport.
-3. Capture an exact 1200×630 PNG screenshot.
+3. Wait for `document.fonts.ready` and capture an exact 1200×630 PNG screenshot.
 4. Convert it with `sips -s format jpeg -s formatOptions 88` to the published path.
 
 The production JPEG must be RGB, exactly 1200×630, and no larger than 400,000 bytes.

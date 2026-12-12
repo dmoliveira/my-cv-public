@@ -1,0 +1,64 @@
+(() => {
+  "use strict";
+
+  const menu = document.querySelector(".formats-menu");
+  const summary = menu.querySelector("summary");
+  const printButton = menu.querySelector("[data-action='print']");
+
+  function closeMenu() {
+    menu.open = false;
+    summary.focus({ preventScroll: true });
+  }
+
+  for (const event of ["click", "focusin"]) {
+    document.addEventListener(event, (e) => {
+      if (menu.open && !menu.contains(e.target)) menu.open = false;
+    });
+  }
+  menu.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeMenu();
+  });
+
+  document.querySelectorAll("[data-track]").forEach((element) => {
+    element.addEventListener("click", () => {
+      if (typeof window.gtag === "function") {
+        window.gtag("event", "cv_action", { action_name: element.dataset.track });
+      }
+    });
+  });
+
+  printButton.hidden = false;
+  printButton.addEventListener("click", () => {
+    closeMenu();
+    window.print();
+  });
+
+  const links = Array.from(document.querySelectorAll(".nav-links a"));
+  const sections = links.map((link) => document.getElementById(link.hash.slice(1)));
+  const bar = document.querySelector(".site-nav");
+  let current = -1;
+  let pending = false;
+
+  function highlightSection() {
+    pending = false;
+    const marker = bar.offsetHeight + 54;
+    let active = -1;
+    sections.forEach((section, index) => {
+      if (section.getBoundingClientRect().top <= marker) active = index;
+    });
+    if (active === current) return;
+    links[current]?.removeAttribute("aria-current");
+    links[active]?.setAttribute("aria-current", "location");
+    current = active;
+  }
+
+  function scheduleUpdate() {
+    if (!pending) window.requestAnimationFrame(highlightSection);
+    pending = true;
+  }
+
+  window.addEventListener("scroll", scheduleUpdate, { passive: true });
+  window.addEventListener("resize", scheduleUpdate);
+  window.addEventListener("load", scheduleUpdate);
+  scheduleUpdate();
+})();

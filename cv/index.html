@@ -7,7 +7,7 @@
     <meta name="description" content="CVs for Diego Marinho de Oliveira, AI/ML engineering leader and creator of Ethos Eval. Production AI agents, LLM search, personalisation and applied research." />
     <meta name="author" content="Diego Marinho de Oliveira" />
     <meta name="robots" content="index,follow" />
-    <meta name="theme-color" content="#102033" />
+    <meta name="theme-color" content="#ffffff" />
     <link rel="canonical" href="https://dmoliveira.github.io/my-cv-public/cv/" />
     <link rel="icon" type="image/png" sizes="64x64" href="../assets/icons/diego-64.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/diego-180.png" />
@@ -17,82 +17,66 @@
     <meta property="og:image" content="https://dmoliveira.github.io/my-cv-public/assets/social/diego-cv-1200x630.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta property="og:url" content="https://dmoliveira.github.io/my-cv-public/cv/" />
-    <style>
-      :root {
-        color-scheme: light;
-        --ink:#102033; --muted:#526176; --accent:#0d3f8f; --accent-bright:#1559c5;
-        --accent-soft:#eaf2ff; --signal:#087361; --surface:#fff; --canvas:#eef3f9;
-        --line:#d6e0ec; --shadow:0 24px 70px rgba(16,32,51,.12);
-      }
-      *,*::before,*::after { box-sizing:border-box; }
-      body {
-        min-height:100vh; margin:0; padding:clamp(20px,5vw,64px) 16px;
-        background:radial-gradient(circle at 8% 0%,rgba(21,89,197,.14),transparent 28rem),radial-gradient(circle at 96% 30%,rgba(8,115,97,.09),transparent 26rem),var(--canvas);
-        color:var(--ink); font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-        font-size:16px; line-height:1.6; text-rendering:optimizeLegibility;
-      }
-      a { color:var(--accent); text-underline-offset:.18em; text-decoration-thickness:.08em; }
-      a:hover { color:var(--accent-bright); }
-      a:focus-visible { outline:3px solid #fff; outline-offset:3px; border-radius:8px; box-shadow:0 0 0 6px var(--accent); }
-      .skip-link { position:fixed; z-index:10; top:10px; left:10px; transform:translateY(-160%); padding:9px 13px; border-radius:8px; background:var(--ink); color:#fff; font-weight:750; }
-      .skip-link:focus { transform:translateY(0); }
-      main { width:min(100%,960px); margin:0 auto; padding:clamp(28px,6vw,60px); border:1px solid rgba(21,89,197,.14); border-radius:28px; background:rgba(255,255,255,.96); box-shadow:var(--shadow); }
-      header { max-width:780px; padding-bottom:clamp(24px,4vw,40px); border-bottom:1px solid var(--line); }
-      .eyebrow { margin:0 0 8px; color:var(--accent); font-size:.78rem; font-weight:850; letter-spacing:.13em; text-transform:uppercase; }
-      h1,h2,p { margin-top:0; }
-      h1 { margin-bottom:12px; font-family:Georgia,"Times New Roman",serif; font-size:clamp(2.1rem,6vw,3.85rem); line-height:1.05; letter-spacing:-.045em; text-wrap:balance; }
-      .headline { margin-bottom:12px; color:var(--accent); font-size:clamp(1.05rem,2.6vw,1.3rem); font-weight:760; line-height:1.35; }
-      .intro { max-width:66ch; margin-bottom:18px; color:var(--muted); font-size:1.02rem; }
-      .contact-links { display:flex; flex-wrap:wrap; gap:8px 18px; margin:0; }
-      .contact-links a { font-weight:750; }
-      .versions { padding-top:clamp(28px,5vw,46px); }
-      h2 { margin-bottom:6px; font-family:Georgia,"Times New Roman",serif; font-size:clamp(1.65rem,4vw,2.3rem); line-height:1.15; }
-      .version-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin:20px 0 0; padding:0; list-style:none; }
-      .version-card { min-height:100%; display:flex; flex-direction:column; padding:22px; border:1px solid var(--line); border-radius:16px; background:var(--surface); color:var(--ink); text-decoration:none; transition:border-color 150ms ease,box-shadow 150ms ease,transform 150ms ease; }
-      .version-card:hover { transform:translateY(-2px); border-color:rgba(21,89,197,.4); color:var(--ink); box-shadow:0 14px 32px rgba(16,32,51,.09); }
-      .version-card--recommended { border-color:rgba(21,89,197,.32); background:linear-gradient(150deg,#fff,#f2f7ff); }
-      .card-topline { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:12px; color:var(--accent); font-size:.74rem; font-weight:850; letter-spacing:.1em; text-transform:uppercase; }
-      .badge { padding:3px 7px; border-radius:999px; background:var(--accent-soft); color:var(--accent); font-size:.68rem; letter-spacing:.05em; }
-      .version-card strong { margin-bottom:7px; font-family:Georgia,"Times New Roman",serif; font-size:1.35rem; line-height:1.15; }
-      .version-card p { margin-bottom:18px; color:var(--muted); font-size:.92rem; line-height:1.5; }
-      .card-purpose { margin-top:auto; color:var(--signal); font-size:.8rem; font-weight:800; }
-      footer { margin-top:28px; padding-top:18px; border-top:1px solid var(--line); color:var(--muted); font-size:.9rem; }
-      footer p { margin-bottom:0; }
-      @media (max-width:900px) { .version-grid{grid-template-columns:1fr}.version-card{padding:19px} }
-      @media (max-width:420px) { body{padding:10px 8px 32px}main{padding:24px 18px;border-radius:18px}h1{overflow-wrap:anywhere} }
-      @media (prefers-reduced-motion:reduce) { .version-card{transition:none} }
-      @media print {
-        @page { size:A4; margin:16mm; }
-        body { padding:0; background:#fff; color:#111; font-size:10pt; }
-        .skip-link { display:none; }
-        main { max-width:none; padding:0; border:0; border-radius:0; box-shadow:none; }
-        h1 { font-size:28pt; }
-        .version-grid { grid-template-columns:1fr; gap:3mm; }
-        .version-card,.version-card--recommended { min-height:0; padding:4mm; border:1px solid #b8c2cf; border-radius:0; background:#fff; box-shadow:none; break-inside:avoid; }
-        .version-card p { margin-bottom:2mm; }
-        a { color:#111; text-decoration:none; }
-      }
-    </style>
+    <link rel="preload" as="font" href="../assets/fonts/dm-sans-latin.woff2" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="site.css" />
+    <link rel="stylesheet" href="formats.css" media="screen" />
+    <link rel="stylesheet" href="print.css" media="print" />
   </head>
-  <body>
+  <body class="formats">
     <a class="skip-link" href="#versions">Skip to CV versions</a>
+    <nav class="site-nav" aria-label="CV navigation">
+      <div class="bar wrap">
+        <a class="brand" href="human/" aria-label="Diego Marinho de Oliveira — Concise CV">
+          <img src="../assets/logos/dm.svg" alt="" width="52" height="32" />
+        </a>
+        <span>CV formats</span>
+        <a class="back" href="human/">← Concise CV</a>
+      </div>
+    </nav>
+
     <main>
       <header>
-        <p class="eyebrow">Melbourne, Australia · AI/ML engineering</p>
-        <h1>Diego Marinho de Oliveira</h1>
-        <p class="headline">Senior Engineering Manager / Principal AI</p>
-        <p class="intro">I led three teams at REA Group and built the runtime for realestate.com.au’s first real-time AI assistant. I created <a href="human/#ethos-eval">Ethos Eval</a>, which helped teams cut weeks from AI agent development and fix issues faster. At SEEK, I co-authored ACM RecSys research on evaluation and bias.</p>
-        <p class="contact-links"><a href="mailto:dmarinho.ai@gmail.com">Email Diego</a><a href="https://www.linkedin.com/in/dmztheone/">LinkedIn</a><a href="https://github.com/dmoliveira">GitHub</a></p>
+        <div class="wrap">
+          <p class="eyebrow">Melbourne, Australia · AI/ML engineering</p>
+          <img class="portrait" src="../assets/photos/dmz-2-376.webp" alt="" width="180" height="180" />
+          <h1>Diego Marinho de Oliveira</h1>
+          <p class="headline">Senior Engineering Manager <span>/ Principal AI</span></p>
+          <p class="intro">I led three AI teams at REA Group, created <a href="human/#ethos-eval">Ethos Eval</a> to help teams assess agent behaviour and safety, and co-authored ACM RecSys research at SEEK.</p>
+          <p class="contact-links"><a href="mailto:dmarinho.ai@gmail.com">Email Diego</a><a href="https://www.linkedin.com/in/dmztheone/">LinkedIn ↗</a><a href="https://github.com/dmoliveira">GitHub ↗</a></p>
+        </div>
       </header>
-      <nav class="versions" id="versions" aria-labelledby="versions-title">
-        <h2 id="versions-title">CV formats</h2>
+      <nav class="wrap versions" id="versions" aria-labelledby="versions-title">
+        <h2 id="versions-title">Choose a CV</h2>
         <ul class="version-grid">
-          <li><a class="version-card version-card--recommended" href="human/"><span class="card-topline"><span>2 pages</span><span class="badge">Start here</span></span><strong>Concise CV</strong><p>Team leadership, measurable results and selected AI projects at REA Group and SEEK.</p><span class="card-purpose">View overview →</span></a></li>
-          <li><a class="version-card" href="human/detailed/"><span class="card-topline">3 pages</span><strong>Detailed CV</strong><p>Engineering decisions behind LLM search, agent evaluation and recommendations, plus research and code samples.</p><span class="card-purpose">Explore the work →</span></a></li>
-          <li><a class="version-card" href="ats/"><span class="card-topline">2 pages</span><strong>ATS-friendly CV</strong><p>Single-column work history, technical skills and publications for application portals.</p><span class="card-purpose">View plain layout →</span></a></li>
+          <li>
+            <div class="topline">
+              <svg class="icon" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="2" width="22" height="28" rx="3"/><circle cx="16" cy="11" r="3.5"/><path d="M10 20a6.5 5 0 0 1 12 0m-12 5h12"/></svg>
+              2 pages
+            </div>
+            <h3><a href="human/">Concise CV <span aria-hidden="true">→</span></a></h3>
+            <p>Team leadership, measurable results and selected AI projects at REA Group and SEEK.</p>
+            <a href="pdf/Diego-Marinho-de-Oliveira-CV.pdf" download>Download PDF<span class="sr-only"> — Concise CV</span></a>
+          </li>
+          <li>
+            <div class="topline">
+              <svg class="icon" viewBox="0 0 32 32" aria-hidden="true"><rect x="8" y="2" width="20" height="24" rx="3"/><path d="M12 9h12m-12 5h12m-12 5h7M4 6v21a3 3 0 0 0 3 3h17"/></svg>
+              3 pages
+            </div>
+            <h3><a href="human/detailed/">Detailed CV <span aria-hidden="true">→</span></a></h3>
+            <p>Engineering decisions behind LLM search, agent evaluation and recommendations, plus research and code samples.</p>
+            <a href="pdf/Diego-Marinho-de-Oliveira-Detailed-CV.pdf" download>Download PDF<span class="sr-only"> — Detailed CV</span></a>
+          </li>
+          <li>
+            <div class="topline">
+              <svg class="icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 2h20v28H6zM11 9h10m-10 5h10m-10 5h10m-10 5h6"/></svg>
+              2 pages
+            </div>
+            <h3><a href="ats/">ATS-friendly CV <span aria-hidden="true">→</span></a></h3>
+            <p>Single-column work history, technical skills and publications for application portals.</p>
+            <a href="pdf/Diego-Marinho-de-Oliveira-ATS-CV.pdf" download>Download PDF<span class="sr-only"> — ATS-friendly CV</span></a>
+          </li>
         </ul>
       </nav>
-      <footer><p>Download PDF: <a href="pdf/Diego-Marinho-de-Oliveira-CV.pdf" download>Concise CV</a> · <a href="pdf/Diego-Marinho-de-Oliveira-Detailed-CV.pdf" download>Detailed CV</a> · <a href="pdf/Diego-Marinho-de-Oliveira-ATS-CV.pdf" download>ATS-friendly CV</a></p></footer>
     </main>
   </body>
 </html>

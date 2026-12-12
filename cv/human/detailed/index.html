@@ -7,95 +7,51 @@
   <meta name="description" content="AI/ML leadership at REA Group and SEEK, Ethos Eval for agent evaluation, LLM inference, personalisation and ACM RecSys research." />
   <meta name="author" content="Diego Marinho de Oliveira" />
   <meta name="robots" content="noindex,follow" />
-  <meta name="theme-color" content="#123b78" />
+  <meta name="theme-color" content="#ffffff" />
   <link rel="canonical" href="https://dmoliveira.github.io/my-cv-public/cv/human/" />
   <link rel="icon" type="image/png" sizes="64x64" href="../../../assets/icons/diego-64.png" />
-  <style>
-    :root { color-scheme: light; --ink:#172235; --muted:#4c5b6f; --accent:#123f8c; --soft:#edf3ff; --line:#cfd8e5; --surface:#fff; --canvas:#edf2f8; --width:920px; }
-    * { box-sizing:border-box; } html { scroll-behavior:smooth; }
-    body { margin:0; padding:24px 16px 60px; background:var(--canvas); color:var(--ink); font:16px/1.5 Arial,Helvetica,sans-serif; text-rendering:optimizeLegibility; }
-    a { color:var(--accent); text-underline-offset:.18em; }
-    a:focus-visible,button:focus-visible { outline:3px solid #fff; outline-offset:2px; border-radius:4px; box-shadow:0 0 0 6px var(--accent); }
-    .skip-link { position:fixed; z-index:10; top:8px; left:8px; transform:translateY(-160%); padding:8px 12px; border-radius:6px; background:var(--ink); color:#fff; font-weight:700; }
-    .skip-link:focus { transform:translateY(0); }
-     .cv-toolbar { max-width:var(--width); display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px 14px; margin:0 auto 12px; padding:8px; border:1px solid var(--line); border-radius:14px; background:rgba(255,255,255,.94); box-shadow:0 8px 24px rgba(23,34,53,.08); }
-     .cv-toolbar__label { padding:0 6px; color:var(--muted); font:800 .75rem/1 Arial,sans-serif; letter-spacing:.09em; text-transform:uppercase; white-space:nowrap; }
-     .cv-toolbar__actions { display:flex; flex:1 1 auto; justify-content:flex-end; flex-wrap:wrap; gap:8px; }
-     .cv-control { min-width:44px; min-height:44px; display:inline-flex; align-items:center; justify-content:center; padding:9px 14px; border:1px solid var(--line); border-radius:9px; background:var(--surface); color:var(--accent); font:700 .88rem/1 Arial,sans-serif; text-decoration:none; cursor:pointer; transition:border-color 150ms ease,background 150ms ease,color 150ms ease; }
-     .cv-control:hover { border-color:#91a9ce; background:var(--soft); color:var(--accent); }
-     .cv-control--back { border-color:#aac0df; background:var(--soft); }
-     main { width:100%; max-width:var(--width); margin:0 auto; border:1px solid var(--line); border-radius:16px; background:var(--surface); box-shadow:0 18px 50px rgba(23,34,53,.1); }
-    .print-page { padding:clamp(28px,6vw,58px); border-bottom:1px solid var(--line); }
-    .print-page:last-child { border-bottom:0; } .identity { padding-bottom:20px; border-bottom:2px solid var(--accent); }
-    h1,h2,h3,p { margin-top:0; } h1 { margin-bottom:4px; font:700 clamp(2rem,7vw,3.25rem)/1.05 Georgia,serif; letter-spacing:-.035em; text-wrap:balance; }
-    .headline { margin-bottom:8px; color:var(--accent); font-size:1.08rem; font-weight:750; text-wrap:balance; }
-    .contact span,.contact a { min-width:0; overflow-wrap:anywhere; }
-    .contact { display:flex; flex-wrap:wrap; gap:4px 12px; margin:0; color:var(--muted); font-size:.9rem; }
-    h2 { margin:26px 0 10px; padding-bottom:5px; border-bottom:1px solid var(--line); color:var(--accent); font:700 1.45rem/1.2 Georgia,serif; }
-    h3 { margin:18px 0 3px; font-size:1.05rem; line-height:1.3; }
-    .profile { margin:18px 0 0; color:var(--muted); }
-    .framework { padding:14px 18px; border-left:4px solid var(--accent); background:var(--soft); margin-top:20px; }
-    .framework h2 { margin:0 0 6px; padding:0; border:0; font-size:1.2rem; }
-    .framework p { margin:0; }
-    .role-header { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:18px; align-items:start; }
-    .company-lockup { display:inline-flex; align-items:center; gap:7px; vertical-align:middle; text-decoration:none; }
-    .company-mark { width:64px; height:23px; display:inline-flex; align-items:center; justify-content:flex-start; padding:2px 4px; border:1px solid var(--line); border-radius:6px; background:#fff; }
-    .company-mark img { max-width:100%; max-height:100%; object-fit:contain; object-position:left center; }
-    .detail-career-heading { display:grid; grid-template-columns:72px minmax(0,1fr) auto; gap:8px; align-items:center; margin-bottom:2px; }
-    .career-mark { width:42px; height:28px; display:inline-flex; align-items:center; justify-content:center; border:1px solid var(--line); border-radius:7px; background:#fff; color:var(--accent); font-size:.63rem; font-weight:800; letter-spacing:.04em; }
-    .career-mark img { max-width:36px; max-height:20px; object-fit:contain; }
-    .career-mark--wordmark { width:72px; }
-    .career-mark--wordmark img { max-width:64px; }
-    .career-date { color:var(--accent); font-size:.78rem; font-weight:700; font-variant-numeric:tabular-nums; white-space:nowrap; }
-    .role-header h2 { margin-bottom:2px; border:0; padding-bottom:0; } .role-meta,.date,.context { margin-bottom:4px; color:var(--muted); font-size:.9rem; }
-    .date { margin-top:28px; font-weight:700; white-space:nowrap; }
-    .achievement-list,.compact-list { margin:10px 0 0; padding-left:1.2rem; }
-    .achievement-list li,.compact-list li { margin-bottom:8px; padding-left:.2rem; color:var(--muted); } strong { color:var(--ink); }
-    .capability-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px 22px; margin-top:12px; }
-    .capability-grid p { margin-bottom:5px; color:var(--muted); font-size:.95rem; }
-    .print-page > h2:first-child,.print-page > article:first-child h2,.print-page > article:first-child .date { margin-top:0; }
-    @media screen and (max-width:680px) { body{padding:10px 8px 42px}h1,h2{overflow-wrap:anywhere}.print-page{padding:26px 20px}.capability-grid{grid-template-columns:1fr}.role-header{display:block}.date{margin-top:3px}.cv-toolbar{align-items:stretch}.cv-toolbar__label{flex:1 0 100%;padding:4px 6px 2px}.cv-toolbar__actions{width:100%;justify-content:flex-start}.cv-control{flex:1 1 150px}.detail-career-heading{grid-template-columns:72px minmax(0,1fr)}.career-date{grid-column:2} }
-    @media print {
-      @page { size:A4; margin:13mm 15mm; }
-      body { padding:0; background:#fff; color:#111; font-size:10.5pt; line-height:1.32; }
-      .skip-link,.cv-toolbar,.company-mark,.career-mark { display:none!important; }
-      main { max-width:none; margin:0; border:0; border-radius:0; box-shadow:none; }
-      .print-page { padding:0; border:0; }
-      .print-page + .print-page { break-before:page; }
-      .identity { padding-bottom:3mm; } h1 { font-size:23pt; } h2 { margin:4mm 0 1.8mm; font-size:14pt; break-after:avoid; }
-      .headline { font-size:11pt; } .contact,.role-meta,.date { font-size:9.5pt; }
-      h3 { margin:3.5mm 0 1mm; font-size:11.5pt; break-after:avoid; }
-      .profile { margin-top:3mm; } .date { margin-top:4.6mm; }
-      .framework { margin-top:4mm; padding:1mm 0 1mm 3mm; background:none; break-inside:avoid; }
-      .framework h2 { font-size:12pt; }
-      .achievement-list,.compact-list { margin-top:1.5mm; }
-      .achievement-list li,.compact-list li { margin-bottom:1.2mm; break-inside:avoid; }
-      .role-header { break-after:avoid; }
-      .detail-career-heading { grid-template-columns:minmax(0,1fr) auto; gap:2mm; }
-      .capability-grid { gap:2mm 6mm; margin-top:2mm; }
-      .capability-grid p { font-size:10pt; margin:0; }
-      .achievement-list li,.compact-list li,.capability-grid p,.profile { color:#222; }
-      a { color:#111; text-decoration:none; }
-    }
-     @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .cv-control { transition:none; } }
-  </style>
+  <link rel="preload" as="font" href="../../../assets/fonts/dm-sans-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../site.css" />
+  <link rel="stylesheet" href="../../documents.css" media="screen" />
+  <link rel="stylesheet" href="../../print.css" media="print" />
+  <script defer src="../../site.js"></script>
 </head>
-<body>
+<body id="top" class="detailed">
   <a class="skip-link" href="#main-content">Skip to CV content</a>
-  <nav class="cv-toolbar" aria-label="Detailed CV navigation and actions">
-    <span class="cv-toolbar__label" aria-current="page">Detailed CV</span>
-    <div class="cv-toolbar__actions">
-      <a class="cv-control cv-control--back" href="../">← Concise CV</a>
-      <a class="cv-control" href="../../ats/">ATS-friendly CV</a>
-      <a class="cv-control" href="../../pdf/Diego-Marinho-de-Oliveira-Detailed-CV.pdf" download>Download PDF</a>
-      <button class="cv-control" type="button" data-action="print" hidden>Print CV</button>
+  <nav class="site-nav" aria-label="CV navigation">
+    <div class="bar wrap">
+      <a class="brand" href="../" aria-label="Diego Marinho de Oliveira — Concise CV">
+        <img src="../../../assets/logos/dm.svg" alt="" width="52" height="32" />
+      </a>
+      <div class="nav-links">
+        <a href="#rea-overview">Experience</a>
+        <a href="#research">Research</a>
+        <a href="#projects">AI projects</a>
+        <a href="#skills">Skills</a>
+      </div>
+      <details class="formats-menu">
+        <summary>CV formats</summary>
+        <div class="menu-panel">
+          <a href="../">Concise CV<span>2 pages</span></a>
+          <a href="./" aria-current="page">Detailed CV<span>3 pages</span></a>
+          <a href="../../ats/">ATS-friendly CV<span>2 pages</span></a>
+          <a href="../../">Compare formats <span aria-hidden="true">→</span></a>
+          <button type="button" data-action="print" hidden>Print CV</button>
+        </div>
+      </details>
+      <a class="button download" href="../../pdf/Diego-Marinho-de-Oliveira-Detailed-CV.pdf" download>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg>
+        Download PDF
+      </a>
     </div>
   </nav>
+
   <main id="main-content">
     <section class="print-page" aria-labelledby="cv-name">
       <header class="identity">
+        <p class="eyebrow">Detailed CV · 3 pages</p>
         <h1 id="cv-name">Diego Marinho de Oliveira</h1>
-        <p class="headline">Senior Engineering Manager / Principal AI · Machine Learning &amp; Applied Research</p>
+        <p class="headline">Senior Engineering Manager <span>/ Principal AI</span> <span class="speciality"><span>·</span> Machine Learning &amp; Applied Research</span></p>
         <p class="contact">
           <span>Melbourne, Australia</span>
           <a href="mailto:dmarinho.ai@gmail.com">dmarinho.ai@gmail.com</a>
@@ -111,7 +67,7 @@
       </p>
 
       <article class="framework" aria-labelledby="ethos-eval">
-        <h2 id="ethos-eval">Creator of Ethos Eval · AI agent evaluation</h2>
+        <h2 id="ethos-eval">Creator of Ethos Eval <span class="speciality"><span>·</span> AI agent evaluation</span></h2>
         <p>
           I built Ethos Eval so teams could assess agent behaviour and safety before release. We ran
           model ablations and compared memory configurations and orchestration strategies on the same
@@ -203,11 +159,11 @@
       </article>
       <h2 id="earlier-career">Earlier experience</h2>
       <ul class="compact-list">
-        <li><span class="detail-career-heading"><span class="career-mark career-mark--wordmark" aria-hidden="true"><img src="../../../assets/logos/appus.png" alt="" /></span><strong>Machine Learning Engineer · <a href="https://www.gruporbs.com.br/">RBS Group</a> / <a href="https://www.appus.com/">Appus</a></strong><span class="career-date"><time datetime="2013">2013</time>–<time datetime="2015">2015</time></span></span>Built recommender systems, NLP, forecasting and classification models on AWS.</li>
-        <li><span class="detail-career-heading"><span class="career-mark" aria-hidden="true">ZUN</span><strong>Machine Learning Specialist · Zunnit Technologies</strong><span class="career-date"><time datetime="2013">2013</time></span></span>Developed information retrieval and content recommendations for commerce and news.</li>
-        <li><span class="detail-career-heading"><span class="career-mark" aria-hidden="true">VIS</span><strong>Software Engineer · <a href="https://vale.com/">Vale</a> / <a href="https://visagio.com/en">Visagio</a></strong><span class="career-date"><time datetime="2012">2012</time>–<time datetime="2013">2013</time></span></span>Delivered a real-time Java/GWT system for iron-ore supply management.</li>
-        <li><span class="detail-career-heading"><span class="career-mark" aria-hidden="true">TOT</span><strong>Software Analyst · <a href="https://en.totvs.com/">TOTVS</a></strong><span class="career-date"><time datetime="2009">2009</time>–<time datetime="2010">2010</time></span></span>Developed global HR software in C#/.NET.</li>
-        <li><span class="detail-career-heading"><span class="career-mark" aria-hidden="true">CIL</span><strong>Research Assistant · Computational Intelligence Lab</strong><span class="career-date"><time datetime="2006">2006</time>–<time datetime="2009">2009</time></span></span>Applied neural networks to forecasting and co-authored peer-reviewed IEEE research.</li>
+        <li><span class="detail-career-heading"><strong>Machine Learning Engineer · <a href="https://www.gruporbs.com.br/">RBS Group</a> / <a href="https://www.appus.com/">Appus</a></strong><span class="career-date"><time datetime="2013">2013</time>–<time datetime="2015">2015</time></span></span>Built recommender systems, NLP, forecasting and classification models on AWS.</li>
+        <li><span class="detail-career-heading"><strong>Machine Learning Specialist · Zunnit Technologies</strong><span class="career-date"><time datetime="2013">2013</time></span></span>Developed information retrieval and content recommendations for commerce and news.</li>
+        <li><span class="detail-career-heading"><strong>Software Engineer · <a href="https://vale.com/">Vale</a> / <a href="https://visagio.com/en">Visagio</a></strong><span class="career-date"><time datetime="2012">2012</time>–<time datetime="2013">2013</time></span></span>Delivered a real-time Java/GWT system for iron-ore supply management.</li>
+        <li><span class="detail-career-heading"><strong>Software Analyst · <a href="https://en.totvs.com/">TOTVS</a></strong><span class="career-date"><time datetime="2009">2009</time>–<time datetime="2010">2010</time></span></span>Developed global HR software in C#/.NET.</li>
+        <li><span class="detail-career-heading"><strong>Research Assistant · Computational Intelligence Lab</strong><span class="career-date"><time datetime="2006">2006</time>–<time datetime="2009">2009</time></span></span>Applied neural networks to forecasting and co-authored peer-reviewed IEEE research.</li>
       </ul>
     </section>
     <section class="print-page" aria-labelledby="research">
@@ -224,14 +180,14 @@
         <li><strong>WWW ’13 Companion</strong> · <a href="https://doi.org/10.1145/2487788.2488003">FS-NER: a lightweight filter-stream approach to named entity recognition on twitter data</a>.</li>
       </ul>
 
-      <h2>Independent AI projects</h2>
+      <h2 id="projects">Independent AI projects</h2>
       <ul class="compact-list">
         <li><a href="https://github.com/dmoliveira/coding-agent-observability"><strong>AI Observatory</strong></a> — Built a self-hosted observability stack for coding agents. OpenTelemetry traces connect sessions, model generations and tool calls. Langfuse dashboards show latency percentiles, token use and reported costs.</li>
         <li><a href="https://github.com/dmoliveira/llm-server"><strong>LLM Server</strong></a> — Built a Python service to run multiple MLX-LM servers on Apple Silicon. Supports 4-bit quantised models from Hugging Face and estimates the memory required for weights and the key-value (KV) cache.</li>
         <li><a href="https://github.com/dmoliveira/adk-travel-agent"><strong>Travel date planner</strong></a> — Developed a Google Agent Development Kit (ADK) demo that combines calendar calculations with web search and optional Model Context Protocol (MCP) tools.</li>
       </ul>
 
-      <h2>Leadership &amp; technical skills</h2>
+      <h2 id="skills">Leadership &amp; technical skills</h2>
       <div class="capability-grid">
         <p><strong>Engineering leadership:</strong> AI strategy, team design, hiring, mentoring, product roadmaps, OKRs and AI governance.</p>
         <p><strong>Agentic AI:</strong> personalised AI agents, orchestration, tool calling, context management, memory, structured outputs and guardrails.</p>
@@ -255,6 +211,10 @@
       <p><strong>Languages:</strong> English (fluent), Portuguese (native), Spanish (basic).</p>
     </section>
   </main>
-  <script>(function(){var button=document.querySelector("[data-action=print]");if(!button)return;button.hidden=false;button.addEventListener("click",function(){window.print();});})();</script>
+  <footer class="wrap">
+    <a href="mailto:dmarinho.ai@gmail.com">dmarinho.ai@gmail.com</a>
+    <a href="../../">All CV formats</a>
+    <a href="#top">Back to top ↑</a>
+  </footer>
 </body>
 </html>
