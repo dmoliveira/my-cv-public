@@ -3,7 +3,7 @@
 
   // Each animation is a short pass. The underlying HTML always contains the final values.
   // Watch the actual plot so reading a long caption doesn't use up its animation.
-  const plots = document.querySelectorAll(".proof-value, .scope-chart > svg, .comparison, .gain-range, .filters");
+  const plots = document.querySelectorAll(".proof-value, [data-replay] > svg, .comparison, .gain-range, .filters");
   const observer = "IntersectionObserver" in window && new IntersectionObserver(entries => {
     for (const entry of entries) {
       const chart = entry.target.closest(".proof-card, [data-replay], .scenario");

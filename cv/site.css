@@ -156,7 +156,7 @@ li::marker { color: var(--accent); }
     color: var(--text);
     text-decoration: none;
   }
-  .nav-links a { position: relative; }
+  .nav-links a { position: relative; white-space: nowrap; }
   .nav-links a::after {
     content: "";
     position: absolute;
@@ -171,6 +171,7 @@ li::marker { color: var(--accent); }
   .formats-menu, .back { margin-left: auto; }
   .formats-menu summary {
     list-style: none;
+    white-space: nowrap;
     min-height: 44px;
     gap: 11px;
   }
@@ -259,7 +260,7 @@ li::marker { color: var(--accent); }
   footer a:hover, .back:hover { color: var(--accent); text-decoration: underline; }
 }
 
-@media screen and (max-width: 940px) {
+@media screen and (max-width: 980px) {
   .bar { gap: 17px; }
   .brand { padding-right: 0; }
   .brand::after { display: none; }
@@ -267,7 +268,7 @@ li::marker { color: var(--accent); }
   .menu-panel { right: 142px; }
 }
 
-@media screen and (max-width: 800px) {
+@media screen and (max-width: 880px) {
   html { scroll-padding-top: 124px; }
   .site-nav { font-size: .87rem; }
   .bar {
@@ -284,6 +285,9 @@ li::marker { color: var(--accent); }
     gap: 4px;
   }
   .menu-panel { right: 0; top: calc(100% + 1px); }
+}
+
+@media screen and (max-width: 800px) {
   .capability-grid { grid-template-columns: 1fr; }
 }
 
@@ -296,7 +300,7 @@ li::marker { color: var(--accent); }
   footer a:last-child { margin-left: 0; }
 }
 
-@media screen and (max-width: 355px) {
+@media screen and (max-width: 365px) {
   :root { --gutter: 15px; }
   .bar { column-gap: 11px; }
   .site-nav { font-size: .78rem; }
