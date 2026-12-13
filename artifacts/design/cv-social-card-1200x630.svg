@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title description">
   <title id="title">Diego Marinho de Oliveira — AI/ML Engineering &amp; Applied Research</title>
-  <desc id="description">Senior Engineering Manager / Principal AI. LLM agents, search and recommendations.</desc>
+  <desc id="description">Senior Engineering Manager / Principal AI. AI agents, search and recommendations.</desc>
   <style>
     @font-face { font-family: "DM Sans"; src: url("../../assets/fonts/dm-sans-latin.woff2"); font-weight: 400 800; }
     @font-face { font-family: Newsreader; src: url("../../assets/fonts/newsreader-latin.woff2"); font-weight: 400 650; }
@@ -34,7 +34,7 @@
     <text class="name" x="64" y="282">Diego Marinho</text>
     <text class="name" x="64" y="374" fill="url(#prism)">de Oliveira</text>
     <text x="66" y="454" font-size="32" font-weight="700" letter-spacing="-.96">Senior Engineering Manager <tspan fill="#7583ad" font-weight="450">/</tspan> Principal AI</text>
-    <text x="66" y="504" fill="#3147bb" font-size="28" font-weight="590" letter-spacing="-.48">LLM agents <tspan fill="#9359d6">·</tspan> Search <tspan fill="#9359d6">·</tspan> Recommendations</text>
+    <text x="66" y="504" fill="#3147bb" font-size="28" font-weight="590" letter-spacing="-.48">AI agents <tspan fill="#9359d6">·</tspan> Search <tspan fill="#9359d6">·</tspan> Recommendations</text>
   </g>
   <rect x="777" y="122" width="360" height="386" rx="39" fill="white" stroke="url(#prism)" stroke-opacity=".4" stroke-width="2" filter="url(#portrait-shadow)" />
   <image href="../../assets/photos/dmz-2.png" x="784" y="129" width="346" height="372" preserveAspectRatio="xMidYMid slice" clip-path="url(#portrait-clip)" />
