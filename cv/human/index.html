@@ -180,6 +180,7 @@
     <script defer src="../charts.js"></script>
     <script defer src="ranking.js"></script>
     <script defer src="globe.js"></script>
+    <script defer src="markets.js"></script>
     <script defer src="skills.js"></script>
     <script defer src="projects.js"></script>
   </head>
@@ -265,9 +266,10 @@
               <svg class="skill-orb" viewBox="0 0 36 36" aria-hidden="true">
                 <defs>
                   <radialGradient id="orb-light" cx=".32" cy=".25" r=".78">
-                    <stop stop-color="#34e4c8"/>
-                    <stop offset=".68" stop-color="#0c5368"/>
-                    <stop offset="1" stop-color="#326ec2"/>
+                    <stop stop-color="#b9ffe1"/>
+                    <stop offset=".26" stop-color="#2eb8a4"/>
+                    <stop offset=".75" stop-color="#07363f"/>
+                    <stop offset="1" stop-color="#14738a"/>
                   </radialGradient>
                 </defs>
                 <g fill="none" stroke="#99ffe6" transform="rotate(-32 18 18)">
@@ -275,7 +277,7 @@
                   <ellipse class="meridian" cx="18" cy="18" rx="7" ry="12.5"/>
                   <ellipse cx="18" cy="18" rx="12.5" ry="6"/>
                   <path d="M6 18h24M18 6v24"/>
-                  <ellipse cx="18" cy="18" rx="17.5" ry="5" stroke="#68dfff"/>
+                  <ellipse cx="18" cy="18" rx="17.5" ry="5" stroke="#ffbf7b"/>
                   <ellipse class="satellite" cx="18" cy="18" rx="17.5" ry="5" stroke="white" stroke-width="4" stroke-linecap="round" pathLength="100" stroke-dasharray=".1 99.9"/>
                 </g>
               </svg>
@@ -339,7 +341,7 @@
               </a>
             </li>
             <li class="proof-card">
-              <a href="#seek">
+              <a href="#seek" data-market-link>
                 <span class="proof-domain">Recommendations</span>
                 <strong class="proof-value">9 markets
                   <svg class="print-secondary markets" viewBox="0 0 40 40" aria-hidden="true">
@@ -365,7 +367,7 @@
         </div>
 
         <nav class="career-route print-secondary" aria-label="Jump to employer">
-          <a href="#rea"><span>2025 — Present</span>REA Group</a>
+          <a href="#rea"><span>2024 — Present</span>REA Group</a>
           <a href="#seek"><span>2017 — 2024</span>SEEK</a>
           <a href="#catho"><span>2015 — 2017</span>Catho</a>
           <a href="#career-history"><span>2006 — 2015</span>Earlier roles</a>
@@ -973,13 +975,17 @@
           <a class="skills-link" href="https://dmoliveira.github.io/my-cv-public/cv/human/#capabilities">Explore skills in 3D</a>
         </div>
 
-        <div class="skill-map print-secondary">
+        <div class="skill-map print-secondary" id="seek-markets">
           <div class="map-toolbar" hidden>
-            <p class="map-intro"><span></span> <span class="map-hint">Choose a skill to see where I applied it.</span></p>
-            <div class="map-modes" role="group" aria-label="Browse projects">
+            <p class="map-intro"><span></span> <span class="map-hint"></span></p>
+            <div class="map-modes" role="group" aria-label="Explore skills, markets and projects">
               <button type="button" aria-controls="skill-explorer" data-view="globe">
                 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4.5" ry="9"/><path d="M3 12h18"/></svg>
-                3D map
+                Skills globe
+              </button>
+              <button type="button" aria-controls="skill-explorer" data-view="markets">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22S4 14 4 10a8 8 0 0 1 16 0c0 4-8 12-8 12Z"/><circle cx="12" cy="10" r="3"/></svg>
+                9 markets
               </button>
               <button type="button" aria-controls="skill-explorer" data-view="index">
                 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h2m4 0h12M3 12h2m4 0h12M3 19h2m4 0h12"/></svg>
@@ -991,6 +997,7 @@
             <div class="map-stage" hidden>
               <div class="globe">
                 <canvas aria-hidden="true"></canvas>
+                <span class="market-label" aria-live="polite" hidden></span>
                 <div class="map-areas" role="group" aria-label="Explore projects by skill">
                   <button type="button" data-area="agents" data-domain="Generative AI" data-title="LLM agents &amp; orchestration">
                     <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3q1 8 9 9-8 1-9 9-1-8-8-9 7-1 8-9Zm9-1v6m-3-3h6m-3 12v4m-2-2h4"/></svg>
@@ -1085,7 +1092,7 @@
                 </div>
               </div>
               <ol id="map-projects">
-                <li data-areas="agents inference" data-label="Agent runtime">
+                <li data-areas="agents inference">
                   <small>REA Group</small>
                   <a href="#personalised-agents">AI Assistant</a>
                   <p>Built the LLM runtime. Met 1–2 second response targets with streaming and prompt caching.</p>
@@ -1151,7 +1158,7 @@
                   <p>Designed an NLP pipeline that ran faster than CRF baselines at comparable quality.</p>
                   <span>Information extraction · Java · FS-NER</span>
                 </li>
-                <li data-areas="agents" data-label="MCP tools">
+                <li data-areas="agents" data-label="ADK travel agent">
                   <small>Open source · Python</small>
                   <a href="https://github.com/dmoliveira/adk-travel-agent">Google ADK travel agent</a>
                   <p>Built an agent that combines date calculations and web search to plan trips.</p>
@@ -1165,7 +1172,7 @@
                 </li>
                 <li data-areas="leadership" data-label="9 markets">
                   <small>SEEK</small>
-                  <a href="#seek">Global recommendations</a>
+                  <a href="#seek" data-market-link>Global recommendations</a>
                   <p>Led about 10 data scientists. Unified job recommendations for millions across nine markets.</p>
                   <span>Cross-functional leadership · A/B testing</span>
                 </li>
@@ -1183,45 +1190,67 @@
                 </li>
               </ol>
             </details>
+            <div class="market-detail" hidden>
+              <p class="metric-line">SEEK · 2017–2024</p>
+              <h3>Job recommendations across nine markets</h3>
+              <p>I led about 10 data scientists. We brought homepage, email and push recommendations onto one platform for millions of jobseekers.</p>
+              <h4 id="market-heading">Highlight a market</h4>
+              <div class="market-list" role="group" aria-labelledby="market-heading">
+                <button type="button" data-lat="-37.81" data-lon="144.96">Australia</button>
+                <button type="button" data-lat="-36.85" data-lon="174.76">New Zealand</button>
+                <button type="button" data-lat="-6.21" data-lon="106.85">Indonesia</button>
+                <button type="button" data-lat="1.29" data-lon="103.85">Singapore</button>
+                <button type="button" data-lat="3.14" data-lon="101.69">Malaysia</button>
+                <button type="button" data-lat="13.76" data-lon="100.5">Thailand</button>
+                <button type="button" data-lat="10.82" data-lon="106.63">Vietnam</button>
+                <button type="button" data-lat="22.32" data-lon="114.17">Hong Kong</button>
+                <button type="button" data-lat="14.6" data-lon="120.98">Philippines</button>
+              </div>
+              <p class="market-note">Lines connect my base in Melbourne to the markets we served.</p>
+              <div class="market-links">
+                <a href="#seek-asia">How we ranked jobs <span aria-hidden="true">↑</span></a>
+                <a href="#recommendations">Test results <span aria-hidden="true">↑</span></a>
+              </div>
+            </div>
           </div>
           <dialog class="map-focus" aria-label="Expanded skills map"></dialog>
         </div>
 
         <h3 class="toolkit-heading print-secondary" id="toolkit">What I use</h3>
         <div class="capability-grid">
-          <article class="capability-card">
+          <article class="capability-card team-icon">
             <h3>Engineering leadership</h3>
             <p>
               AI strategy, hiring, mentoring, technical roadmaps, OKRs and cross-functional delivery with Product, Security and Legal.
             </p>
           </article>
-          <article class="capability-card">
+          <article class="capability-card agent-icon">
             <h3>Generative AI &amp; LLM agents</h3>
             <p>
               Agent orchestration, tool calling, memory, guardrails, LLM fine-tuning and retrieval-augmented generation (RAG) evaluation.
             </p>
             <p class="tools print-secondary">Google ADK · Model Context Protocol (MCP) · Langfuse · OpenTelemetry</p>
           </article>
-          <article class="capability-card">
+          <article class="capability-card chip-icon">
             <h3>Inference &amp; MLOps</h3>
             <p>
               Model serving, GPU inference, quantisation, prompt caching, latency and cost optimisation.
               <span class="tools">AWS SageMaker · Google Cloud Vertex AI · Docker · Kubernetes</span>
             </p>
           </article>
-          <article class="capability-card">
+          <article class="capability-card search-icon">
             <h3>Search, recommendations &amp; personalisation</h3>
             <p>
               Hybrid retrieval, semantic search, embeddings, learning to rank, collaborative filtering and A/B testing.
               <span class="tools">Python · SQL · Julia · PyTorch · Spark · Solr</span>
             </p>
           </article>
-          <article class="capability-card print-secondary">
+          <article class="capability-card research-icon print-secondary">
             <h3>ML research &amp; experimentation</h3>
             <p>Feature engineering, offline evaluation, online experiments, statistical modelling, NLP, computer vision and multimodal transformers.</p>
             <p class="tools">R · pandas · scikit-learn · TensorFlow · XGBoost · Databricks · BigQuery</p>
           </article>
-          <article class="capability-card print-secondary">
+          <article class="capability-card server-icon print-secondary">
             <h3>Software &amp; infrastructure</h3>
             <p>API design, distributed training, event-driven data pipelines, infrastructure as code and CI/CD.</p>
             <p class="tools">Scala · Java · Rust · FastAPI · Redis · Terraform · Buildkite</p>

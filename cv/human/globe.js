@@ -1,14 +1,14 @@
 // The map owns the clock, navigation and accessible links. This optional
 // WebGL layer only draws the planet and its orbits, behind the project routes.
-async function createSkillsGlobe(sky) {
+async function createSkillsGlobe(land) {
   const canvas = document.createElement("canvas");
   const context = canvas.getContext("webgl2", { alpha: true, antialias: true });
   if (!context) return;
   canvas.className = "planet";
   canvas.setAttribute("aria-hidden", "true");
 
-  const land = new Image();
-  land.src = "../../assets/diagrams/land.png";
+  const terrain = new Image();
+  terrain.src = "../../assets/diagrams/relief.webp";
   const library = new Promise((resolve, reject) => {
     const script = document.createElement("script");
     script.onload = resolve;
@@ -16,7 +16,7 @@ async function createSkillsGlobe(sky) {
     script.src = "../../assets/vendor/three.min.js";
     document.head.append(script);
   });
-  await Promise.all([library, land.decode()]);
+  await Promise.all([library, land.decode(), terrain.decode()]);
   if (context.isContextLost()) return;
 
   const renderer = new THREE.WebGLRenderer({ canvas, context, alpha: true });
@@ -25,16 +25,17 @@ async function createSkillsGlobe(sky) {
   const camera = new THREE.PerspectiveCamera(30, 1, .1, 10);
   camera.position.z = 4;
   const mask = new THREE.Texture(land);
-  mask.needsUpdate = true;
+  const relief = new THREE.Texture(terrain);
+  mask.needsUpdate = relief.needsUpdate = true;
   const time = { value: 0 };
   const accent = { value: new THREE.Color() };
   const cursor = { value: new THREE.Vector2() };
   const scale = { value: 1 };
 
-  // Shade the ocean and the Natural Earth land mask in a single pass.
-  // Derivatives soften the fine grid and stippling towards the horizon.
+  // Natural Earth relief is stored in luminance, populated places in inverse
+  // alpha. Both move with the coast, including when a market is selected.
   const earth = new THREE.Mesh(new THREE.SphereGeometry(1, 144, 96), new THREE.ShaderMaterial({
-    uniforms: { time, accent, cursor, coast: { value: mask } },
+    uniforms: { time, accent, cursor, coast: { value: mask }, terrain: { value: relief } },
     vertexShader: `
       varying vec2 mapUV;
       varying vec3 viewNormal, viewPosition;
@@ -46,49 +47,56 @@ async function createSkillsGlobe(sky) {
         gl_Position = projectionMatrix * p;
       }`,
     fragmentShader: `
-      uniform sampler2D coast;
+      uniform sampler2D coast, terrain;
       uniform float time;
       uniform vec2 cursor;
       uniform vec3 accent;
       varying vec2 mapUV;
       varying vec3 viewNormal, viewPosition;
 
-      float stipple(vec2 cells) {
-        float pixel = min(.6, max(fwidth(cells.x), fwidth(cells.y)));
-        float dots = 1. - smoothstep(.26 - .45 * pixel, .26 + .45 * pixel, length(fract(cells) - .5));
-        return mix(dots, .22, smoothstep(.27, .59, pixel));
-      }
-
       void main() {
         vec3 n = normalize(viewNormal);
         vec3 eye = normalize(-viewPosition);
         float rim = 1. - max(0., dot(n, eye));
-        float sun = smoothstep(-.55, .98, dot(n, normalize(vec3(-.7, .7, .45))));
+        vec3 sun = normalize(vec3(-.72, .76, .38));
+        float day = smoothstep(-.34, .98, dot(n, sun));
+        float glint = max(0., dot(n, normalize(sun + eye)));
         vec2 screen = 4. * viewPosition.xy / -viewPosition.z;
         vec2 delta = screen - cursor;
         float focus = exp(-11. * dot(delta, delta));
-        float sweep = n.x - .38 * n.y - .93 * sin(time * .63);
-        float band = exp(-26. * sweep * sweep);
-        vec3 light = mix(vec3(.21, .48, 1.), mix(vec3(.15, 1., .88), accent, .35), sun);
-        vec3 colour = mix(vec3(.012, .037, .118), vec3(.012, .20, .265), sun);
-
-        vec2 grid = mapUV * vec2(24., 12.);
-        vec2 lines = abs(fract(grid + .5) - .5) / fwidth(grid);
-        colour += light * .13 * (1. - smoothstep(.0, .9, min(lines.x, lines.y)));
+        vec4 field = texture2D(terrain, mapUV);
+        float detail = field.r - .5;
         float land = texture2D(coast, mapUV).r;
-        float shore = abs(land - texture2D(coast, mapUV, 2.).r);
-        float signal = stipple(mapUV * vec2(324., 162.));
-        colour += land * (light * (.22 + .12 * band) + (.58 * light + .25 * accent) * signal);
-        // Curved, low-intensity bands echo the contours in the page header.
+        float coastDistance = texture2D(coast, mapUV, 1.85).r - land;
+        vec3 jade = vec3(.38, .98, .84);
+        vec3 gold = vec3(1., .61, .29);
+        vec3 water = mix(vec3(.008, .054, .118), vec3(.018, .275, .312), day);
+        vec3 earth = mix(vec3(.047, .26, .28), vec3(.41, .73, .59), day);
+        earth += detail * mix(vec3(.34, .61, .6), vec3(1.25, .95, .77), day);
+        water += vec3(.02, .31, .42) * detail;
+        water += max(0., coastDistance) * vec3(.04, .61, .53);
+
+        // Fine tidal contours echo the header. Fade them before they alias.
         float phase = mapUV.x * 6.2831853;
-        float wave = mapUV.y * 86. + 4. * sin(3. * phase + 8. * mapUV.y) + 2. * cos(5. * phase - .32 * time);
-        float crest = pow(.5 + .5 * cos(.36 * wave + phase * 2. - time * .43), 3.);
-        float current = stipple(vec2(mapUV.x * 216., wave));
-        colour += light * (1. - land) * (.025 + .19 * crest) * current;
-        colour += light * (.62 * shore + .07 * band);
-        colour += accent * focus * (.14 + land * .27);
-        colour += light * (.43 * pow(rim, 2.) + .38 * pow(rim, 6.));
-        colour += mix(accent, vec3(1.), .55) * pow(rim, 15.);
+        float wave = mapUV.y * 64. + 3. * sin(3. * phase + 8. * mapUV.y)
+          + 1.8 * cos(5. * phase - .19 * time) + 1.4 * sin(21. * mapUV.y + phase);
+        float crest = pow(.5 + .5 * cos(wave * .56 - time * .29), 3.);
+        float engraving = 1. - smoothstep(.015, .06 + .55 * fwidth(wave), abs(fract(wave) - .5));
+        water += (.035 + .12 * crest) * engraving * jade * (1. - smoothstep(.12, .4, fwidth(wave)));
+        vec3 colour = mix(water, earth, land);
+        colour += abs(coastDistance) * mix(jade, vec3(1., .91, .68), day) * .57;
+        colour += vec3(.64, .96, .91) * (pow(glint, 48.) * .18 + pow(glint, 7.) * .08) * (1. - .68 * land);
+        vec2 grid = mapUV * vec2(24., 12.);
+        vec2 lines = abs(fract(grid + .5) - .5) / max(fwidth(grid), vec2(.0001));
+        colour += jade * .092 * (1. - smoothstep(.0, .8, min(lines.x, lines.y)));
+
+        float lights = (1. - field.a) * 1.7 + (1. - texture2D(terrain, mapUV, 1.45).a);
+        colour += lights * gold * (1.52 - 1.24 * day);
+        colour += accent * focus * .2;
+        vec3 air = mix(vec3(.12, .54, .88), jade, day);
+        float dawn = pow(max(0., dot(n, normalize(vec3(-.63, .95, .29)))), 16.);
+        colour += air * (.18 * rim * rim + .41 * pow(rim, 6.));
+        colour += (gold * dawn * 1.7 + vec3(.62, .89, .96)) * pow(rim, 12.);
         gl_FragColor = vec4(colour, 1.);
       }`
   }));
@@ -107,7 +115,7 @@ async function createSkillsGlobe(sky) {
   function orbit(speed, phase, tilt, colour) {
     const points = new THREE.Points(ring, new THREE.ShaderMaterial({
       uniforms: { time, scale, tint: colour, speed: { value: speed }, phase: { value: phase } },
-      transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+      transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, premultipliedAlpha: true,
       vertexShader: `
         uniform float time, speed, phase, scale;
         varying float trail, head;
@@ -117,7 +125,7 @@ async function createSkillsGlobe(sky) {
           head = exp(-320. * min(t, 1. - t));
           vec4 p = modelViewMatrix * vec4(position, 1.);
           gl_Position = projectionMatrix * p;
-          gl_PointSize = scale * (2.4 + 1.8 * trail + 28. * head) * 4. / -p.z;
+          gl_PointSize = scale * (2.2 + 1.4 * trail + 20. * head) * 4. / -p.z;
         }`,
       fragmentShader: `
         uniform vec3 tint;
@@ -126,8 +134,11 @@ async function createSkillsGlobe(sky) {
           vec2 pt = gl_PointCoord - .5;
           float r = dot(pt, pt);
           float glow = exp(-15. * r);
-          float beam = (.28 + trail * .6) * exp(-24. * r);
-          gl_FragColor = vec4(tint * (beam + head * glow * .33) + vec3(head * exp(-160. * r)), 1.);
+          float beam = (.31 + trail * .67) * exp(-24. * r);
+          // Outside the sphere the CSS sky must show through the particle edges.
+          float light = beam + head * glow * .33;
+          float core = head * exp(-160. * r);
+          gl_FragColor = vec4(tint * light + vec3(core), light + core);
         }`
     }));
     points.rotation.z = tilt;
@@ -136,7 +147,7 @@ async function createSkillsGlobe(sky) {
     return points;
   }
   const inner = orbit(.097, .82, .38, accent);
-  const outer = orbit(.073, .59, -.49, { value: new THREE.Color(.32, .64, 1.) });
+  const outer = orbit(.073, .59, -.49, { value: new THREE.Color(1., .64, .34) });
 
   let radius, width, height;
   return {
@@ -150,28 +161,25 @@ async function createSkillsGlobe(sky) {
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       renderer.setSize(Math.round(w * ratio), Math.round(h * ratio), false);
-      // Texture dimensions are immutable when the expanded view changes size.
-      scene.background?.dispose();
-      scene.background = new THREE.CanvasTexture(sky);
-      scene.background.colorSpace = THREE.SRGBColorSpace;
       scale.value = ratio * Math.max(.8, r / 200);
       inner.scale.setScalar(Math.min(1.26, .47 * w / r));
       outer.scale.setScalar(Math.min(1.34, .49 * w / r));
     },
-    draw(seconds, angle, pitch, pointer, colour) {
+    draw(seconds, pose, pointer, colour, markets) {
       time.value = seconds;
       accent.value.set(colour).convertLinearToSRGB();
       if (pointer) cursor.value.set((pointer.x - width / 2) / radius, (height / 2 - pointer.y) / radius);
       else cursor.value.set(3, 3);
-      // Open over Asia and Australia. Ambient rotation never moves click targets.
-      earth.rotation.set(.06 - pitch + .1 * Math.sin(seconds * .27), angle - 3.68 + seconds * .115, -.16, "ZXY");
-      inner.rotation.x = -1.16 - pitch + .075 * Math.sin(seconds * .28);
-      outer.rotation.x = -1.31 - pitch - .1 * Math.sin(seconds * .22);
+      // SphereGeometry's prime meridian is +X. Match the overlay projection.
+      earth.rotation.set(pose.lat, -Math.PI / 2 - pose.lon, pose.roll, "ZXY");
+      inner.visible = outer.visible = !markets;
+      inner.rotation.x = -1.16 + pose.lat + .075 * Math.sin(seconds * .28);
+      outer.rotation.x = -1.31 + pose.lat - .1 * Math.sin(seconds * .22);
       renderer.render(scene, camera);
     },
     dispose() {
-      scene.background?.dispose();
       mask.dispose();
+      relief.dispose();
       earth.geometry.dispose();
       ring.dispose();
       for (const object of scene.children) object.material.dispose();

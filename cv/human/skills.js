@@ -9,6 +9,10 @@
   const ctx = canvas.getContext("2d");
   const areas = [...stage.querySelectorAll("[data-area]")];
   const toolbar = map.querySelector(".map-toolbar");
+  const detail = map.querySelector(".map-detail");
+  const reach = map.querySelector(".market-detail");
+  const markets = [...reach.querySelectorAll("button")];
+  const showingMarkets = () => !reach.hidden;
   const heading = map.querySelector(".map-skill");
   const find = map.querySelector(".map-find");
   const search = find.querySelector("input");
@@ -18,23 +22,38 @@
   const expand = stage.querySelector(".map-expand");
   const dialog = map.querySelector("dialog");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-  const canDraw = ctx && window.ResizeObserver;
-  const colours = ["#93fadd", "#9ce4ff", "#ffda9a", "#d8bdff", "#ffd0b2", "#adf5c5", "#a6ceff", "#ffc6dc"];
+  const canDraw = ctx && window.ResizeObserver && typeof createMarketMap === "function";
+  const marketMap = canDraw && createMarketMap(globe, markets);
+  const colours = ["#96f5d9", "#a9e4ff", "#ffd399", "#efd7b8", "#ffc3a2", "#b1efbe", "#b6cdff", "#ebcaff"];
   const tau = 2 * Math.PI;
   const step = tau / areas.length;
+  const home = { lon: 2.16, lat: -.12 };
   // Match common abbreviations and both US and Australian spelling.
   const words = text => text.toLowerCase().replace(/ization/g, "isation")
     .replace(/\bgen ?ai\b/g, "generative ai").replace(/\bmachine learning\b/g, "ml")
     .replace(/\blarge language models?\b/g, "llm").match(/[a-z0-9]+/g) || [];
-  let selected = 0;
+  let selected = 0, market = 0;
+  const current = () => showingMarkets() ? market : selected;
+  const choices = () => showingMarkets() ? markets : areas;
   let highlight;
   let visible = false;
   let played = false;
   let moving = !reduced.matches;
-  let seconds = 0, lastFrame, pointer;
+  let seconds = 0, spin = 0, lastFrame, pointer;
   let drag, draggedLink, frame, flight, timer, remaining;
   let angle = 0, pitch = 0;
   let width, height, radius, compact, anchors, inset, planet;
+
+  // The ordinary role link also works in print and with scripting disabled.
+  if (canDraw) {
+    const links = document.querySelectorAll("[data-market-link]");
+    function linkMarkets(enabled) {
+      for (const link of links) link.href = enabled ? "#seek-markets" : "#seek";
+    }
+    linkMarkets(true);
+    window.addEventListener("beforeprint", () => linkMarkets(false));
+    window.addEventListener("afterprint", () => linkMarkets(true));
+  }
 
   // The HTML is the single source for the map, index and no-script list.
   const projects = [...map.querySelectorAll("#map-projects li")].map(item => {
@@ -60,7 +79,7 @@
       button.textContent = skill.textContent.trim();
       button.setAttribute("aria-label", `${button.textContent}: show ${link.textContent} on the map`);
       button.addEventListener("click", () => {
-        switchView(areas.indexOf(skill));
+        switchView("globe", areas.indexOf(skill));
         pin.focus({ preventScroll: true });
         toolbar.scrollIntoView({ block: "start" });
       });
@@ -71,11 +90,14 @@
     for (const target of [pin, item]) {
       for (const event of ["focusin", "focusout", "pointerenter", "pointerleave"]) {
         target.addEventListener(event, () => {
-          if (stage.hidden || drag) return;
+          if (stage.hidden || showingMarkets() || drag) return;
           if (target.matches(":hover, :focus-within")) {
             stopTour();
             emphasize(project);
-          } else if (highlight === project) emphasize(null);
+          } else if (highlight === project) {
+            // A pointer can leave the old index card after focus moves to its pin.
+            emphasize(projects.find(p => p.pin.matches(":focus") || p.item.matches(":focus-within")) || null);
+          }
         });
       }
     }
@@ -91,7 +113,7 @@
       p.item.classList.toggle("highlight", p === project);
     }
     for (const area of areas) area.classList.toggle("related", !!project?.skills.includes(area));
-    if (width && !flight && !stage.hidden) draw(false);
+    if (width && !flight && !stage.hidden && !showingMarkets()) draw(false);
   }
 
   function filter() {
@@ -109,25 +131,52 @@
       : "No matches. Try another skill or tool.";
   }
 
-  function showMap(index) {
+  function showMap(view, index = selected) {
     stopTour();
-    const browsing = index === null;
-    stage.hidden = heading.hidden = browsing;
+    const browsing = view === "index";
+    const geographic = view === "markets";
+    if (geographic !== showingMarkets()) {
+      // Transfer the ambient spin to the camera before focusing a real place.
+      angle += spin;
+      spin = 0;
+    }
+    stage.hidden = browsing;
+    heading.hidden = view !== "globe";
     find.hidden = !browsing;
-    explorer.dataset.view = browsing ? "index" : "globe";
+    reach.hidden = !geographic;
+    detail.hidden = geographic;
+    stage.querySelector(".map-areas").hidden = geographic;
+    globe.querySelector(".market-label").hidden = !geographic;
+    explorer.dataset.view = view;
+    toolbar.querySelector(".map-intro span").textContent = geographic
+      ? "SEEK · Job recommendations" : `${projects.length} projects across ${areas.length} skill areas`;
+    toolbar.querySelector(".map-hint").textContent = geographic
+      ? "Select a market to trace its connection." : "Choose a skill, then a numbered project.";
+    const turns = geographic
+      ? ["Previous market", "Reset market map", "Next market"]
+      : ["Previous skill", "Reset skills map", "Next skill"];
+    for (const control of stage.querySelectorAll("[data-turn]")) {
+      const title = turns[Number(control.dataset.turn) + 1];
+      control.title = title;
+      control.setAttribute("aria-label", title);
+    }
     for (const button of toolbar.querySelectorAll("button")) {
-      button.setAttribute("aria-pressed", button.dataset.view === explorer.dataset.view);
+      button.setAttribute("aria-pressed", button.dataset.view === view);
     }
     if (browsing) {
       stopAnimation();
       emphasize(null);
       filter();
-    } else select(index);
+    } else {
+      // Wait for the new measurements before drawing an offscreen selection.
+      if (!canAnimate()) width = 0;
+      select(geographic ? market : index);
+      resize();
+    }
   }
 
-  map.querySelector(".map-detail").open = true;
-  map.querySelector(".map-detail summary").hidden = true;
-  toolbar.querySelector(".map-intro span").textContent = `${projects.length} projects across ${areas.length} skill areas`;
+  detail.open = true;
+  detail.querySelector("summary").hidden = true;
   toolbar.hidden = false;
   search.addEventListener("input", filter);
   for (const topic of topics) {
@@ -138,54 +187,53 @@
   }
   if (!canDraw) {
     toolbar.querySelector(".map-modes").hidden = true;
-    showMap(null);
+    showMap("index");
     return;
   }
 
-  // Selecting another skill updates the shareable URL without filling the
-  // Back button history. The search field stays local to this page.
-  const fragment = index => index === null ? "#project-index" : `#skill-${areas[index].dataset.area}`;
+  const fragment = index => `#skill-${areas[index].dataset.area}`;
   function updateLink() {
-    history.replaceState(history.state, "", fragment(stage.hidden ? null : selected));
+    const hash = stage.hidden ? "#project-index" : showingMarkets() ? "#seek-markets" : fragment(selected);
+    history.replaceState(history.state, "", hash);
   }
-  function switchView(index) {
-    showMap(index);
+  function switchView(view, index) {
+    showMap(view, index);
     updateLink();
   }
   for (const button of toolbar.querySelectorAll("button")) {
     button.addEventListener("click", () => {
-      switchView(button.dataset.view === "index" ? null : selected);
+      switchView(button.dataset.view);
       if (!find.hidden) search.focus({ preventScroll: true });
     });
   }
 
-  // Keep the canvas relief usable while Three.js loads and without WebGL.
+  // Sample the same land mask for the lightweight canvas renderer.
   const surface = [];
   const shades = [];
   for (let i = 0; i < 32; i++) {
     const t = i / 31;
-    shades.push(`rgba(${39 + 172 * t ** 2},${142 + 113 * Math.sqrt(t)},255,${.09 + .91 * t})`);
+    shades.push(`rgba(${59 + 165 * t ** 2},${144 + 111 * Math.sqrt(t)},${178 + 62 * t},${.18 + .82 * t})`);
   }
-  function buildSurface() {
-    for (let row = 1; row < 94; row++) {
-      const lat = (row / 94 - .5) * Math.PI;
-      const n = Math.round(192 * Math.cos(lat));
+  function buildSurface(image) {
+    const sample = document.createElement("canvas");
+    const w = sample.width = 256;
+    const h = sample.height = 128;
+    const g = sample.getContext("2d");
+    g.drawImage(image, 0, 0, w, h);
+    const pixels = g.getImageData(0, 0, w, h).data;
+    for (let row = 0; row < h; row++) {
+      const lat = (.5 - (row + .5) / h) * Math.PI;
+      const n = Math.round(w * Math.cos(lat));
       for (let col = 0; col < n; col++) {
-        const lon = tau * col / n;
-        const wave = .21 * Math.sin(2 * lon + 2.7 * lat) + .08 * Math.sin(4 * lon - 4.8 * lat)
-          + .18 * Math.cos(lon) + .036 * Math.cos(6 * lon + 3 * lat);
-        const phi = lat + Math.cos(lat) * wave;
-        const ridge = .5 + .5 * Math.sin(15 * lat - 2 * lon + 2.2 * Math.sin(3 * lon + lat));
-        const r = .94 + .056 * ridge;
-        surface.push({
-          x: r * Math.cos(phi) * Math.sin(lon), y: r * Math.sin(phi), z: r * Math.cos(phi) * Math.cos(lon),
-          brightness: .2 + .8 * ridge ** 2
-        });
+        const u = (col + .5) / n;
+        if (pixels[4 * (row * w + Math.floor(u * w))] < 100) continue;
+        const lon = tau * (u - .5);
+        surface.push({ x: Math.cos(lat) * Math.sin(lon), y: Math.sin(lat), z: Math.cos(lat) * Math.cos(lon) });
       }
     }
   }
 
-  // Rasterise the atmosphere, star field and fine rim markings only on resize.
+  // Cache the fallback ocean on resize. The sky behind both renderers is CSS.
   const sky = document.createElement("canvas");
   function light(context, x, y, size, colour) {
     const glow = context.createRadialGradient(x, y, 0, x, y, size);
@@ -200,48 +248,14 @@
     sky.height = canvas.height;
     const bg = sky.getContext("2d");
     bg.setTransform(ratio, 0, 0, ratio, width / 2 * ratio, height / 2 * ratio);
-    if (planet) {
-      bg.fillStyle = "#041523";
-      bg.fillRect(-width / 2, -height / 2, width, height);
-    }
-    // Deterministic positions keep the background still across redraws.
-    for (let i = 1; i <= 310; i++) {
-      const x = (i * .618034 % 1 - .5) * width;
-      const y = Math.sin(i * 73.13) * height / 2;
-      const size = i % 11 ? 1 : 1.6;
-      if (!(i % 11)) light(bg, x, y, 6, "#76dfff59");
-      bg.fillStyle = i % 11 ? "#c2edff73" : "#cdfeffda";
-      bg.fillRect(x, y, size, size);
-    }
     bg.scale(radius, radius);
-    light(bg, -.25, -.19, 1.45, "#0ad2c3bb");
-    light(bg, .29, .23, 1.42, "#2d68edcf");
-    const ticks = compact ? 96 : 160;
-    for (let i = 0; i < ticks; i++) {
-      const major = !(i % 8);
-      bg.fillStyle = major ? "#afffffc9" : "#94dfff6b";
-      bg.fillRect(1.053, 0, major ? .037 : .014, 1 / radius);
-      bg.rotate(tau / ticks);
-    }
-    if (planet) {
-      const halo = bg.createRadialGradient(0, 0, 1.026, 0, 0, 1.25);
-      halo.addColorStop(0, "#98ffffef");
-      halo.addColorStop(.13, "#14c5ed88");
-      halo.addColorStop(.4, "#209ced31");
-      halo.addColorStop(1, "transparent");
-      bg.fillStyle = halo;
-      bg.fillRect(-1.25, -1.25, 2.5, 2.5);
-      light(bg, -.49, -.9, .44, "#65ffdfd1");
-      light(bg, .65, .8, .38, "#5b7dffcb");
-      return;
-    }
     const ocean = bg.createRadialGradient(-.45, -.55, .03, 0, 0, 1.024);
-    ocean.addColorStop(0, "#086974");
-    ocean.addColorStop(.4, "#05324c");
-    ocean.addColorStop(.78, "#061632");
-    ocean.addColorStop(.91, "#0a2752");
-    ocean.addColorStop(.98, "#155992");
-    ocean.addColorStop(1, "#3dbadb");
+    ocean.addColorStop(0, "#12797f");
+    ocean.addColorStop(.4, "#053b45");
+    ocean.addColorStop(.78, "#041c2c");
+    ocean.addColorStop(.91, "#082841");
+    ocean.addColorStop(.98, "#105467");
+    ocean.addColorStop(1, "#4eb6b9");
     bg.fillStyle = ocean;
     bg.beginPath();
     bg.arc(0, 0, 1.024, 0, tau);
@@ -253,8 +267,8 @@
     bg.strokeStyle = rim;
     bg.lineWidth = 1.3 / radius;
     bg.stroke();
-    light(bg, -.52, -.88, .46, "#39ffdcad");
-    light(bg, .63, .8, .42, "#7079ffb3");
+    light(bg, -.52, -.88, .46, "#ffcd8a8a");
+    light(bg, .63, .8, .42, "#2995ca77");
   }
 
   function beacon(x, y, colour, size) {
@@ -299,34 +313,21 @@
     ctx.restore();
   }
 
-  function drawGlobe() {
+  function drawGlobe(pose, projectPoint) {
     ctx.clearRect(0, 0, width, height);
-    if (planet) return planet.draw(seconds, angle, pitch, pointer, colours[selected]);
+    if (planet) return planet.draw(seconds, pose, pointer, colours[selected], showingMarkets());
     ctx.drawImage(sky, 0, 0, width, height);
-    const spin = angle + seconds * .16;
-    const tilt = pitch + .13 * Math.sin(seconds * .39);
-    const cos = Math.cos(spin), sin = Math.sin(spin);
-    const up = Math.sin(tilt), forward = Math.cos(tilt);
-    const size = Math.max(.92, radius / 148);
-    const sweep = Math.sin(seconds * .62) * .89;
+    const size = Math.max(1.1, radius / 118);
     for (const point of surface) {
-      const z = point.z * cos - point.x * sin;
-      const depth = z * forward + point.y * up;
+      const { x: px, y: py, depth } = projectPoint(point);
       if (depth < .25) continue;
-      const x = point.x * cos + point.z * sin;
-      const y = point.y * forward - z * up;
-      const scale = radius * 4 / (4 - depth);
-      const px = width / 2 + x * scale, py = height / 2 + y * scale;
-      // A soft travelling band catches the ridges; the pointer lights the
-      // nearby points without pulling any project links out from under it.
-      const band = Math.max(0, 1 - 4 * Math.abs(x + .46 * y - sweep));
-      let intensity = point.brightness * (.94 - .24 * x - .19 * y + .55 * band) + .08 * (1 - depth);
+      let intensity = .69 - .25 * (px + py - (width + height) / 2) / radius;
       if (pointer) {
         const d = (px - pointer.x) ** 2 + (py - pointer.y) ** 2;
         intensity += .64 * Math.max(0, 1 - d / (radius * .38) ** 2) ** 2;
       }
       intensity = Math.min(1, intensity);
-      const dot = size * (.48 + intensity);
+      const dot = size * (1 + intensity);
       ctx.fillStyle = shades[Math.floor(intensity * 31)];
       if (dot < 2) {
         ctx.fillRect(px - dot / 2, py - dot / 2, dot, dot);
@@ -336,6 +337,7 @@
         ctx.fill();
       }
     }
+    if (showingMarkets()) return;
     ctx.save();
     ctx.translate(width / 2, height / 2);
     const phase = seconds * .21 - 2.14;
@@ -348,7 +350,7 @@
       beacon(radius * 1.042 * Math.cos(start), radius * 1.042 * Math.sin(start), colours[selected], 2.2);
     }
     orbit(-.38, seconds * .63 + .76, "#63ffe0");
-    orbit(.55, seconds * .47 + 2.34, "#8ebfff");
+    orbit(.55, seconds * .47 + 2.34, "#ffc382");
     ctx.restore();
   }
 
@@ -394,7 +396,17 @@
   }
 
   function draw(movePins = true) {
-    drawGlobe();
+    const pose = {
+      lon: home.lon - angle - spin,
+      lat: home.lat - pitch + (showingMarkets() ? 0 : .07 * Math.sin(seconds * .27)),
+      roll: -.12
+    };
+    const projectPoint = !planet || (showingMarkets() && movePins) ? globeProjection(pose, width, height, radius) : null;
+    drawGlobe(pose, projectPoint);
+    if (showingMarkets()) {
+      if (movePins) marketMap.position(projectPoint, market, width);
+      return marketMap.draw(ctx, market, seconds, radius);
+    }
     for (let i = 0; i < areas.length; i++) {
       if (i === selected) continue;
       groups[i].forEach((_, row) => {
@@ -450,13 +462,17 @@
     canvas.width = Math.round(width * ratio);
     canvas.height = Math.round(height * ratio);
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-    const boxes = areas.map(area => area.getBoundingClientRect());
-    compact = boxes[0].top === boxes[1].top;
-    anchors = boxes.map(b => ({ x: b.x - box.x + b.width / 2, y: b.y - box.y + b.height / 2 }));
-    inset = compact ? 27 : 30 + Math.max(...boxes.map(b => Math.min(b.right - box.left, box.right - b.left)));
-    radius = compact ? Math.min(width * .41, height / 2 - 77) : Math.min(width / 2 - 100, height / 2 - 29);
-    if (!planet && !surface.length) buildSurface();
-    background(ratio);
+    if (showingMarkets()) {
+      radius = Math.min(width * .44, height / 2 - 29);
+    } else {
+      const boxes = areas.map(area => area.getBoundingClientRect());
+      compact = boxes[0].top === boxes[1].top;
+      anchors = boxes.map(b => ({ x: b.x - box.x + b.width / 2, y: b.y - box.y + b.height / 2 }));
+      inset = compact ? 27 : 30 + Math.max(...boxes.map(b => Math.min(b.right - box.left, box.right - b.left)));
+      radius = compact ? Math.min(width * .41, height / 2 - 77) : Math.min(width / 2 - 100, height / 2 - 29);
+    }
+    globe.style.setProperty("--radius", `${radius}px`);
+    if (!planet) background(ratio);
     planet?.resize(width, height, radius, ratio);
     draw();
     startAnimation();
@@ -470,14 +486,19 @@
     resize();
   }
   async function loadPlanet() {
+    const land = new Image();
+    land.src = "../../assets/diagrams/land.png";
+    land.decode().then(() => {
+      buildSurface(land);
+      if (!planet && width && !stage.hidden) draw();
+    }).catch(() => {}); // Local file URLs may not allow reading canvas pixels.
     if (typeof createSkillsGlobe !== "function") return;
     try {
-      planet = await createSkillsGlobe(sky);
+      planet = await createSkillsGlobe(land);
       if (!planet) return;
       planet.canvas.addEventListener("webglcontextlost", fallback, { once: true });
       canvas.after(planet.canvas);
       resize();
-      surface.length = 0;
     } catch {
       fallback();
     }
@@ -490,12 +511,15 @@
     const delta = lastFrame == null ? 0 : now - lastFrame;
     if (!flight && lastFrame != null && delta < 32) return;
     lastFrame = now;
-    seconds += Math.min(delta, 80) / 1000;
+    const elapsed = Math.min(delta, 80) / 1000;
+    seconds += elapsed;
+    if (!showingMarkets()) spin += elapsed * .088;
     const turning = !!flight;
     if (flight) {
       const t = Math.min(1, Math.max(0, now - flight.start) / flight.duration);
-      angle = flight.from + flight.distance * (1 - (1 - t) ** 3);
-      pitch = flight.tilt * (1 - t) + .09 * Math.sin(Math.PI * t);
+      const ease = 1 - (1 - t) ** 3;
+      angle = flight.from + flight.distance * ease;
+      pitch = flight.tilt + flight.rise * ease + .075 * Math.sin(Math.PI * t);
       if (t === 1) flight = null;
     }
     draw(turning);
@@ -516,9 +540,14 @@
     pointer = null;
   }
 
+  function destination() {
+    if (!showingMarkets()) return { angle: -selected * step, pitch: 0 };
+    const centre = marketMap.centre(market);
+    return { angle: home.lon - centre.lon, pitch: home.lat - centre.lat };
+  }
+
   function settle() {
-    angle = -selected * step;
-    pitch = 0;
+    ({ angle, pitch } = destination());
     if (width && !stage.hidden) draw();
   }
 
@@ -532,13 +561,23 @@
   function turn(duration = 800) {
     stopAnimation();
     if (!canAnimate()) return settle();
-    const delta = -selected * step - angle;
+    const target = destination();
+    const delta = target.angle - angle;
     const distance = Math.atan2(Math.sin(delta), Math.cos(delta));
-    flight = { start: performance.now(), duration, from: angle, tilt: pitch, distance };
+    flight = { start: performance.now(), duration, from: angle, tilt: pitch, distance, rise: target.pitch - pitch };
     startAnimation();
   }
 
   function select(index) {
+    if (showingMarkets()) {
+      market = (index % markets.length + markets.length) % markets.length;
+      marketMap.select(market);
+      explorer.style.setProperty("--active", "#ffcf94");
+      for (const project of projects) project.pin.hidden = true;
+      emphasize(null);
+      turn();
+      return;
+    }
     selected = (index % areas.length + areas.length) % areas.length;
     const area = areas[selected];
     for (const button of areas) button.setAttribute("aria-pressed", button === area);
@@ -569,15 +608,15 @@
 
   function play() {
     if (remaining || !moving) return stopTour();
-    remaining = areas.length;
+    remaining = choices().length;
     tour.setAttribute("aria-pressed", "true");
     tour.querySelector("span").textContent = "Pause tour";
-    const interval = 6500;
+    const interval = showingMarkets() ? 3400 : 6500;
     tour.style.setProperty("--interval", `${interval}ms`);
     function advance() {
       if (remaining === 1) return stopTour();
       remaining--;
-      select(selected + 1);
+      select(current() + 1);
       updateLink();
       timer = setTimeout(advance, interval);
     }
@@ -598,24 +637,34 @@
     select(index);
     updateLink();
   }
-  for (const [index, area] of areas.entries()) {
-    area.style.setProperty("--tone", colours[index]);
-    area.setAttribute("aria-controls", "skill-detail");
-    area.addEventListener("click", () => navigate(index));
-    area.addEventListener("keydown", event => {
-      const keys = {
-        ArrowLeft: index - 1, ArrowUp: index - 1, ArrowRight: index + 1, ArrowDown: index + 1,
-        Home: 0, End: areas.length - 1
-      };
-      if (!(event.key in keys)) return;
-      event.preventDefault();
-      navigate(keys[event.key]);
-      areas[selected].focus();
-    });
+  for (const group of [areas, markets]) {
+    for (const [index, button] of group.entries()) {
+      if (group === areas) {
+        button.style.setProperty("--tone", colours[index]);
+        button.setAttribute("aria-controls", "skill-detail");
+      }
+      button.addEventListener("click", () => navigate(index));
+      button.addEventListener("keydown", event => {
+        const keys = {
+          ArrowLeft: index - 1, ArrowUp: index - 1, ArrowRight: index + 1, ArrowDown: index + 1,
+          Home: 0, End: group.length - 1
+        };
+        if (!(event.key in keys)) return;
+        event.preventDefault();
+        navigate(keys[event.key]);
+        group[current()].focus();
+      });
+    }
   }
   for (const button of stage.querySelectorAll("[data-turn]")) {
     const direction = Number(button.dataset.turn);
-    button.addEventListener("click", () => navigate(direction ? selected + direction : 0));
+    button.addEventListener("click", () => {
+      if (!direction) {
+        angle += spin;
+        spin = 0;
+      }
+      navigate(direction ? current() + direction : 0);
+    });
   }
   motion.addEventListener("click", () => setMotion(!moving));
   reduced.addEventListener("change", () => setMotion(!reduced.matches));
@@ -628,6 +677,8 @@
   // should open a link; vertical touch scrolling stays with the browser.
   canvas.addEventListener("pointermove", event => {
     if (moving && !drag && event.pointerType === "mouse") pointer = { x: event.offsetX, y: event.offsetY };
+    const target = showingMarkets() && !drag && marketMap.hit(event.offsetX, event.offsetY) !== -1;
+    canvas.style.cursor = target ? "pointer" : "";
   });
   canvas.addEventListener("pointerleave", () => { pointer = null; });
   globe.addEventListener("pointerdown", event => {
@@ -644,13 +695,14 @@
       if (Math.abs(distance) < 6) return;
       drag.moved = true;
       drag.angle = angle;
+      drag.pitch = pitch;
       draggedLink = event.target.closest("a");
       stopAnimation();
       emphasize(null);
       globe.classList.add("dragging");
     }
     angle = drag.angle + distance / radius;
-    pitch = Math.max(-.21, Math.min(.21, (drag.y - event.clientY) / radius));
+    pitch = Math.max(-.36, Math.min(.36, drag.pitch + (drag.y - event.clientY) / radius));
     cancelAnimationFrame(frame);
     frame = requestAnimationFrame(() => draw());
   });
@@ -663,11 +715,19 @@
   });
   globe.addEventListener("lostpointercapture", event => {
     if (drag?.id !== event.pointerId) return;
-    const { moved } = drag;
+    const { moved, angle: start, x, y } = drag;
     drag = null;
     if (moved) {
       globe.classList.remove("dragging");
-      navigate(Math.round(-angle / step));
+      if (showingMarkets()) {
+        const change = angle - start;
+        navigate(market - (Math.abs(change) > .24 ? Math.sign(change) : 0));
+      } else navigate(Math.round(-angle / step));
+    } else if (showingMarkets()) {
+      // WebKit reports (0, 0) on lostpointercapture. Hit-test the original tap.
+      const box = canvas.getBoundingClientRect();
+      const index = marketMap.hit(x - box.x, y - box.y);
+      if (index !== -1) navigate(index);
     }
   });
   globe.addEventListener("click", event => {
@@ -706,21 +766,24 @@
   }
 
   function linkedView() {
-    if (location.hash === fragment(null)) return null;
-    return areas.findIndex((_, index) => location.hash === fragment(index));
+    if (location.hash === "#project-index") return ["index"];
+    if (location.hash === "#seek-markets") return ["markets"];
+    if (location.hash === "#capabilities") return ["globe"];
+    const index = areas.findIndex((_, i) => location.hash === fragment(i));
+    if (index !== -1) return ["globe", index];
   }
   const alignMap = () => map.closest("section").scrollIntoView({ behavior: "instant" });
   const initial = linkedView();
   setMotion(moving);
-  showMap(initial === -1 ? 0 : initial);
-  if (initial !== -1) window.addEventListener("load", alignMap, { once: true });
+  showMap(...(initial || ["globe"]));
+  if (initial) window.addEventListener("load", alignMap, { once: true });
   window.addEventListener("hashchange", () => {
     stopTour();
-    const index = linkedView();
-    if (index !== -1) {
-      showMap(index);
+    const view = linkedView();
+    if (view) {
+      showMap(...view);
       alignMap();
-    } else if (location.hash === "#capabilities" && stage.hidden) showMap(selected);
+    }
   });
   document.querySelector(".map-shortcut").hidden = false;
   document.querySelector(".map-suffix").hidden = false;
@@ -734,7 +797,7 @@
     } else if (!played && width) {
       played = true;
       if (moving) {
-        angle -= 1.35;
+        angle -= showingMarkets() ? .38 : 1.35;
         turn(1500);
       }
     } else startAnimation();
@@ -745,12 +808,14 @@
     visibility(box.height > 0 && viewportHeight >= .25 * box.height);
   }
   if ("IntersectionObserver" in window) {
-    new IntersectionObserver(([entry], observer) => {
-      if (!entry.isIntersecting) return;
+    // A direct fragment can queue both the initial offscreen state and the
+    // jump into view before the browser delivers the first batch.
+    new IntersectionObserver((entries, observer) => {
+      if (!entries.at(-1).isIntersecting) return;
       observer.disconnect();
       loadPlanet();
     }, { rootMargin: "800px" }).observe(canvas);
-    new IntersectionObserver(([entry]) => visibility(entry.intersectionRatio >= .25), { threshold: .25 }).observe(canvas);
+    new IntersectionObserver(entries => visibility(entries.at(-1).intersectionRatio >= .25), { threshold: .25 }).observe(canvas);
   } else {
     loadPlanet();
     checkVisibility();

@@ -494,7 +494,26 @@ h1 span, .second-line { white-space: nowrap; }
 .project-note a { font-weight: 600; }
 .toolkit-heading { margin: 32px 0 20px; }
 .print-only, .skills-link, .example-link { display: none; }
-.capability-card { padding-top: 16px; border-top: 1px solid var(--line); }
+.capability-card {
+  position: relative;
+  padding: 18px 0 0 82px;
+  border-top: 1px solid var(--line);
+}
+.team-icon { --tile: left top; }
+.agent-icon { --tile: center top; }
+.chip-icon { --tile: right top; }
+.search-icon { --tile: left bottom; }
+.research-icon { --tile: center bottom; }
+.server-icon { --tile: right bottom; }
+.capability-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 14px;
+  width: 68px;
+  aspect-ratio: 1;
+  background: url("../../assets/icons/toolkit.webp") var(--tile) / 300% no-repeat;
+}
 .tools {
   display: block;
   color: var(--accent);
@@ -571,6 +590,9 @@ h1 span, .second-line { white-space: nowrap; }
 .closing-cta .cta-row { grid-area: 1 / 2 / 3 / 3; }
 
 @media (max-width: 980px) {
+  .capability-card { padding-left: 0; }
+  .capability-card h3 { min-height: 48px; display: flex; align-items: center; padding-left: 62px; }
+  .capability-card::before { width: 50px; top: 17px; }
   .hero-top { column-gap: 3%; }
   .hero-top .cta-row { gap: 8px 16px; }
   .proof-value { font-size: clamp(1.65rem, 3.55vw, 2rem); }
