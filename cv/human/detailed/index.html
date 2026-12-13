@@ -17,7 +17,7 @@
   <link rel="stylesheet" href="../../documents.css?v=3" media="screen" />
   <link rel="stylesheet" href="../../results.css?v=3" />
   <link rel="stylesheet" href="../../motion.css?v=3" media="screen" />
-  <link rel="stylesheet" href="../../print.css?v=3" media="print" />
+  <link rel="stylesheet" href="../../print.css?v=4" media="print" />
   <script defer src="../../motion.js?v=3"></script>
   <script defer src="../../site.js?v=3"></script>
   <script defer src="../../charts.js"></script>
@@ -115,9 +115,9 @@
 
         <h3>Real-time Computer Vision, recommendations and prediction</h3>
         <ul class="achievement-list">
-          <li>Designed a multimodal <a href="https://dmoliveira.github.io/my-cv-public/cv/human/#listing-features">Vision LLM</a> that identifies <strong>45+ property features</strong> from photos and text. Led data labelling, evaluation and real-time model serving.</li>
+          <li>Designed a <a href="https://dmoliveira.github.io/my-cv-public/cv/human/#listing-features">Vision LLM</a> using a multimodal transformer to identify <strong>45+ property features</strong> from photos and text. Led data labelling, evaluation and real-time model serving.</li>
           <li>Rebuilt homepage recommendations with matrix factorisation. Wrote the sliding-window training pipeline and defined the offline tests and service API for comparing model versions.</li>
-          <li>Led the replacement of buyer and renter prediction models, developing the training pipeline and exploring new features and deployment options on Google Cloud Vertex AI.</li>
+          <li id="consumer-models">Led the replacement of buyer and renter prediction models. Built the training pipeline for decision trees and explored new features and deployment options on Google Cloud Vertex AI.</li>
         </ul>
       </article>
     </section>
@@ -142,11 +142,12 @@
           <li>Built the data ingestion and enrichment pipeline, extracted entities from search queries and expanded queries with synonyms and related keywords before retrieval.</li>
         </ul>
 
-        <h3>Real-time and email recommendations</h3>
+        <h3 id="recommendation-platform">Real-time and email recommendations</h3>
         <ul class="achievement-list">
           <li>Built a <strong>hybrid learning-to-rank model</strong> for the SEEK Asia homepage. It combined jobseeker behaviour with multilingual job content to personalise recommendations.</li>
-          <li>Used Spark to extract features and distributed collaborative filtering to shortlist jobs. Deployed the Julia ranking service on AWS. The <a href="https://juliacon.org/2018/talks.html#:~:text=Diego%20Marinho%20de%20Oliveira">2018 JuliaCon example</a> processed <strong>over 100,000 features in 250 ms</strong>.</li>
-          <li>Replaced an error-prone email batch process with event-driven pipelines. Load-tested real-time recommendations against a service response target of <strong>about 500 ms</strong>.</li>
+          <li>Used Spark to extract features and distributed collaborative filtering to shortlist jobs. The Julia service processed <strong>over 100,000 features in 250 ms</strong> in the <a href="https://juliacon.org/2018/talks.html#:~:text=Diego%20Marinho%20de%20Oliveira">2018 JuliaCon example</a>.</li>
+          <li>Deployed the Julia ranker on AWS. Used Docker, Terraform and Buildkite for infrastructure and delivery.</li>
+          <li>Moved email to event-driven pipelines. Load-tested recommendations against a target of <strong>about 500 ms</strong>.</li>
         </ul>
 
         <h3>Search relevance, offline evaluation and online experimentation</h3>
@@ -195,7 +196,7 @@
       </article>
       <h2 id="earlier-career">Earlier experience</h2>
       <ul class="compact-list">
-        <li><span class="detail-career-heading"><strong>Machine Learning Engineer · <a href="https://www.gruporbs.com.br/">RBS Group</a> / <a href="https://www.appus.com/">Appus</a></strong><span class="career-date"><time datetime="2013">2013</time>–<time datetime="2015">2015</time></span></span>Built recommender systems, NLP, forecasting and classification models on AWS.</li>
+        <li><span class="detail-career-heading"><strong>Machine Learning Engineer · <a href="https://www.gruporbs.com.br/">RBS Group</a> / <a href="https://www.appus.com/">Appus</a></strong><span class="career-date"><time datetime="2013">2013</time>–<time datetime="2015">2015</time></span></span>Built recommender systems, NLP and forecasting models with Python, Scala and Java on AWS.</li>
         <li><span class="detail-career-heading"><strong>Machine Learning Specialist · Zunnit Technologies</strong><span class="career-date"><time datetime="2013">2013</time></span></span>Developed information retrieval and content recommendations for commerce and news.</li>
         <li><span class="detail-career-heading"><strong>Software Engineer · <a href="https://vale.com/">Vale</a> / <a href="https://visagio.com/en">Visagio</a></strong><span class="career-date"><time datetime="2012">2012</time>–<time datetime="2013">2013</time></span></span>Delivered a real-time Java/GWT system for iron-ore supply management.</li>
         <li><span class="detail-career-heading"><strong>Software Analyst · <a href="https://en.totvs.com/">TOTVS</a></strong><span class="career-date"><time datetime="2009">2009</time>–<time datetime="2010">2010</time></span></span>Developed global HR software in C#/.NET.</li>
@@ -231,14 +232,21 @@
       </ul>
       <p><strong>Merged contributions:</strong> Documentation for <a href="https://github.com/vllm-project/vllm/pull/11034">vLLM</a>, <a href="https://github.com/dmlc/xgboost/pull/669">XGBoost</a> and <a href="https://github.com/dair-ai/ML-Papers-Explained/pull/3">ML Papers Explained</a>, and a Julia string compatibility fix for <a href="https://github.com/JuliaGraphics/ColorBrewer.jl/pull/7">ColorBrewer.jl</a>.</p>
 
-      <h2 id="skills">Leadership &amp; technical skills <a class="skills-link" href="https://dmoliveira.github.io/my-cv-public/cv/human/#capabilities">Explore skills in 3D</a></h2>
+      <h2 id="skills">Leadership &amp; technical skills
+        <span class="skills-link">
+          <a href="https://dmoliveira.github.io/my-cv-public/cv/human/#toolkit">Skills in practice</a> ·
+          <a href="https://dmoliveira.github.io/my-cv-public/cv/human/#capabilities">Explore skills in 3D</a>
+        </span>
+      </h2>
       <div class="capability-grid">
-        <p><strong>Engineering leadership:</strong> AI strategy, hiring, mentoring, cross-functional delivery, roadmaps, OKRs and AI governance.</p>
-        <p><strong>Agentic AI:</strong> agent orchestration, context management, tool calling, memory, guardrails, RAG evaluation, Google ADK and MCP.</p>
-        <p><strong>Model serving and inference:</strong> LLM fine-tuning, multimodal transformers, GPU inference, quantisation, prompt caching and cost optimisation.</p>
+        <p><strong>AI leadership:</strong> strategy, hiring, mentoring, roadmaps, OKRs, governance and cross-team delivery.</p>
+        <p><strong>AI agents:</strong> orchestration, tool calling, memory, guardrails, RAG evaluation, Google ADK and MCP.</p>
+        <p><strong>Model serving:</strong> GPU inference, quantisation, prompt caching, LLM fine-tuning, OpenTelemetry, Langfuse and cost optimisation.</p>
         <p><strong>Search, recommendations and personalisation:</strong> embeddings, hybrid retrieval, semantic search, learning to rank, collaborative filtering and A/B testing.</p>
-        <p><strong>Cloud and MLOps:</strong> AWS, Google Cloud, Kubernetes, Docker, Terraform, CI/CD, Databricks, BigQuery, Spark, Solr and Redis.</p>
-        <p><strong>Engineering:</strong> Python, SQL, Julia, Scala, Java, R, Rust, PyTorch, TensorFlow, scikit-learn, XGBoost, FastAPI and Pydantic.</p>
+        <p><strong>Programming and data:</strong> Python, SQL, Julia, <a href="https://github.com/dmoliveira/FSNER">Java</a>, <a href="https://github.com/dmoliveira/dyaml">Scala</a>, <a href="https://github.com/dmoliveira/scikit-learn-in-rust">Rust</a>, R, FastAPI, Pydantic, Spark, Databricks, BigQuery, Solr and Redis.</p>
+        <p><strong>ML and decision models:</strong> PyTorch, scikit-learn, TensorFlow, transformers, <a href="https://github.com/dmoliveira/learn-python-quick/blob/main/src/learn_python_quick/ml.py#L56">decision trees and random forests</a>, <a href="https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/blob/main/docs/evaluation.md">gradient boosting</a> with XGBoost.</p>
+        <p><strong>Cloud and MLOps:</strong> AWS (SageMaker, EC2, S3), Google Cloud (Vertex AI), Docker and Kubernetes.</p>
+        <p><strong>DevOps:</strong> infrastructure as code with Terraform, CI/CD with Buildkite and <a href="https://github.com/dmoliveira/scikit-learn-in-rust/blob/main/.github/workflows/ci.yml">GitHub Actions</a>.</p>
       </div>
 
       <h2>Education</h2>

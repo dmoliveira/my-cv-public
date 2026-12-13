@@ -12,7 +12,7 @@
     "summary portrait"
     "contact portrait";
   column-gap: 5%;
-  padding-block: clamp(40px, 4.4vw, 60px);
+  padding-block: clamp(32px, 3.3vw, 48px);
 }
 
 .hero-top::before, .hero-top .atlas-signal {
@@ -93,8 +93,22 @@ h1 span, .second-line { white-space: nowrap; }
   text-wrap: pretty;
 }
 .hero-summary a { font-weight: 650; white-space: nowrap; }
+.stack-summary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 3px 9px;
+  margin-top: 12px;
+  font-size: .91rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+.stack-summary .icon { width: 19px; color: var(--violet); }
+.stack-summary a { margin-left: 6px; font-weight: 650; }
+.stack-summary a span { display: inline-block; transition: transform var(--quick); }
+.stack-summary a:hover span { transform: translateY(3px); }
 .reading-routes {
-  margin-top: 18px;
+  margin-top: 14px;
   border: 1px solid #c7d1f6;
   border-radius: 14px;
   background: linear-gradient(110deg, #e6f0ffbf, #f1eeffbd);
@@ -550,7 +564,6 @@ h1 span, .second-line { white-space: nowrap; }
   gap: 0 5%;
   padding-left: 0;
 }
-.capability-card p { margin-top: 8px; }
 .talk-link {
   display: inline-flex;
   align-items: center;
@@ -619,12 +632,27 @@ h1 span, .second-line { white-space: nowrap; }
 }
 .project-note + .project-note { margin-top: 10px; }
 .project-note a { font-weight: 600; }
-.toolkit-heading { margin: 32px 0 20px; }
+.toolkit-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 16px;
+  flex-wrap: wrap;
+  margin: 32px 0 14px;
+}
+.toolkit-heading h3 { font: 550 clamp(1.85rem, 3vw, 2.25rem)/1.15 var(--serif); letter-spacing: -.03em; }
 .print-only, .skills-link, .example-link { display: none; }
 .capability-card {
   position: relative;
+  align-self: start;
   padding: 18px 0 0 82px;
   border-top: 1px solid var(--line);
+}
+.capability-card:target {
+  background: var(--paper);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 10px #f3f5ff;
+  border-radius: 6px;
 }
 .team-icon { --tile: left top; }
 .agent-icon { --tile: center top; }
@@ -643,13 +671,42 @@ h1 span, .second-line { white-space: nowrap; }
 }
 html[data-motion] .capability-card::before { transition: transform var(--settle) var(--spring); }
 html[data-motion] .capability-card:hover::before { transform: translateY(-3px) scale(1.06); }
-.tools {
-  display: block;
-  color: var(--accent);
+.capability-card p { margin-top: 8px; text-wrap: pretty; }
+.capability-card h3 + p {
+  color: var(--deep);
   font-weight: 600;
-  font-size: .91rem;
-  margin-top: 8px;
+  font-size: .94rem;
+  line-height: 1.5;
 }
+.capability-card a { font-weight: 600; }
+.capability-card .example { font-size: .97rem; }
+.capability-card details { font-size: .92rem; margin-top: 6px; }
+.capability-card summary {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  gap: 9px;
+  min-height: 38px;
+  list-style: none;
+  color: var(--accent);
+  font-weight: 650;
+}
+.capability-card summary::-webkit-details-marker { display: none; }
+.capability-card summary::before {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin: 0 2px 4px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  transition: transform var(--settle) var(--ease-out);
+}
+.capability-card details[open] summary::before { transform: translateY(4px) rotate(225deg); }
+.capability-card summary:hover { text-decoration: underline; }
+.capability-card details p { border-left: 2px solid var(--line); padding-left: 14px; }
+html[data-motion] .capability-card details[open] p { --rise: 5px; animation: arrive var(--settle) var(--ease-out) backwards; }
 .recognition-grid { margin-top: 28px; }
 .capability-card h3, .compact-card h3 { font-size: 1.21rem; }
 .work-list, .degrees { list-style: none; margin-top: 18px; padding: 0; }
@@ -719,6 +776,7 @@ html[data-motion] .capability-card:hover::before { transform: translateY(-3px) s
 .closing-cta .cta-row { grid-area: 1 / 2 / 3 / 3; }
 
 @media (max-width: 980px) {
+  .capability-grid { row-gap: 32px; }
   .capability-card { padding-left: 0; }
   .capability-card h3 { min-height: 48px; display: flex; align-items: center; padding-left: 62px; }
   .capability-card::before { width: 50px; top: 17px; }
@@ -816,6 +874,10 @@ html[data-motion] .capability-card:hover::before { transform: translateY(-3px) s
 }
 
 @media (max-width: 530px) {
+  .stack-summary { font-size: .855rem; gap: 4px; }
+  .stack-summary .icon { display: none; }
+  .stack-summary a { margin: 0; }
+  .stack-summary > span { flex-basis: 100%; text-wrap: balance; }
   .career-title h3 { font-size: 1.08rem; }
   .career-toggle { font-size: .84rem; gap: 4px; }
   .career-journey { --dates: 0px; }
