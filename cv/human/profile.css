@@ -15,12 +15,20 @@
   padding-block: clamp(40px, 4.4vw, 60px);
 }
 
-.hero-top::before {
+.hero-top::before, .hero-top .atlas-signal {
   left: 39%;
   width: calc(61% + (100vw - 100%) / 2);
   mask-image: linear-gradient(100deg, transparent 19%, #000 52%);
 }
 .hero-top > * { position: relative; }
+.hero-top .atlas-signal {
+  display: none;
+  position: absolute;
+  top: 0;
+  height: 100%;
+  max-width: none;
+  pointer-events: none;
+}
 .hero-top picture {
   grid-area: portrait;
   align-self: center;
@@ -101,13 +109,31 @@ h1 span, .second-line { white-space: nowrap; }
 .skill-orb { width: 31px; height: 31px; overflow: visible; }
 .map-shortcut .icon { width: 16px; color: #93fadd; }
 @media (prefers-reduced-motion: no-preference) {
-  .hero-top::before { animation: atlas-arrive 4s ease-out; }
+  .hero-top.introduce::before, .introduce .atlas-signal { animation: atlas-arrive 3.2s var(--ease-out); }
   @keyframes atlas-arrive {
-    from { transform: scale(1.06); opacity: .5; }
+    from { transform: scale(1.05); opacity: .6; }
     to { transform: scale(1); opacity: 1; }
   }
-  .skill-orb .satellite { animation: circle-globe 2.2s linear 2; }
-  .skill-orb .meridian { transform-origin: center; animation: turn-globe 1.1s ease-in-out 4; }
+  /* Two short glints follow the contour artwork behind the portrait. */
+  .introduce .atlas-signal { display: block; fill: none; }
+  .atlas-signal path {
+    opacity: 0;
+    stroke: #008273;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-dasharray: 1.8 104;
+    filter: drop-shadow(0 0 3px #6cfad7);
+    animation: send-signal 2.4s var(--ease-travel) .2s;
+  }
+  .atlas-signal path + path {
+    stroke: #b76b2a;
+    filter: drop-shadow(0 0 3px #ffdc85);
+    animation-delay: .5s;
+  }
+  .introduce picture { animation: frame-portrait .85s var(--ease-out); }
+  @keyframes frame-portrait { from { transform: translateY(6px) scale(.975); opacity: .68; } }
+  .introduce .satellite { animation: circle-globe 2.4s linear; }
+  .introduce .meridian { transform-origin: center; animation: turn-globe 1.2s ease-in-out 2; }
   .map-shortcut:is(:hover, :focus-visible) .skill-orb { animation: orbit-preview .8s ease-out; }
   @keyframes circle-globe { to { stroke-dashoffset: -100; } }
   @keyframes orbit-preview {
@@ -121,7 +147,7 @@ h1 span, .second-line { white-space: nowrap; }
 .social-icon { fill: currentColor; width: 19px; height: 19px; }
 
 /* A single reading line for each result, with the scope directly below it. */
-.impact { background: var(--deep); }
+.impact { position: relative; background: var(--deep); }
 .proof-grid {
   display: grid;
   grid-template-columns: .94fr 1.02fr 1.08fr .96fr;
@@ -257,6 +283,11 @@ h1 span, .second-line { white-space: nowrap; }
 .signal { opacity: 0; }
 
 @media (prefers-reduced-motion: no-preference) {
+  .proof-card:nth-child(2) { --order: 1; }
+  .proof-card:nth-child(3) { --order: 2; }
+  .proof-card:nth-child(4) { --order: 3; }
+  .proof-value svg { transition: transform var(--settle) var(--ease-out); }
+  .proof-card:is(:hover, :focus-within) svg { transform: scale(1.09); }
   .animate .dot-matrix path { animation: dot-wave 1.1s ease-out .12s backwards; }
   .clock .hand, .markets .orbit { transform-origin: center; }
   .animate .hand { animation: sweep 1.35s cubic-bezier(.24,.7,.32,1) .22s backwards; }
@@ -266,7 +297,7 @@ h1 span, .second-line { white-space: nowrap; }
     animation: draw-line .85s ease-out .32s backwards;
   }
   .animate .mini-bars rect + rect { animation-delay: .55s; }
-  .animate .orbit { animation: sweep 2.2s ease-in-out .3s backwards; }
+  .animate .orbit { animation: sweep 1.65s var(--ease-travel) .3s backwards; }
   @keyframes dot-wave {
     from { clip-path: inset(0 100% 0 0); }
     to { clip-path: inset(0); }
@@ -462,7 +493,7 @@ h1 span, .second-line { white-space: nowrap; }
   pointer-events: none;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .project-links li::before { transition: transform .32s ease-out, box-shadow .32s; }
+  .project-links li::before { transition: transform var(--settle) var(--ease-out), box-shadow var(--settle); }
   .project-links li:is(:hover, :focus-within)::before {
     transform: translateY(-3px) rotate(-4deg) scale(1.055);
     box-shadow: 0 9px 16px -6px #042f3580;
@@ -627,7 +658,7 @@ h1 span, .second-line { white-space: nowrap; }
     padding-block: 30px;
     gap: 18px 12px;
   }
-  .hero-top::before {
+  .hero-top::before, .hero-top .atlas-signal {
     left: 40%;
     width: calc(60% + var(--gutter));
     height: clamp(188px, 51vw, 252px);
@@ -731,6 +762,7 @@ h1 span, .second-line { white-space: nowrap; }
 .impact { background: linear-gradient(115deg, #0b3037, #104844); }
 .impact .proof-grid { gap: 10px; padding-block: 20px; }
 .impact .proof-card {
+  position: relative;
   margin: 0;
   padding: clamp(14px, 1.5vw, 21px);
   border: 1px solid #a6e9d538;
@@ -738,8 +770,7 @@ h1 span, .second-line { white-space: nowrap; }
   background: #ffffff08;
 }
 .impact .proof-card:is(:hover, :focus-within) { background: #ffffff12; border-color: #9de3d2; }
-.impact .proof-card a { position: relative; }
-.impact .proof-card a::before { content: ""; position: absolute; inset: -12px; }
+.impact .proof-card a::before { content: ""; position: absolute; inset: 0; }
 .career-route {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -759,8 +790,21 @@ h1 span, .second-line { white-space: nowrap; }
 }
 .career-route a span { font-size: .79rem; font-weight: 550; color: var(--muted); }
 .career-route a:is(:hover,:focus-visible) { background: #e0f3ec; border-color: var(--accent); }
-.experience-list > :target { box-shadow: -4px 0 var(--accent); background: #f5faf8; padding-inline: 18px; }
-.experience-list > * { scroll-margin-block-start: 7rem; }
+.experience-list > * { position: relative; isolation: isolate; scroll-margin-block-start: 7rem; }
+/* Extend into the gutter so linking to a role never rewraps its text. */
+.experience-list > :target::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 max(-18px, 6px - var(--gutter));
+  border-left: 3px solid var(--accent);
+  background: linear-gradient(100deg, #edf8f5, #f9fcfb);
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .experience-list > :target::before { animation: mark-role var(--arrive) var(--ease-out); }
+  @keyframes mark-role { from { opacity: .2; } }
+}
 @media (max-width: 980px) {
   .impact .proof-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
 }
@@ -773,18 +817,17 @@ h1 span, .second-line { white-space: nowrap; }
   .proof-context { font-size: .85rem; }
   .career-route { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; margin-top: 16px; }
   .career-route a { padding: 12px; }
-  .experience-list > :target { padding-inline: 12px; }
   .experience-list > * { scroll-margin-block-start: 8.5rem; }
 }
 @media (max-width: 440px) {
   .impact .proof-card { padding: 12px 10px; }
-  .proof-value svg { display: none; }
+  .proof-value { flex-wrap: nowrap; gap: 3px; }
+  .proof-value svg { width: 1em; height: .87em; }
   .proof-domain { font-size: .64rem; letter-spacing: .025em; }
   .proof-domain::after { display: none; }
 }
 @media (max-width: 360px) {
   .impact .proof-grid { grid-template-columns: 1fr; }
   .impact .proof-card { padding: 14px; }
-  .proof-value svg { display: block; }
   .proof-domain::after { display: inline; }
 }

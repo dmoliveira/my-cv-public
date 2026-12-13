@@ -21,10 +21,16 @@
   }
 
   for (const chart of document.querySelectorAll(".proof-card")) {
+    // Let the current pass finish if the mouse crosses a newly visible card.
+    const preview = () => {
+      if (!window.cvMotion?.enabled) return;
+      const running = chart.querySelector("svg").getAnimations({ subtree: true });
+      if (!running.some(animation => animation.animationName)) replay(chart);
+    };
     chart.addEventListener("pointerenter", event => {
-      if (event.pointerType === "mouse") replay(chart);
+      if (event.pointerType === "mouse") preview();
     });
-    chart.addEventListener("focusin", () => replay(chart));
+    chart.addEventListener("focusin", preview);
   }
 
   for (const chart of document.querySelectorAll("[data-replay]")) {

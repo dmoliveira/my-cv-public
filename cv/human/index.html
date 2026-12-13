@@ -175,7 +175,9 @@
     <link rel="stylesheet" href="ranking.css" media="screen" />
     <link rel="stylesheet" href="skills.css" media="screen" />
     <link rel="stylesheet" href="../results.css" />
+    <link rel="stylesheet" href="../motion.css" media="screen" />
     <link rel="stylesheet" href="../print.css" media="print" />
+    <script defer src="../motion.js"></script>
     <script defer src="../site.js"></script>
     <script defer src="../charts.js"></script>
     <script defer src="ranking.js"></script>
@@ -205,6 +207,7 @@
             <a href="../ats/" data-track="ats">ATS-friendly CV<span>2 pages</span></a>
             <a href="../">Compare formats <span aria-hidden="true">→</span></a>
             <button type="button" data-action="print" data-track="print-concise" hidden>Print CV</button>
+            <button type="button" class="page-motion" role="switch" aria-checked="false" hidden>Page animations</button>
           </div>
         </details>
         <a class="button download" href="../pdf/Diego-Marinho-de-Oliveira-CV.pdf" download data-track="download-concise">
@@ -217,6 +220,10 @@
     <main id="main-content">
       <header class="hero" id="overview">
         <div class="hero-top wrap atlas">
+          <svg class="atlas-signal print-secondary" viewBox="0 0 720 480" preserveAspectRatio="none" aria-hidden="true">
+            <path pathLength="100" d="M258 69Q379 -47 530 77T744 169"/>
+            <path pathLength="100" d="M130 399C375 471 494 281 655 240Q698 231 730 240"/>
+          </svg>
           <p class="eyebrow">
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5.2-8 12-8 12S4 15.2 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg>
             Melbourne, Australia <span class="divider">·</span> 10+ years in AI/ML

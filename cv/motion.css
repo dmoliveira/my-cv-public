@@ -1,0 +1,166 @@
+/* Shared screen choreography. Keep narrative timings (e.g. the two stages of
+   the 14% lift) beside their charts; use these beats for the surrounding UI. */
+:root {
+  --ease-out: cubic-bezier(.2, .78, .24, 1);
+  --ease-travel: cubic-bezier(.4, 0, .18, 1);
+  --quick: 180ms;
+  --settle: 340ms;
+  --arrive: 560ms;
+  --beat: 65ms;
+}
+
+.menu-panel .page-motion { color: var(--ink); }
+.page-motion::after {
+  content: "";
+  width: 34px;
+  height: 20px;
+  border-radius: 10px;
+  background: radial-gradient(circle, white 6px, transparent 7px) left center / 20px 100% no-repeat, var(--muted);
+}
+.page-motion[aria-checked="true"]::after { background-color: var(--accent); background-position: right center; }
+@media (forced-colors: active) {
+  .page-motion::after { content: "Off"; background: none; }
+  .page-motion[aria-checked="true"]::after { content: "On"; }
+}
+
+/* A local opt-out also stops existing component sequences and smooth scroll. */
+html[data-still] { scroll-behavior: auto; }
+[data-still] *, [data-still] *::before, [data-still] *::after {
+  animation: none !important;
+  transition: none !important;
+}
+[data-still] .replay, [data-still] .map-motion { display: none; }
+[data-still] .result:has(.replay) .result-title { padding-right: 0; }
+[data-still] .map-controls .drag-hint { display: flex; margin-left: 0; }
+@media (prefers-reduced-motion: reduce) {
+  /* Cancel a transition already in flight when the system setting changes. */
+  *, *::before, *::after { transition-property: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* The first frame already contains the full text and final line breaks. */
+  @keyframes arrive {
+    from { opacity: .42; translate: 0 var(--rise, 9px); }
+  }
+  @keyframes draw-line { from { transform: scaleX(0); } }
+  .introduce :is(.eyebrow, h1, .headline, .hero-profile, .cta-row, .intro, .contact, .contact-links),
+  .arrived:not(.career-route, .project-viewer), .career-route.arrived a {
+    animation: arrive var(--arrive) var(--ease-out) calc(var(--order, 0) * var(--beat)) backwards;
+  }
+  .introduce .eyebrow { --rise: 4px; }
+  h1 { --order: 1; }
+  .hero-profile, .headline, .version-grid li:nth-child(3), .career-route a:nth-child(3) { --order: 2; }
+  .hero-top .cta-row, .intro, .contact, .career-route a:nth-child(4) { --order: 3; }
+  .contact-links { --order: 4; }
+  .project-links li:nth-child(even), .capability-card:nth-child(even),
+  .version-grid li:nth-child(2), .career-route a:nth-child(2) { --order: 1; }
+
+  /* The copper tip traces the same short rule at each chapter. */
+  .section-heading { position: relative; }
+  .section-heading::after {
+    content: "";
+    position: absolute;
+    bottom: -1px;
+    width: 62px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), #46b89e 84%, transparent 84% 90%, #bf7943 90%);
+    transform-origin: left;
+  }
+  .section-heading.arrived::after {
+    animation: draw-line var(--arrive) var(--ease-out) var(--beat) backwards;
+  }
+  html:not([data-still]) .site-nav:has(.nav-links)::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: auto 0 -1px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), #42bea0 89%, #d79255);
+    transform-origin: left;
+    transform: scaleX(var(--read, 0));
+    pointer-events: none;
+  }
+  .nav-links a::after { transform-origin: left; transition: transform var(--settle) var(--ease-out); }
+  .formats-menu[open] .menu-panel, .rank-demo[open] .rank-body, .career-detail,
+  .scenario-output p[id], .map-focus[open] {
+    --rise: 5px;
+    animation: arrive var(--settle) var(--ease-out);
+  }
+  .formats-menu summary::after, .career-toggle .icon, .rank-demo > summary::after,
+  .switch-track::before, .section-summary span, .project-links a::after, .watch svg,
+  .skill-map button .icon, .map-detail a::after, .cta-row svg:not(.skill-orb), .download svg {
+    transition: transform var(--settle) var(--ease-out);
+  }
+  .section-summary:is(:hover, :focus-visible) span { transform: translateX(4px); }
+  .section-summary[href^="#"]:is(:hover, :focus-visible) span { transform: translateY(3px); }
+  .project-links a:is(:hover, :focus-visible)::after { transform: translate(2px, -2px); }
+  .map-detail li.highlight a::after { transform: translateY(-2px); }
+  .recording:is(:hover, :focus-visible) .watch svg { transform: scale(1.1); }
+  .skill-map button:is(:hover, :focus-visible) .icon { transform: scale(1.12); }
+  .cta-row a:is(:hover, :focus-visible) :is(.social-icon, .icon) { transform: translateY(-2px); }
+  :is(.map-shortcut, .download):is(:hover, :focus-visible) .icon { transform: translateY(2px); }
+  .replay .icon { transition: transform var(--arrive) var(--ease-out); }
+  .replay:is(:hover, :focus-visible) .icon { transform: rotate(-45deg); }
+  .button, .map-shortcut, .light-surface, .map-detail li, .rank-controls fieldset label,
+  .replay, .checks button, .proof-value, .proof-domain, .switch-track {
+    transition: color var(--quick), background-color var(--quick), border-color var(--quick),
+      box-shadow var(--settle) var(--ease-out);
+  }
+  .button:is(:hover, :focus-visible) { box-shadow: 0 6px 16px -5px #00574d66; }
+  .light-surface { position: relative; isolation: isolate; }
+  .light-surface::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(180px circle at var(--light-at, 50% 50%), var(--glow, #45d5aa24), transparent);
+    transition: opacity var(--settle) var(--ease-out);
+  }
+  .proof-card, .recording, .result, .version-grid li:first-child { --glow: #76fada2b; }
+  .light-surface:is(.lit, :focus-visible, :has(:focus-visible))::after { opacity: 1; }
+  .light-surface:not(.lit):is(:focus-visible, :has(:focus-visible))::after { --light-at: 50% 50%; }
+  :is(.project-links li, .career-route a, .recording):is(:hover, :focus-within) {
+    box-shadow: 0 10px 22px -12px #073e3c52;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (any-hover: hover) and (any-pointer: fine) and (forced-colors: none) {
+  /* Use a real cursor hotspot. Leave text, fields, dragging and the globe to
+     the browser. The companion never participates in hit testing. */
+  html:not([data-still]) :is(a[href], button, summary, .rank-controls fieldset label):not(.globe *, dialog *) {
+    cursor: url("../assets/icons/pointer.svg") 3 3, pointer;
+  }
+  .pointer-spark {
+    position: fixed;
+    z-index: 40;
+    top: -14px;
+    left: 7px;
+    width: 24px;
+    height: 22px;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity var(--quick);
+  }
+  .pointer-spark.visible { opacity: .78; }
+  .pointer-spark.visible.active { opacity: 1; }
+  .pointer-spark::before {
+    content: "";
+    display: block;
+    height: 100%;
+    background: url("../assets/icons/spark.svg") center / contain no-repeat;
+    filter: drop-shadow(0 1px 2px #093d4238);
+    transform: scale(.62);
+    transition: transform var(--settle) var(--ease-out);
+  }
+  .pointer-spark.active::before {
+    transform: scale(.86);
+    animation: glint var(--arrive) var(--ease-out);
+  }
+  @keyframes glint {
+    from { transform: scale(.62) rotate(-30deg); }
+    42% { transform: scale(1.14) rotate(8deg); }
+  }
+}

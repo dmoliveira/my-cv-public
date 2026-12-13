@@ -56,6 +56,10 @@
     sections.forEach((section, index) => {
       if (section.getBoundingClientRect().top <= marker) active = index;
     });
+    if (window.cvMotion?.enabled) {
+      const distance = document.documentElement.scrollHeight - innerHeight;
+      bar.style.setProperty("--read", distance > 0 ? Math.min(1, Math.max(0, scrollY / distance)) : 0);
+    }
     if (active === current) return;
     links[current]?.removeAttribute("aria-current");
     links[active]?.setAttribute("aria-current", "location");
@@ -70,5 +74,10 @@
   window.addEventListener("scroll", scheduleUpdate, { passive: true });
   window.addEventListener("resize", scheduleUpdate);
   window.addEventListener("load", scheduleUpdate);
+  // Expanding a demo or filtering projects also changes the reading distance.
+  if (window.cvMotion) {
+    window.cvMotion.addEventListener("change", scheduleUpdate);
+    if ("ResizeObserver" in window) new ResizeObserver(scheduleUpdate).observe(document.body);
+  }
   scheduleUpdate();
 })();

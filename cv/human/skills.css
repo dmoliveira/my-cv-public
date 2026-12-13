@@ -410,10 +410,12 @@ html:has(.map-focus[open]) { overflow: hidden; }
   animation: tour-step var(--interval) linear infinite;
 }
 @keyframes tour-step { from { stroke-dashoffset: 1; } }
-.in-motion[data-view="globe"] .map-detail li { animation: show-project .38s ease-out backwards; }
-.in-motion .map-detail li:nth-child(2 of :not([hidden])) { animation-delay: .07s; }
-.in-motion .map-detail li:nth-child(3 of :not([hidden])) { animation-delay: .14s; }
-@keyframes show-project { from { opacity: .25; transform: translateY(6px); } }
+.in-motion[data-view="globe"] .map-detail li, .in-motion .market-detail, .in-motion .map-find {
+  --rise: 6px;
+  animation: arrive var(--settle) var(--ease-out) backwards;
+}
+.in-motion .map-detail li:nth-child(2 of :not([hidden])) { animation-delay: var(--beat); }
+.in-motion .map-detail li:nth-child(3 of :not([hidden])) { animation-delay: calc(2 * var(--beat)); }
 .in-motion .map-pin.highlight::before {
   content: "";
   position: absolute;
