@@ -6,7 +6,7 @@
     <title>Diego Marinho de Oliveira | AI/ML Engineering &amp; Applied Research</title>
     <meta
       name="description"
-      content="Melbourne AI/ML leader. Built realestate.com.au’s AI Assistant runtime and JobsDB’s Personalised AI Search. AI Lead for Recommendations at SEEK. Creator of Ethos Eval."
+      content="Senior Engineering Manager and Principal AI in Melbourne. Built production LLM agents, Ethos Eval and personalised search. Led recommendations across nine markets."
     />
     <meta name="author" content="Diego Marinho de Oliveira" />
     <meta name="robots" content="index,follow,max-image-preview:large" />
@@ -28,7 +28,7 @@
     <meta property="og:title" content="Diego Marinho de Oliveira — AI/ML Engineering &amp; Applied Research" />
     <meta
       property="og:description"
-      content="Led three teams at REA Group and built the runtime for realestate.com.au’s AI Assistant. AI Lead for Recommendations at SEEK and ACM RecSys co-author."
+      content="Led three AI teams at REA and built the LLM runtime for realestate.com.au’s AI Assistant. AI Lead for Recommendations at SEEK and ACM RecSys co-author."
     />
     <meta property="og:url" content="https://dmoliveira.github.io/my-cv-public/cv/human/" />
     <meta
@@ -123,7 +123,7 @@
           ],
           "knowsAbout": [
             "AI/ML engineering leadership",
-            "Personalised AI agents",
+            "Generative AI and personalised AI agents",
             "Large language models (LLMs)",
             "Query understanding, search and information retrieval",
             "Recommender systems and personalisation",
@@ -132,16 +132,16 @@
             "Recommender system evaluation and fairness"
           ],
           "skills": [
-            "AI strategy and technical mentoring",
-            "Agent orchestration, tool integrations and long-term memory",
-            "AI agent evaluation and model ablation studies",
-            "LLM fine-tuning and evaluation",
-            "GPU inference and cost optimisation",
-            "Search ranking and reranking",
+            "AI engineering strategy, technical roadmaps and cross-functional leadership",
+            "Agent orchestration, tool calling, context management and long-term memory",
+            "AI agent evaluation, model ablation studies and safety guardrails",
+            "LLM fine-tuning, structured outputs and query understanding",
+            "Model serving, GPU inference, quantisation and cost optimisation",
+            "Search relevance, semantic retrieval and reranking",
             "Hybrid learning to rank with jobseeker behaviour and multilingual job content",
-            "AI evaluation and observability",
+            "LLM observability, tracing and hallucination monitoring",
             "AI guardrails and governance",
-            "MLOps"
+            "MLOps, Amazon SageMaker and Google Cloud Vertex AI"
           ],
           "alumniOf": [
             {
@@ -178,6 +178,7 @@
     <script defer src="../site.js"></script>
     <script defer src="../charts.js"></script>
     <script defer src="ranking.js"></script>
+    <script defer src="globe.js"></script>
     <script defer src="skills.js"></script>
     <script defer src="projects.js"></script>
   </head>
@@ -237,12 +238,12 @@
           </picture>
           <div class="hero-profile">
             <p class="current-role">Senior Engineering Manager <span class="divider">/</span> <span class="second-line">Principal AI</span></p>
-            <p class="positioning">AI agents &amp; applied ML research <span class="divider">·</span> <span class="second-line">Search &amp; recommendations</span></p>
+            <p class="positioning">LLM agents &amp; applied ML research <span class="divider">·</span> <span class="second-line">Search &amp; recommendations</span></p>
             <p class="hero-summary">
-              At REA Group, I led three teams and built the runtime for an
-              <a href="#personalised-agents">AI Assistant</a> available to millions.
-              I created <a href="#ethos-eval">Ethos Eval</a> to verify fixes faster and cut weeks from AI agent development.
-              At SEEK, I led recommendations, built <a href="#reranking">Personalised AI Search</a>
+              At REA Group, I led three teams and built the production LLM runtime for realestate.com.au’s
+              <a href="#personalised-agents">AI Assistant</a>, available to millions.
+              I created <a href="#ethos-eval">Ethos Eval</a> to test AI agents and verify fixes faster, cutting weeks from development.
+              At SEEK, I led recommendations across nine markets, built <a href="#reranking">Personalised AI Search</a>
               and co-authored <a href="#recognition">ACM RecSys research</a>.
             </p>
           </div>
@@ -390,7 +391,7 @@
             <p class="progression">Previously Senior Tech Lead, Machine Learning · Apr 2024 – Jul 2025</p>
             <ul class="achievement-list">
               <li>
-                Set roadmaps with Product and coached engineers through design reviews and pair programming.
+                Set the technical roadmap with Product and mentored engineers through design reviews and pair programming.
               </li>
               <li>
                 Designed and led engineering for realestate.com.au’s first real-time <a href="https://www.rea-group.com/about-us/news-and-insights/media-releases/ai-assistant-supporting-the-australian-property-journey-as-realestate-com-au-launches-nextgen-now-showcase/"><strong>AI Assistant</strong></a>.
@@ -401,8 +402,8 @@
                 and evaluated long-term memory providers for quality, safety, latency and cost.
               </li>
               <li>
-                Met <strong>1–2 second response targets</strong> with streaming and prompt caching. Tracked cost per token.
-                <span class="print-secondary">Monitored hallucinations, added tool guardrails and worked with Security to pass penetration testing.</span>
+                Met <strong>1–2 second response targets</strong> with streaming and prompt caching. Tracked inference cost per token.
+                <span class="print-secondary">Monitored time to first token, throughput and hallucinations. Added tool guardrails and worked with Security to pass penetration testing.</span>
               </li>
               <li>
                 Built REA’s first <a href="#property-search"><strong>Natural Language Search</strong></a> in 25+ years and led its AWS deployment in <strong>one month</strong>.
@@ -456,7 +457,7 @@
               </li>
               <li>
                 <span class="print-only">Ran an estimated <strong>150–200 A/B tests</strong>.</span>
-                <span class="print-secondary">Defined how users were assigned to test groups.</span>
+                <span class="print-secondary">Designed A/B test assignment rules and evaluated search relevance offline with Precision@K and Recall@K.</span>
                 Analysed results by market and user segment in Databricks.
               </li>
               <li>
@@ -589,9 +590,8 @@
         <article class="framework" id="ethos-eval">
           <h3>Ethos Eval <span>AI agent evaluation framework</span> <a class="example-link" href="https://dmoliveira.github.io/my-cv-public/cv/human/#ethos-eval">Try a scenario</a></h3>
           <p>
-            I built an extensible framework to isolate why an agent failed. Teams ran model ablations
-            and compared memory and orchestration strategies on the same scenarios. Rerunning behaviour
-            and safety checks helped them verify fixes faster and cut <strong>weeks from development</strong>.
+            I built a scenario suite for model ablations and tests of agent memory, orchestration and safety.
+            Teams could isolate failures and verify fixes faster, cutting <strong>weeks from development</strong>.
           </p>
           <div class="scenario print-secondary" hidden>
             <div class="scenario-input">
@@ -658,7 +658,7 @@
                 <p class="metric-line">REA Group · AI Assistant</p>
                 <h3>“Why has my home’s value changed?”</h3>
                 <p>
-                  I built tools that let the assistant look up a home’s valuation and explain changes using local market data.
+                  I built the agent runtime and tools that retrieve home valuations and local market data to explain price changes.
                 </p>
                 <p class="print-secondary">I streamed the reply and measured how long homeowners waited for the first word and for the complete answer.</p>
               </div>
@@ -707,9 +707,9 @@
                 <p class="metric-line">REA Group · Natural Language Search</p>
                 <h3>“Three bedrooms in Richmond under $2m”</h3>
                 <p>
-                  I built an LLM service that turns requests into <a href="https://help.realestate.com.au/hc/en-us/articles/55860282166937-How-AI-Search-works-on-realestate-com-au">search filters</a>.
+                  I built an LLM service that turns requests into structured <a href="https://help.realestate.com.au/hc/en-us/articles/55860282166937-How-AI-Search-works-on-realestate-com-au">search filters</a>.
                   <span class="print-secondary">I led its first AWS deployment in <strong>one month</strong>.</span>
-                  To test a lower-cost model on Amazon SageMaker, I paired queries with their expected filters.
+                  I tested a lower-cost model on Amazon SageMaker against expected filters.
                 </p>
                 <a class="talk-link print-secondary" href="#talks">
                   <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4Z"/></svg>
@@ -915,7 +915,7 @@
             </svg>
             <span class="metric-line print-secondary">OpenTelemetry · Langfuse</span>
             <a href="https://github.com/dmoliveira/coding-agent-observability">AI Agent Observability</a>
-            Traces tool calls, latency and token costs for coding agents.<span class="print-secondary"> I also tested how closely a local LLM’s judgements matched reference labels.</span>
+            Traces tool calls, p95 latency and token costs for coding agents.<span class="print-secondary"> I evaluated an LLM as a judge by comparing its decisions with reference labels on synthetic cases.</span>
           </li>
           <li>
             <svg class="print-secondary" viewBox="0 0 48 48" aria-hidden="true">
@@ -965,14 +965,14 @@
 
       <section class="content-section wrap" id="capabilities" aria-labelledby="capabilities-title">
         <div class="section-heading">
-          <h2 id="capabilities-title">Leadership &amp; technical skills</h2>
+          <h2 id="capabilities-title">AI/ML leadership &amp; technical skills</h2>
           <a class="section-summary" href="#toolkit">What I use <span aria-hidden="true">↓</span></a>
           <a class="skills-link" href="https://dmoliveira.github.io/my-cv-public/cv/human/#capabilities">Explore skills in 3D</a>
         </div>
 
         <div class="skill-map print-secondary">
           <div class="map-toolbar" hidden>
-            <p class="map-intro"><span></span> <span class="map-hint">Open a numbered project to see the work.</span></p>
+            <p class="map-intro"><span></span> <span class="map-hint">Choose a skill to see where I applied it.</span></p>
             <div class="map-modes" role="group" aria-label="Browse projects">
               <button type="button" aria-controls="skill-explorer" data-view="globe">
                 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4.5" ry="9"/><path d="M3 12h18"/></svg>
@@ -989,35 +989,35 @@
               <div class="globe">
                 <canvas aria-hidden="true"></canvas>
                 <div class="map-areas" role="group" aria-label="Explore projects by skill">
-                  <button type="button" data-area="agents" data-title="AI agents &amp; orchestration">
+                  <button type="button" data-area="agents" data-domain="Generative AI" data-title="LLM agents &amp; orchestration">
                     <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3q1 8 9 9-8 1-9 9-1-8-8-9 7-1 8-9Zm9-1v6m-3-3h6m-3 12v4m-2-2h4"/></svg>
-                    AI agents
+                    Agentic AI
                   </button>
-                  <button type="button" data-area="search" data-title="Search &amp; retrieval">
+                  <button type="button" data-area="search" data-domain="Information retrieval" data-title="Search relevance &amp; ranking">
                     <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6"/></svg>
                     Search
                   </button>
-                  <button type="button" data-area="ranking" data-title="Ranking &amp; recommendations">
+                  <button type="button" data-area="ranking" data-domain="Personalisation" data-title="Recommender systems">
                     <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h12M3 12h8M3 19h4M18 9v11m-4-4 4 4 4-4"/></svg>
                     Ranking
                   </button>
-                  <button type="button" data-area="leadership" data-title="Engineering leadership">
+                  <button type="button" data-area="leadership" data-domain="Strategy &amp; delivery" data-title="AI engineering leadership">
                     <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="8" r="4"/><path d="M2 21a8 8 0 0 1 16 0M16 4a4 4 0 0 1 0 8m2 2q4 2 4 7"/></svg>
                     Leadership
                   </button>
-                  <button type="button" data-area="research" data-title="Applied research">
+                  <button type="button" data-area="research" data-domain="Peer-reviewed papers" data-title="Applied ML research">
                     <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8m-6 0v7l-6 9q-1 2 2 2h12q3 0 2-2l-6-9V3M8 14h8"/></svg>
                     Research
                   </button>
-                  <button type="button" data-area="evaluation" data-title="Evaluation &amp; safety">
+                  <button type="button" data-area="evaluation" data-domain="Responsible AI" data-title="Model evaluation &amp; safety">
                     <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v6q0 6 9 10 9-4 9-10V6ZM8 12l3 3 5-6"/></svg>
-                    Evaluation
+                    AI evals
                   </button>
-                  <button type="button" data-area="mlops" data-title="ML platforms &amp; operations">
+                  <button type="button" data-area="mlops" data-domain="ML infrastructure" data-title="MLOps &amp; observability">
                     <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 7 10-5 10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>
                     MLOps
                   </button>
-                  <button type="button" data-area="inference" data-title="LLM inference">
+                  <button type="button" data-area="inference" data-domain="Latency &amp; cost optimisation" data-title="LLM inference &amp; serving">
                     <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3M9 9h6v6H9Z"/></svg>
                     Inference
                   </button>
@@ -1070,103 +1070,113 @@
                   <input type="search" placeholder="Search projects, skills or tools" aria-controls="map-projects" />
                 </label>
                 <span role="status"></span>
+                <div class="map-topics" role="group" aria-label="Filter projects by expertise">
+                  <button type="button">Agentic AI</button>
+                  <button type="button">AI evals</button>
+                  <button type="button">Fine-tuning</button>
+                  <button type="button">MLOps</button>
+                  <button type="button">Model serving</button>
+                  <button type="button">Search relevance</button>
+                  <button type="button">Recommender systems</button>
+                  <button type="button">AI leadership</button>
+                </div>
               </div>
               <ol id="map-projects">
-                <li data-areas="agents inference">
+                <li data-areas="agents inference" data-label="Agent runtime">
                   <small>REA Group</small>
                   <a href="#personalised-agents">AI Assistant</a>
-                  <p>Built the runtime behind a home valuation assistant available to millions.</p>
-                  <span>OpenAI · Tool calling · Prompt caching</span>
+                  <p>Built the LLM runtime. Met 1–2 second response targets with streaming and prompt caching.</p>
+                  <span>OpenAI · Tool calling · Guardrails</span>
                 </li>
-                <li data-areas="search" data-label="JobsDB search">
+                <li data-areas="search" data-label="Reranking">
                   <small>JobsDB · Hong Kong</small>
                   <a href="#reranking">Personalised AI Search</a>
-                  <p>Reranked jobs using recent activity. Overall interaction rose 14% in an A/B test.</p>
-                  <span>Solr · Query expansion · Reranking</span>
+                  <p>Reranked jobs using recent activity. Overall user interaction rose 14% in an A/B test.</p>
+                  <span>Solr · Query expansion · Personalisation</span>
                 </li>
-                <li data-areas="ranking" data-label="SEEK Asia">
+                <li data-areas="ranking" data-label="Hybrid ranking">
                   <small>SEEK Asia · JuliaCon</small>
                   <a href="#seek-asia">SEEK Asia homepage</a>
-                  <p>Combined jobseeker behaviour with multilingual job content to rank jobs in real time.</p>
+                  <p>Ranked jobs in real time using jobseeker behaviour and multilingual job content.</p>
                   <span>Hybrid learning to rank · Julia · AWS</span>
                 </li>
-                <li data-areas="leadership" data-label="REA teams">
+                <li data-areas="leadership" data-label="AI strategy">
                   <small>REA Group</small>
                   <a href="#rea">Three AI teams</a>
-                  <p>Led up to 18 people, set roadmaps and coached engineers through pair programming.</p>
-                  <span>Team design · Mentoring · AI strategy</span>
+                  <p>Led up to 18 data scientists and ML engineers. Set technical roadmaps with Product.</p>
+                  <span>Team building · Mentoring · AI governance</span>
                 </li>
-                <li data-areas="research" data-label="Fairness">
+                <li data-areas="research" data-label="ML fairness">
                   <small>ACM RecSys · 2022</small>
                   <a href="https://doi.org/10.1145/3523227.3547404">Fairness in recommendations</a>
-                  <p>Studied how gaps in activity data can bias the jobs different groups see.</p>
-                  <span>Collaborative filtering · Data sparsity</span>
+                  <p>Studied how sparse behavioural data can bias the jobs different groups see.</p>
+                  <span>Responsible AI · Collaborative filtering</span>
                 </li>
                 <li data-areas="evaluation mlops" data-label="Vision LLM">
                   <small>REA Group</small>
                   <a href="#listing-features">Real-time Computer Vision</a>
-                  <p>Led labelling, evaluation and serving for a model that detects 45+ property features.</p>
-                  <span>Vision LLM · Multimodal inference</span>
+                  <p>Designed a multimodal Vision LLM to detect 45+ features from property photos and text.</p>
+                  <span>Model evaluation · Real-time serving</span>
                 </li>
-                <li data-areas="agents mlops" data-label="Agent traces">
+                <li data-areas="agents mlops" data-label="LLM tracing">
                   <small>Open source · Python</small>
                   <a href="https://github.com/dmoliveira/coding-agent-observability">AI Agent Observability</a>
-                  <p>Traced tool calls, token costs and latency. Checked model judgements against reference labels.</p>
-                  <span>OpenTelemetry · Langfuse · LM Studio</span>
+                  <p>Traced tool calls, p95 latency and token costs. Checked LLM scores against reference labels.</p>
+                  <span>OpenTelemetry · Langfuse · LLM-as-judge</span>
                 </li>
-                <li data-areas="search inference" data-label="Property search">
+                <li data-areas="search inference" data-label="LLM fine-tuning">
                   <small>REA Group</small>
                   <a href="#property-search">Natural Language Search</a>
-                  <p>Deployed an LLM search service to AWS in one month, then tested a lower-cost model.</p>
-                  <span>LLM fine-tuning · Amazon SageMaker</span>
+                  <p>Deployed LLM search to AWS in one month. Then led fine-tuning trials on Amazon SageMaker.</p>
+                  <span>Query understanding · Structured outputs</span>
                 </li>
-                <li data-areas="ranking" data-label="PyTorch">
+                <li data-areas="ranking" data-label="Embeddings">
                   <small>Open source · Python</small>
                   <a href="https://github.com/dmoliveira/learn-python-quick/blob/main/src/learn_python_quick/deep_learning.py#L86">PyTorch Neural Recommender</a>
-                  <p>Trained user and item embeddings to rank unseen items by dot product.</p>
-                  <span>Python · PyTorch · Adam</span>
+                  <p>Trained user and item embeddings from interaction data to rank unseen items by dot product.</p>
+                  <span>PyTorch · Collaborative filtering · Adam</span>
                 </li>
                 <li data-areas="leadership evaluation">
                   <small>Agent evaluation · Creator</small>
                   <a href="#ethos-eval">Ethos Eval</a>
-                  <p>Built a scenario framework to verify agent fixes faster, cutting weeks from development.</p>
+                  <p>Built an agent evaluation framework to test behaviour and safety, cutting weeks from development.</p>
                   <span>Model ablations · Memory · Orchestration</span>
                 </li>
                 <li data-areas="research" data-label="FS-NER">
                   <small>WWW ’13 Companion · First author</small>
                   <a href="https://doi.org/10.1145/2487788.2488003">Named entity recognition</a>
-                  <p>Designed a five-filter approach that ran faster than CRF baselines with comparable quality.</p>
-                  <span>Java · NLP · FS-NER</span>
+                  <p>Designed an NLP pipeline that ran faster than CRF baselines at comparable quality.</p>
+                  <span>Information extraction · Java · FS-NER</span>
                 </li>
-                <li data-areas="agents" data-label="Travel planner">
+                <li data-areas="agents" data-label="MCP tools">
                   <small>Open source · Python</small>
                   <a href="https://github.com/dmoliveira/adk-travel-agent">Google ADK travel agent</a>
-                  <p>Combined calendar calculations and web search to plan travel dates.</p>
-                  <span>Python · Google ADK · MCP</span>
+                  <p>Built an agent that combines date calculations and web search to plan trips.</p>
+                  <span>Python · Google ADK · Optional MCP tools</span>
                 </li>
                 <li data-areas="search ranking" data-label="MLRanking.jl">
                   <small>Open source · Julia</small>
                   <a href="https://github.com/dmoliveira/MLRanking.jl">Learning to Rank in Julia</a>
-                  <p>Built Julia interfaces to train ranking models and score search results.</p>
+                  <p>Built Julia interfaces to train and compare learning-to-rank models on the same task.</p>
                   <span>RankLib · LambdaMART · RankNet</span>
                 </li>
                 <li data-areas="leadership" data-label="9 markets">
                   <small>SEEK</small>
                   <a href="#seek">Global recommendations</a>
-                  <p>Led about 10 data scientists and unified recommendations across nine markets.</p>
-                  <span>Global teams · Experimentation</span>
+                  <p>Led about 10 data scientists. Unified job recommendations for millions across nine markets.</p>
+                  <span>Cross-functional leadership · A/B testing</span>
                 </li>
-                <li data-areas="evaluation research" data-label="Reliability">
+                <li data-areas="evaluation research" data-label="Offline evals">
                   <small>SEEK · ACM RecSys 2021</small>
                   <a href="https://doi.org/10.1145/3460231.3474608">Recommender evaluation</a>
-                  <p>Co-developed a score to identify gaps in offline recommender tests.</p>
-                  <span>Evaluation design · Reliability Score</span>
+                  <p>Co-developed a Reliability Score to identify gaps in offline recommender evaluation.</p>
+                  <span>Experiment design · Evaluation standards</span>
                 </li>
-                <li data-areas="inference mlops" data-label="LLM inference">
+                <li data-areas="inference mlops" data-label="Model serving">
                   <small>Open source · Apple Silicon</small>
                   <a href="https://github.com/dmoliveira/llm-server">Local LLM Inference</a>
-                  <p>Checked that weights and KV caches fit in memory before loading models.</p>
-                  <span>MLX-LM · FastAPI · Pydantic · 4-bit models</span>
+                  <p>Built a model server that checks memory for weights and KV caches before loading 4-bit LLMs.</p>
+                  <span>Quantisation · MLX-LM · FastAPI</span>
                 </li>
               </ol>
             </details>
@@ -1179,38 +1189,38 @@
           <article class="capability-card">
             <h3>Engineering leadership</h3>
             <p>
-              AI strategy, team design, hiring, mentoring, technical roadmaps, quarterly OKRs and governance with Product, Security and Legal.
+              AI strategy, hiring, mentoring, technical roadmaps, OKRs and cross-functional delivery with Product, Security and Legal.
             </p>
           </article>
           <article class="capability-card">
-            <h3>LLMs &amp; agentic AI</h3>
+            <h3>Generative AI &amp; LLM agents</h3>
             <p>
-              Orchestration, tool calling, memory, guardrails, fine-tuning, retrieval-augmented generation (RAG) and agent evaluation.
+              Agent orchestration, tool calling, memory, guardrails, LLM fine-tuning and retrieval-augmented generation (RAG) evaluation.
             </p>
-            <p class="tools print-secondary">Google ADK · MCP · Langfuse · OpenTelemetry</p>
+            <p class="tools print-secondary">Google ADK · Model Context Protocol (MCP) · Langfuse · OpenTelemetry</p>
           </article>
           <article class="capability-card">
             <h3>Inference &amp; MLOps</h3>
             <p>
-              GPU inference, caching, quantisation, latency and cost optimisation.
+              Model serving, GPU inference, quantisation, prompt caching, latency and cost optimisation.
               <span class="tools">AWS SageMaker · Google Cloud Vertex AI · Docker · Kubernetes</span>
             </p>
           </article>
           <article class="capability-card">
             <h3>Search, recommendations &amp; personalisation</h3>
             <p>
-              Hybrid retrieval, learning to rank, collaborative filtering and A/B testing.
-              <span class="tools">Python · SQL · Julia · PyTorch · XGBoost · Spark · Solr</span>
+              Hybrid retrieval, semantic search, embeddings, learning to rank, collaborative filtering and A/B testing.
+              <span class="tools">Python · SQL · Julia · PyTorch · Spark · Solr</span>
             </p>
           </article>
           <article class="capability-card print-secondary">
-            <h3>Data science &amp; modelling</h3>
-            <p>Statistical modelling, forecasting, natural language processing, computer vision and multimodal transformers.</p>
-            <p class="tools">R · pandas · scikit-learn · TensorFlow · Databricks · BigQuery</p>
+            <h3>ML research &amp; experimentation</h3>
+            <p>Feature engineering, offline evaluation, online experiments, statistical modelling, NLP, computer vision and multimodal transformers.</p>
+            <p class="tools">R · pandas · scikit-learn · TensorFlow · XGBoost · Databricks · BigQuery</p>
           </article>
           <article class="capability-card print-secondary">
             <h3>Software &amp; infrastructure</h3>
-            <p>Service APIs, distributed training, event-driven pipelines, infrastructure as code and continuous delivery.</p>
+            <p>API design, distributed training, event-driven data pipelines, infrastructure as code and CI/CD.</p>
             <p class="tools">Scala · Java · Rust · FastAPI · Redis · Terraform · Buildkite</p>
           </article>
         </div>

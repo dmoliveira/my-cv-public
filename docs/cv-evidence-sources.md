@@ -59,6 +59,17 @@ Diego also reported experience with personalised agents, cloud GPUs, fine-tuning
 
 The [skills map](https://dmoliveira.github.io/my-cv-public/cv/human/#capabilities) connects eight skill areas to 16 examples from industry, open source and research. A numbered pin corresponds to the same entry in the adjacent list. Each skill has three examples; some appear under two skills. For instance, Ethos Eval illustrates both engineering leadership and evaluation. The [project index](https://dmoliveira.github.io/my-cv-public/cv/human/#project-index) lists each example once. Positions and rotation are layout choices, not proficiency scores or similarity measures.
 
+Terminology reviewed against public roles on 2026-12-13:
+
+| Role reference | Corresponding work in the CV |
+|---|---|
+| OpenAI · [Applied Engineering Leadership sourcing](https://openai.com/careers/technical-sourcer-applied-engineering-leadership-san-francisco) | Team building, technical decisions and delivery: three REA teams, the agent runtime and the first AWS search deployment |
+| Anthropic · [Staff Software Engineer, GTM AI Engineering](https://www.anthropic.com/careers/jobs/5390966008) | Agent orchestration, evaluation frameworks and observability: AI Assistant, Ethos Eval and the independent OpenTelemetry project |
+| OpenAI · [Machine Learning Engineer, Implicit Signals](https://openai.com/careers/machine-learning-engineer-implicit-signals-san-francisco) | Inference efficiency: streaming, prompt caching, throughput and cost tracking at REA; 4-bit serving and KV cache sizing in the public MLX project |
+| Airbnb · [Senior Staff ML Engineer, Relevance and Personalization](https://careers.airbnb.com/positions/7381973) | Feature engineering, real-time ranking and online experimentation: SEEK Asia recommendations and the JobsDB experiment |
+
+These role descriptions inform vocabulary only. The project links and career claims above are the sources for Diego’s experience.
+
 The [saved LinkedIn skills page](../assets/images/2025-12-Linkedin-Skills.png) includes statistical modelling, information retrieval, natural language processing, recommender systems, Python, R, Java, Scala, Julia, Spark and scikit-learn. The experience capture and career notes describe the use of Spark, Redis, Docker, AWS, Terraform, Buildkite, Solr and XGBoost at SEEK. Additional project sources checked on 2026-12-12:
 
 | Project | Evidence for tools and methods |
@@ -166,6 +177,10 @@ The [RecSys 2022 session](https://recsys.acm.org/recsys22/session-4/) describes 
 The [LinkedIn awards capture](../assets/images/2025-12-Honors-Awards.png) describes a multimodal accessibility prototype with user testing at REA Hackdays and an LLM recommendation assistant using learning to rank at the Databricks Gen-AI Australia Cup. Awards are self-reported. No public organiser result was found that names Diego for the listed REA, Databricks, SEEK or PUC Minas awards.
 
 ## Visual-policy decision
+
+The globe uses a self-hosted [Three.js r187](https://github.com/mrdoob/three.js/tree/r187) subset with its MIT licence included in `assets/vendor/three.min.js`. The equirectangular `assets/diagrams/land.png` mask is a 2048×1024 raster of the [Natural Earth 1:50m land polygons](https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/) ([public domain](https://www.naturalearthdata.com/about/terms-of-use/)). Geography is decorative: project pins are not job locations. The browser draws the same project links over the WebGL and canvas views.
+
+To reproduce the vendor bundle, use `three@0.187.0` and `esbuild@0.27.4` in a scratch directory. Bundle a single entry point that re-exports `AdditiveBlending, BufferGeometry, CanvasTexture, Color, Float32BufferAttribute, Mesh, PerspectiveCamera, Points, Scene, ShaderMaterial, SphereGeometry, SRGBColorSpace, Texture, Vector2, WebGLRenderer` from `three`, with `--bundle --format=iife --global-name=THREE --target=es2020 --minify --legal-comments=none` and the package’s full `LICENSE` as a comment banner. For offline `file:` use, inline the land PNG as a data URL in the packaged `globe.js` so the texture can be uploaded to WebGL.
 
 The charts animate the published comparisons as they enter the viewport. Animation timing does not encode elapsed time, traffic allocation or a series of measurements. The JobsDB bars meet at index 100 before revealing the 14-point difference; the recommendation chart marks the 5–10× range separately from the 12× peak. The branching A/B diagram belongs to SEEK’s experimentation work.
 

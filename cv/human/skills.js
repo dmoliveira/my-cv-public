@@ -12,6 +12,7 @@
   const heading = map.querySelector(".map-skill");
   const find = map.querySelector(".map-find");
   const search = find.querySelector("input");
+  const topics = find.querySelectorAll(".map-topics button");
   const motion = stage.querySelector(".map-motion");
   const tour = stage.querySelector(".map-tour");
   const expand = stage.querySelector(".map-expand");
@@ -21,7 +22,10 @@
   const colours = ["#93fadd", "#9ce4ff", "#ffda9a", "#d8bdff", "#ffd0b2", "#adf5c5", "#a6ceff", "#ffc6dc"];
   const tau = 2 * Math.PI;
   const step = tau / areas.length;
-  const words = text => text.toLowerCase().match(/[a-z0-9]+/g) || [];
+  // Match common abbreviations and both US and Australian spelling.
+  const words = text => text.toLowerCase().replace(/ization/g, "isation")
+    .replace(/\bgen ?ai\b/g, "generative ai").replace(/\bmachine learning\b/g, "ml")
+    .replace(/\blarge language models?\b/g, "llm").match(/[a-z0-9]+/g) || [];
   let selected = 0;
   let highlight;
   let visible = false;
@@ -30,14 +34,14 @@
   let seconds = 0, lastFrame, pointer;
   let drag, draggedLink, frame, flight, timer, remaining;
   let angle = 0, pitch = 0;
-  let width, height, radius, compact, anchors, inset;
+  let width, height, radius, compact, anchors, inset, planet;
 
   // The HTML is the single source for the map, index and no-script list.
   const projects = [...map.querySelectorAll("#map-projects li")].map(item => {
     const link = item.querySelector("a");
     const keys = item.dataset.areas.split(" ");
     const skills = areas.filter(a => keys.includes(a.dataset.area));
-    const text = [item.textContent, item.dataset.label, ...skills.map(a => `${a.textContent} ${a.dataset.title}`)].join(" ");
+    const text = [item.textContent, item.dataset.label, ...skills.map(a => `${a.textContent} ${a.dataset.domain} ${a.dataset.title}`)].join(" ");
     const keywords = words(`${text} ${text.replace(/[-/]/g, "")}`);
     const pin = document.createElement("a");
     const label = document.createElement("span");
@@ -92,6 +96,9 @@
 
   function filter() {
     const terms = words(search.value);
+    for (const topic of topics) {
+      topic.setAttribute("aria-pressed", words(topic.textContent).join(" ") === terms.join(" "));
+    }
     let count = 0;
     for (const project of projects) {
       project.item.hidden = !terms.every(term => project.keywords.some(word => word.startsWith(term)));
@@ -123,6 +130,12 @@
   toolbar.querySelector(".map-intro span").textContent = `${projects.length} projects across ${areas.length} skill areas`;
   toolbar.hidden = false;
   search.addEventListener("input", filter);
+  for (const topic of topics) {
+    topic.addEventListener("click", () => {
+      search.value = topic.getAttribute("aria-pressed") === "true" ? "" : topic.textContent;
+      filter();
+    });
+  }
   if (!canDraw) {
     toolbar.querySelector(".map-modes").hidden = true;
     showMap(null);
@@ -146,8 +159,7 @@
     });
   }
 
-  // A relief of luminous dots follows curved latitude bands. The surface can
-  // spin independently of the meridians that carry the interactive labels.
+  // Keep the canvas relief usable while Three.js loads and without WebGL.
   const surface = [];
   const shades = [];
   for (let i = 0; i < 32; i++) {
@@ -188,6 +200,10 @@
     sky.height = canvas.height;
     const bg = sky.getContext("2d");
     bg.setTransform(ratio, 0, 0, ratio, width / 2 * ratio, height / 2 * ratio);
+    if (planet) {
+      bg.fillStyle = "#041523";
+      bg.fillRect(-width / 2, -height / 2, width, height);
+    }
     // Deterministic positions keep the background still across redraws.
     for (let i = 1; i <= 310; i++) {
       const x = (i * .618034 % 1 - .5) * width;
@@ -206,6 +222,18 @@
       bg.fillStyle = major ? "#afffffc9" : "#94dfff6b";
       bg.fillRect(1.053, 0, major ? .037 : .014, 1 / radius);
       bg.rotate(tau / ticks);
+    }
+    if (planet) {
+      const halo = bg.createRadialGradient(0, 0, 1.026, 0, 0, 1.25);
+      halo.addColorStop(0, "#98ffffef");
+      halo.addColorStop(.13, "#14c5ed88");
+      halo.addColorStop(.4, "#209ced31");
+      halo.addColorStop(1, "transparent");
+      bg.fillStyle = halo;
+      bg.fillRect(-1.25, -1.25, 2.5, 2.5);
+      light(bg, -.49, -.9, .44, "#65ffdfd1");
+      light(bg, .65, .8, .38, "#5b7dffcb");
+      return;
     }
     const ocean = bg.createRadialGradient(-.45, -.55, .03, 0, 0, 1.024);
     ocean.addColorStop(0, "#086974");
@@ -273,6 +301,7 @@
 
   function drawGlobe() {
     ctx.clearRect(0, 0, width, height);
+    if (planet) return planet.draw(seconds, angle, pitch, pointer, colours[selected]);
     ctx.drawImage(sky, 0, 0, width, height);
     const spin = angle + seconds * .16;
     const tilt = pitch + .13 * Math.sin(seconds * .39);
@@ -426,10 +455,32 @@
     anchors = boxes.map(b => ({ x: b.x - box.x + b.width / 2, y: b.y - box.y + b.height / 2 }));
     inset = compact ? 27 : 30 + Math.max(...boxes.map(b => Math.min(b.right - box.left, box.right - b.left)));
     radius = compact ? Math.min(width * .41, height / 2 - 77) : Math.min(width / 2 - 100, height / 2 - 29);
-    if (!surface.length) buildSurface();
+    if (!planet && !surface.length) buildSurface();
     background(ratio);
+    planet?.resize(width, height, radius, ratio);
     draw();
     startAnimation();
+  }
+
+  // Keep the WebGL dependency off the initial page load. The transparent
+  // route overlay remains the same pointer target across renderer changes.
+  function fallback() {
+    planet?.dispose();
+    planet = null;
+    resize();
+  }
+  async function loadPlanet() {
+    if (typeof createSkillsGlobe !== "function") return;
+    try {
+      planet = await createSkillsGlobe(sky);
+      if (!planet) return;
+      planet.canvas.addEventListener("webglcontextlost", fallback, { once: true });
+      canvas.after(planet.canvas);
+      resize();
+      surface.length = 0;
+    } catch {
+      fallback();
+    }
   }
 
   // One clock for the surface, orbits and routes. Only turns and direct
@@ -493,7 +544,7 @@
     for (const button of areas) button.setAttribute("aria-pressed", button === area);
     explorer.style.setProperty("--active", colours[selected]);
     const number = n => String(n).padStart(2, "0");
-    heading.querySelector("p").textContent = `Skill ${number(selected + 1)} / ${number(areas.length)}`;
+    heading.querySelector("p").textContent = `${number(selected + 1)} / ${number(areas.length)} · ${area.dataset.domain}`;
     heading.querySelector("h3").textContent = area.dataset.title;
     for (const project of projects) {
       const row = groups[selected].indexOf(project);
@@ -694,8 +745,14 @@
     visibility(box.height > 0 && viewportHeight >= .25 * box.height);
   }
   if ("IntersectionObserver" in window) {
+    new IntersectionObserver(([entry], observer) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      loadPlanet();
+    }, { rootMargin: "800px" }).observe(canvas);
     new IntersectionObserver(([entry]) => visibility(entry.intersectionRatio >= .25), { threshold: .25 }).observe(canvas);
   } else {
+    loadPlanet();
     checkVisibility();
     window.addEventListener("scroll", checkVisibility, { passive: true });
     window.addEventListener("resize", checkVisibility);

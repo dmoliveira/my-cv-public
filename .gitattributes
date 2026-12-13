@@ -1,1 +1,2 @@
 cv/pdf/*.pdf binary
+assets/vendor/*.min.js -diff linguist-vendored
