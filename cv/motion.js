@@ -1,38 +1,79 @@
-// The system preference takes priority. The page switch can also opt out on
-// this device, including when navigating between the two recruiter CVs.
+// Start with the system preference. A reader can opt in on this site, or
+// animate just the globe, without changing settings for other websites.
 window.cvMotion = (() => {
   "use strict";
 
   const motion = new EventTarget();
   const system = matchMedia("(prefers-reduced-motion: reduce)");
   const toggle = document.querySelector(".page-motion");
-  const key = "diego-cv-motion";
-  let paused = false;
+  const pageKey = "diego-cv-motion";
+  const globeKey = "diego-cv-globe";
+  let page, globe;
+
+  function read(key) {
+    try {
+      const value = localStorage.getItem(key);
+      if (value === "on" || value === "off") return value === "on";
+    } catch { /* Storage is optional offline. */ }
+  }
+
+  function save(key, value) {
+    try {
+      if (value == null) localStorage.removeItem(key);
+      else localStorage.setItem(key, value ? "on" : "off");
+    } catch { /* Keep the in-page choice. */ }
+  }
 
   function sync() {
-    const enabled = !system.matches && !paused;
-    document.documentElement.toggleAttribute("data-still", paused);
-    if (toggle) {
-      toggle.hidden = system.matches;
-      toggle.setAttribute("aria-checked", enabled);
+    const enabled = page ?? !system.matches;
+    const spinning = globe ?? enabled;
+    if (motion.enabled !== enabled) {
+      motion.enabled = enabled;
+      document.documentElement.toggleAttribute("data-motion", enabled);
+      toggle?.setAttribute("aria-checked", enabled);
+      motion.dispatchEvent(new Event("change"));
     }
-    if (motion.enabled === enabled) return;
-    motion.enabled = enabled;
-    motion.dispatchEvent(new Event("change"));
+    if (motion.globe !== spinning) {
+      motion.globe = spinning;
+      motion.dispatchEvent(new Event("globechange"));
+    }
   }
 
   function restore() {
-    try { paused = localStorage.getItem(key) === "off"; } catch { /* Storage is optional offline. */ }
+    page = read(pageKey);
+    globe = read(globeKey);
     sync();
   }
-  toggle?.addEventListener("click", () => {
-    paused = !paused;
-    try { localStorage.setItem(key, paused ? "off" : "on"); } catch { /* Keep the in-page choice. */ }
+
+  function setPage(enabled) {
+    // An ordinary on setting follows future system changes. An explicit
+    // opt-in under Reduce Motion overrides the system on subsequent visits.
+    page = enabled && !system.matches ? undefined : enabled;
+    globe = undefined;
+    save(pageKey, page);
+    save(globeKey, globe);
     sync();
-  });
+  }
+  motion.setGlobe = enabled => {
+    globe = enabled === motion.enabled ? undefined : enabled;
+    save(globeKey, globe);
+    sync();
+  };
+  if (toggle) {
+    toggle.hidden = false;
+    toggle.addEventListener("click", () => setPage(!motion.enabled));
+  }
   system.addEventListener("change", sync);
   window.addEventListener("pageshow", event => { if (event.persisted) restore(); });
-  restore();
+
+  // An explicit preview link also works for readers with Reduce Motion on.
+  // Consume it once so a later pause survives refreshes and shared fragments.
+  const url = new URL(location.href);
+  if (url.searchParams.get("motion") === "on") {
+    setPage(true);
+    url.searchParams.delete("motion");
+    try { history.replaceState(history.state, "", url); } catch { /* Local file URL. */ }
+  } else restore();
   return motion;
 })();
 
@@ -42,7 +83,9 @@ window.cvMotion = (() => {
   // Start only after the saved preference is known. Keep past entrances
   // consumed when a reader turns motion back on halfway down the page.
   const intro = document.querySelector(".atlas, .identity");
-  if (window.cvMotion.enabled) intro?.classList.add("introduce");
+  const introduce = () => intro?.classList.add("introduce");
+  if (window.cvMotion.enabled) introduce();
+  else window.cvMotion.addEventListener("change", introduce, { once: true });
   window.cvMotion.addEventListener("change", () => {
     if (window.cvMotion.enabled) return;
     intro?.classList.remove("introduce");

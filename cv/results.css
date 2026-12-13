@@ -151,10 +151,6 @@
   .gain-range span:first-child::after { background: #123e44; }
   .gain-range span:last-child { color: #ffdaaa; }
   .gain-range span:last-child::after { box-shadow: 0 0 0 4px #ffcb8c30; }
-  .replay { display: none; }
-}
-
-@media screen and (prefers-reduced-motion: no-preference) {
   .replay {
     display: grid;
     place-items: center;

@@ -23,26 +23,26 @@
   .page-motion[aria-checked="true"]::after { content: "On"; }
 }
 
-/* A local opt-out also stops existing component sequences and smooth scroll. */
-html[data-still] { scroll-behavior: auto; }
-[data-still] *, [data-still] *::before, [data-still] *::after {
+/* One decision for CSS and JS, including explicit opt-in on a reduced-motion
+   device. Start still until the saved choice is known. */
+html[data-motion] { scroll-behavior: smooth; }
+html:not([data-motion]) { scroll-behavior: auto; }
+/* The globe switch also enables its pin pulses and tour progress ring. */
+html:not([data-motion]) :not(.in-motion .map-stage *),
+html:not([data-motion]) :not(.in-motion .map-stage *)::before,
+html:not([data-motion]) :not(.in-motion .map-stage *)::after {
   animation: none !important;
   transition: none !important;
 }
-[data-still] .replay, [data-still] .map-motion { display: none; }
-[data-still] .result:has(.replay) .result-title { padding-right: 0; }
-[data-still] .map-controls .drag-hint { display: flex; margin-left: 0; }
-@media (prefers-reduced-motion: reduce) {
-  /* Cancel a transition already in flight when the system setting changes. */
-  *, *::before, *::after { transition-property: none; }
-}
+html:not([data-motion]) .replay { display: none; }
+html:not([data-motion]) .result:has(.replay) .result-title { padding-right: 0; }
 
-@media (prefers-reduced-motion: no-preference) {
-  /* The first frame already contains the full text and final line breaks. */
-  @keyframes arrive {
-    from { opacity: .42; translate: 0 var(--rise, 9px); }
-  }
-  @keyframes draw-line { from { transform: scaleX(0); } }
+/* The first frame already contains the full text and final line breaks. */
+@keyframes arrive {
+  from { opacity: .42; translate: 0 var(--rise, 9px); }
+}
+@keyframes draw-line { from { transform: scaleX(0); } }
+:where(html[data-motion]) {
   .introduce :is(.eyebrow, h1, .headline, .hero-profile, .cta-row, .intro, .contact, .contact-links),
   .arrived:not(.career-route, .project-viewer), .career-route.arrived a {
     animation: arrive var(--arrive) var(--ease-out) calc(var(--order, 0) * var(--beat)) backwards;
@@ -69,7 +69,7 @@ html[data-still] { scroll-behavior: auto; }
   .section-heading.arrived::after {
     animation: draw-line var(--arrive) var(--ease-out) var(--beat) backwards;
   }
-  html:not([data-still]) .site-nav:has(.nav-links)::after {
+  .site-nav:has(.nav-links)::after {
     content: "";
     position: absolute;
     z-index: -1;
@@ -127,10 +127,10 @@ html[data-still] { scroll-behavior: auto; }
   }
 }
 
-@media (prefers-reduced-motion: no-preference) and (any-hover: hover) and (any-pointer: fine) and (forced-colors: none) {
+@media (any-hover: hover) and (any-pointer: fine) and (forced-colors: none) {
   /* Use a real cursor hotspot. Leave text, fields, dragging and the globe to
      the browser. The companion never participates in hit testing. */
-  html:not([data-still]) :is(a[href], button, summary, .rank-controls fieldset label):not(.globe *, dialog *) {
+  html[data-motion] :is(a[href], button, summary, .rank-controls fieldset label):not(.globe *, dialog *) {
     cursor: url("../assets/icons/pointer.svg") 3 3, pointer;
   }
   .pointer-spark {

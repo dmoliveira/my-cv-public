@@ -120,7 +120,7 @@ h1 span, .second-line { white-space: nowrap; }
 }
 .skill-orb { width: 31px; height: 31px; overflow: visible; }
 .map-shortcut .icon { width: 16px; color: #93fadd; }
-@media (prefers-reduced-motion: no-preference) {
+@media screen {
   .hero-top.introduce::before, .introduce .atlas-signal { animation: atlas-arrive 3.2s var(--ease-out); }
   @keyframes atlas-arrive {
     from { transform: scale(1.05); opacity: .6; }
@@ -294,12 +294,12 @@ h1 span, .second-line { white-space: nowrap; }
 .scope-chart .replay { position: absolute; top: 12px; right: 0; }
 .signal { opacity: 0; }
 
-@media (prefers-reduced-motion: no-preference) {
+@media screen {
   .proof-card:nth-child(2) { --order: 1; }
   .proof-card:nth-child(3) { --order: 2; }
   .proof-card:nth-child(4) { --order: 3; }
   .proof-value svg { transition: transform var(--settle) var(--ease-out); }
-  .proof-card:is(:hover, :focus-within) svg { transform: scale(1.09); }
+  [data-motion] .proof-card:is(:hover, :focus-within) svg { transform: scale(1.09); }
   .animate .dot-matrix path { animation: dot-wave 1.1s ease-out .12s backwards; }
   .clock .hand, .markets .orbit { transform-origin: center; }
   .animate .hand { animation: sweep 1.35s cubic-bezier(.24,.7,.32,1) .22s backwards; }
@@ -453,7 +453,7 @@ h1 span, .second-line { white-space: nowrap; }
   font-variant-numeric: tabular-nums;
 }
 .filters .changed { background: #9df3d9; }
-@media (prefers-reduced-motion: no-preference) {
+@media screen {
   .scenario.animate .signal { animation: send-signal 1s ease-in-out; }
   .animate .filters .changed { animation: confirm-filter .55s ease-out .82s; }
   @keyframes confirm-filter {
@@ -504,7 +504,7 @@ h1 span, .second-line { white-space: nowrap; }
   box-shadow: 0 5px 12px -5px #042f3590;
   pointer-events: none;
 }
-@media (prefers-reduced-motion: no-preference) {
+:where(html[data-motion]) {
   .project-links li::before { transition: transform var(--settle) var(--ease-out), box-shadow var(--settle); }
   .project-links li:is(:hover, :focus-within)::before {
     transform: translateY(-3px) rotate(-4deg) scale(1.055);
@@ -813,7 +813,7 @@ h1 span, .second-line { white-space: nowrap; }
   background: linear-gradient(100deg, #edf8f5, #f9fcfb);
   pointer-events: none;
 }
-@media (prefers-reduced-motion: no-preference) {
+@media screen {
   .experience-list > :target::before { animation: mark-role var(--arrive) var(--ease-out); }
   @keyframes mark-role { from { opacity: .2; } }
 }
