@@ -51,7 +51,8 @@
 
   function highlightSection() {
     pending = false;
-    const marker = bar.offsetHeight + 54;
+    // Include the heading when a reader centres a chart or the globe on a tall screen.
+    const marker = bar.offsetHeight + Math.min(120, Math.max(54, innerHeight * .12));
     let active = -1;
     sections.forEach((section, index) => {
       if (section.getBoundingClientRect().top <= marker) active = index;

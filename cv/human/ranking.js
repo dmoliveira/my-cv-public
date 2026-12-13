@@ -8,8 +8,15 @@
   const plot = demo.querySelector(".rank-view svg");
   const insight = demo.querySelector(".rank-insight");
   const jobs = [...demo.querySelectorAll(".query-order li")].map((item, index) => {
-    const line = document.createElementNS("http://www.w3.org/2000/svg", "path");
-    plot.append(line);
+    // Keep the full curve under the pointer while a separate highlight
+    // travels over it. A dashed hit target would retrigger pointerenter.
+    const line = document.createElementNS(plot.namespaceURI, "path");
+    const glint = document.createElementNS(plot.namespaceURI, "use");
+    line.id = `rank-curve-${index}`;
+    line.setAttribute("pathLength", 1);
+    line.setAttribute("vector-effect", "non-scaling-stroke");
+    glint.setAttribute("href", `#${line.id}`);
+    plot.append(line, glint);
     const row = document.createElement("li");
     row.tabIndex = 0;
     row.innerHTML = `<div><strong></strong><span class="sr-only">Originally number ${index + 1}.</span><span class="match-skills"></span></div>
@@ -25,7 +32,7 @@
       labels.append(label);
     }
     return {
-      item, name, skills, row, line, labels, index,
+      item, name, skills, row, line, glint, labels, index,
       base: Number(item.dataset.score), position: index, rank: index
     };
   });
@@ -115,7 +122,7 @@
     const opening = !list.childElementCount;
     if (changed || opening) {
       list.replaceChildren(...ranked.map(job => job.row));
-      plot.append(ranked[0].line);
+      plot.append(ranked[0].line, ranked[0].glint);
       if (opening && entrance && window.cvMotion?.enabled) {
         jobs.forEach(draw);
         entrance.observe(plot);

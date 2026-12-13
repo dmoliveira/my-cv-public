@@ -109,14 +109,42 @@ window.cvMotion = (() => {
     for (const element of document.querySelectorAll(entrances.join(","))) observer.observe(element);
   }
 
-  // Keep the actual pointer native. Only the small companion and the light
-  // inside the current card need a frame, and only while the mouse moves.
+  // Keep the slow hero signals local to their section, including on a
+  // direct visit to a project further down the page.
+  if (intro?.matches(".hero-top") && "IntersectionObserver" in window) {
+    new IntersectionObserver(entries => {
+      intro.classList.toggle("in-view", entries.at(-1).isIntersecting);
+    }).observe(intro);
+  }
+})();
+
+(() => {
+  "use strict";
+
+  // The browser draws the pointer at its real hotspot. The companion owns
+  // one small SVG, three trailing points and one reusable click ripple.
   const mouse = matchMedia("(any-hover: hover) and (any-pointer: fine) and (forced-colors: none)");
+  const actions = "a[href], button, summary, .rank-controls fieldset label";
+  const native = "input, textarea, select, [contenteditable], canvas, .globe, dialog";
   const spark = document.createElement("span");
   spark.className = "pointer-spark print-secondary";
   spark.setAttribute("aria-hidden", "true");
-  const surfaces = ".proof-card, .career-route a, .project-links li, .result, .recording, .version-grid li, [data-glow]";
-  let frame, idle, latest, surface;
+  spark.innerHTML = `<svg viewBox="-60 -60 120 120" aria-hidden="true">
+    <linearGradient id="pointer-light" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#27baff"/><stop offset=".48" stop-color="#605bfa"/>
+      <stop offset="1" stop-color="#b25aff" stop-opacity=".16"/>
+    </linearGradient>
+    <path fill="none" stroke="url(#pointer-light)" stroke-width="2" stroke-linecap="round"/>
+    <circle r="2.2" fill="#ad6bff" stroke="white" stroke-width=".9"/>
+  </svg>`;
+  const trail = spark.firstElementChild;
+  const [gradient, line, dot] = trail.children;
+  const pulse = document.createElement("span");
+  pulse.className = "pointer-pulse print-secondary";
+  pulse.setAttribute("aria-hidden", "true");
+  const surfaces = ".proof-card, .career-route a, .reading-routes a, .project-links li, .result, .recording, .version-grid li, [data-glow]";
+  let frame, idle, latest, surface, lastTime, ripple, moved;
+  let points = [];
 
   function light(card) {
     if (surface === card) return;
@@ -126,19 +154,19 @@ window.cvMotion = (() => {
   }
 
   function clear() {
+    ripple?.cancel();
     if (!latest) return;
     cancelAnimationFrame(frame);
     clearTimeout(idle);
-    frame = latest = null;
+    frame = latest = lastTime = null;
+    points = [];
+    trail.style.opacity = 0;
     spark.classList.remove("visible", "active");
     light(null);
   }
 
-  function paint() {
-    frame = null;
-    const { target, clientX: x, clientY: y } = latest;
-    if (!target.isConnected || target.closest("input, textarea, select, [contenteditable], canvas, .globe, dialog")) return clear();
-    const action = target.closest("a[href], button, summary, .rank-controls fieldset label");
+  function place({ target, clientX: x, clientY: y }) {
+    const action = target.closest(actions);
     light(target.closest(".light-surface"));
     if (surface) {
       const box = surface.getBoundingClientRect();
@@ -151,24 +179,76 @@ window.cvMotion = (() => {
     if (!action) idle = setTimeout(clear, 550);
   }
 
+  function paint(now) {
+    frame = null;
+    const { target, clientX: x, clientY: y } = latest;
+    if (!target.isConnected) return clear();
+    if (moved) {
+      place(latest);
+      moved = false;
+    }
+    // Dampen by elapsed time rather than by frame count. A warp across the
+    // viewport can draw at most 54px, even on a slow device.
+    const decay = Math.exp(-Math.max(1, now - (lastTime ?? now - 16)) / 27);
+    lastTime = now;
+    if (!points.length) points = Array.from({ length: 3 }, () => ({ x, y }));
+    let head = { x, y };
+    for (const point of points) {
+      const dx = point.x - head.x, dy = point.y - head.y;
+      const lag = Math.min(decay, 18 / Math.hypot(dx, dy));
+      point.x = head.x + dx * lag;
+      point.y = head.y + dy * lag;
+      head = point;
+    }
+    const dx = head.x - x, dy = head.y - y;
+    const length = Math.hypot(dx, dy);
+    if (length < .5) {
+      trail.style.opacity = 0;
+      lastTime = null;
+      return;
+    }
+    trail.style.opacity = Math.min(.9, length / 24);
+    gradient.setAttribute("x2", dx);
+    gradient.setAttribute("y2", dy);
+    line.setAttribute("d", `M0 0C${points.map(p => `${p.x - x} ${p.y - y}`).join(" ")}`);
+    dot.setAttribute("cx", dx);
+    dot.setAttribute("cy", dy);
+    frame = requestAnimationFrame(paint);
+  }
+
   function move(event) {
-    if (event.pointerType !== "mouse" || event.buttons) return clear();
+    if (event.pointerType !== "mouse" || event.buttons || event.target.closest(native)) return clear();
     latest = event;
+    moved = true;
     if (frame == null) frame = requestAnimationFrame(paint);
+  }
+
+  function press(event) {
+    clear();
+    if (event.pointerType !== "mouse" || event.button || event.target.closest(native) || !event.target.closest(actions)) return;
+    pulse.style.left = `${event.clientX}px`;
+    pulse.style.top = `${event.clientY}px`;
+    ripple = pulse.animate([
+      { opacity: 1, transform: "scale(.28) rotate(-15deg)" },
+      { opacity: 0, transform: "scale(1.25) rotate(20deg)" }
+    ], { duration: 440, easing: "cubic-bezier(.17,.71,.25,1)" });
   }
 
   function connect() {
     clear();
     if (mouse.matches && window.cvMotion.enabled) {
-      document.body.append(spark);
+      document.body.append(spark, pulse);
       document.addEventListener("pointermove", move, { passive: true });
+      document.addEventListener("pointerdown", press, { passive: true });
     } else {
       document.removeEventListener("pointermove", move);
+      document.removeEventListener("pointerdown", press);
       spark.remove();
+      pulse.remove();
     }
   }
   for (const card of document.querySelectorAll(surfaces)) card.classList.add("light-surface");
-  for (const type of ["pointerleave", "pointercancel", "pointerdown", "keydown", "visibilitychange", "scroll"]) {
+  for (const type of ["pointerleave", "pointercancel", "keydown", "visibilitychange", "scroll"]) {
     document.addEventListener(type, clear, { passive: true });
   }
   window.addEventListener("blur", clear);

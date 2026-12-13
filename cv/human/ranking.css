@@ -2,9 +2,9 @@
   grid-column: 2;
   --pad: clamp(16px, 2.2vw, 26px);
   margin-top: 12px;
-  border: 1px solid #c5ded7;
+  border: 1px solid #c8d5f8;
   border-radius: 12px;
-  background: #f5faf8;
+  background: var(--paper);
   font-size: .94rem;
 }
 .rank-demo > summary {
@@ -55,14 +55,14 @@
   padding: 0 13px;
   min-height: 42px;
   white-space: nowrap;
-  border: 1px solid #91bcb2;
+  border: 1px solid #a1b0e2;
   background: white;
   color: var(--accent);
   border-radius: 24px;
   cursor: pointer;
 }
 .rank-controls fieldset label:hover { border-color: var(--accent); }
-.rank-controls label:has(:checked) { background: var(--accent); border-color: var(--accent); color: white; }
+.rank-controls label:has(:checked) { background: var(--prism); border-color: var(--accent); color: white; }
 .rank-controls label:has(:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; }
 .rank-weight {
   display: grid;
@@ -118,7 +118,7 @@
   width: 28px;
   height: 28px;
   border: 1px solid var(--line);
-  background: #f3f8f6;
+  background: #f2f5ff;
   border-radius: 50%;
   font-weight: 700;
   font-size: .85rem;
@@ -135,28 +135,43 @@
   width: 100%;
   height: 100%;
 }
-.rank-view path { fill: none; stroke: #b0c7c3; stroke-width: 1.75; vector-effect: non-scaling-stroke; }
-.rank-view path.leading { stroke: #00957d; stroke-width: 3.5; }
+.rank-view path { fill: none; stroke: #b4c2e3; stroke-width: 1.75; }
+.rank-view path.leading { stroke: #3461db; stroke-width: 3.5; }
+.rank-view use { pointer-events: none; opacity: 0; }
 .new-order { grid-area: 2 / 3; }
-.new-order .leading::before { box-shadow: 0 0 0 4px #1fba9526; }
+.new-order .leading::before { box-shadow: 0 0 0 4px #678aff33; }
 .match-skills { display: block; font-size: .79rem; color: var(--muted); margin-top: 3px; }
 .match-skills .shared { color: var(--accent); font-weight: 700; }
 .rank-score { margin-left: auto; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .leading .rank-score b { color: var(--accent); }
 .rank-view .traced::before {
-  background: #fff2db;
-  border-color: #a15d2a;
-  color: #743a12;
-  box-shadow: 0 0 0 4px #eaa55130;
+  background: #f2e8ff;
+  border-color: #8748d2;
+  color: #532190;
+  box-shadow: 0 0 0 4px #b075ff30;
 }
-.rank-view path.traced { stroke: #ad6129; stroke-width: 3.5; }
-.new-order .traced { background: linear-gradient(90deg, transparent, #fff5e3 24%, #fff5e3); }
+.rank-view path.traced { stroke: #8841d2; stroke-width: 3.5; }
+.new-order .traced { background: linear-gradient(90deg, transparent, #f4edff 24%, #f4edff); }
 .new-order li:focus-visible { outline-offset: 1px; border-radius: 6px; }
 :where(html[data-motion]) {
   .rank-view li::before {
     transition: background-color var(--quick), color var(--quick), border-color var(--quick), box-shadow var(--settle);
   }
   .rank-view path { transition: stroke var(--quick), stroke-width var(--quick); }
+  .rank-view path.traced + use {
+    fill: none;
+    stroke: #d5bfff;
+    stroke-width: 3.5;
+    stroke-dasharray: .16 1;
+    stroke-linecap: round;
+    filter: drop-shadow(0 0 2px #8245ff);
+    animation: trace-job var(--arrive) var(--ease-travel);
+  }
+}
+@keyframes trace-job {
+  from { stroke-dashoffset: .16; }
+  15%, 85% { opacity: 1; }
+  to { stroke-dashoffset: -1; }
 }
 .rank-insight { margin-top: 14px; font-weight: 550; }
 .rank-method { font-size: .88rem; }

@@ -9,30 +9,33 @@
   </style>
   <defs>
     <linearGradient id="fade" gradientUnits="userSpaceOnUse" x1="219" y1="68" x2="1233" y2="562">
-      <stop offset=".28" stop-color="#fbfaf5" />
-      <stop offset=".44" stop-color="#fbfaf5" stop-opacity=".87" />
-      <stop offset=".7" stop-color="#fbfaf5" stop-opacity="0" />
+      <stop offset=".28" stop-color="#fafbff" />
+      <stop offset=".44" stop-color="#fafbff" stop-opacity=".87" />
+      <stop offset=".7" stop-color="#fafbff" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="prism" x2="1" y2=".15">
+      <stop stop-color="#1659cc"/><stop offset=".52" stop-color="#4944cd"/><stop offset="1" stop-color="#7134b9"/>
     </linearGradient>
     <clipPath id="portrait-clip">
       <rect x="784" y="129" width="346" height="372" rx="32" />
     </clipPath>
     <filter id="portrait-shadow" x="-30%" y="-30%" width="160%" height="170%">
-      <feDropShadow dx="0" dy="18" stdDeviation="17" flood-color="#133830" flood-opacity=".25" />
+      <feDropShadow dx="0" dy="18" stdDeviation="17" flood-color="#25316a" flood-opacity=".25" />
     </filter>
   </defs>
 
-  <rect width="1200" height="630" fill="#fbfaf5" />
+  <rect width="1200" height="630" fill="#fafbff" />
   <image href="../../assets/illustrations/atlas.webp" x="252" width="948" height="630" preserveAspectRatio="xMidYMid slice" />
   <rect width="1200" height="630" fill="url(#fade)" />
   <image href="../../assets/logos/dm.svg" x="64" y="116" width="58.5" height="36" />
-  <path d="M145 116v36" stroke="#bbd6ce" stroke-width="2" />
-  <g fill="#0d3038">
-    <text x="168" y="141" fill="#036a5b" font-size="19" font-weight="750" letter-spacing="2">AI/ML LEADERSHIP &amp; APPLIED RESEARCH</text>
+  <path d="M145 116v36" stroke="#c3cbe0" stroke-width="2" />
+  <g fill="#141d40">
+    <text x="168" y="141" fill="#3147bb" font-size="19" font-weight="750" letter-spacing="2">AI/ML LEADERSHIP &amp; APPLIED RESEARCH</text>
     <text class="name" x="64" y="282">Diego Marinho</text>
-    <text class="name" x="64" y="374">de Oliveira</text>
-    <text x="66" y="454" font-size="32" font-weight="700" letter-spacing="-.96">Senior Engineering Manager <tspan fill="#628e87" font-weight="450">/</tspan> Principal AI</text>
-    <text x="66" y="504" fill="#006858" font-size="28" font-weight="590" letter-spacing="-.48">LLM agents <tspan fill="#b76933">·</tspan> Search <tspan fill="#b76933">·</tspan> Recommendations</text>
+    <text class="name" x="64" y="374" fill="url(#prism)">de Oliveira</text>
+    <text x="66" y="454" font-size="32" font-weight="700" letter-spacing="-.96">Senior Engineering Manager <tspan fill="#7583ad" font-weight="450">/</tspan> Principal AI</text>
+    <text x="66" y="504" fill="#3147bb" font-size="28" font-weight="590" letter-spacing="-.48">LLM agents <tspan fill="#9359d6">·</tspan> Search <tspan fill="#9359d6">·</tspan> Recommendations</text>
   </g>
-  <rect x="777" y="122" width="360" height="386" rx="39" fill="#fffef9" filter="url(#portrait-shadow)" />
+  <rect x="777" y="122" width="360" height="386" rx="39" fill="white" stroke="url(#prism)" stroke-opacity=".4" stroke-width="2" filter="url(#portrait-shadow)" />
   <image href="../../assets/photos/dmz-2.png" x="784" y="129" width="346" height="372" preserveAspectRatio="xMidYMid slice" clip-path="url(#portrait-clip)" />
 </svg>
