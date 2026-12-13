@@ -41,6 +41,17 @@ The WebP illustrations and project icons were generated with `codex-image` using
 - `assets/icons/toolkit.webp`: 576×384 sheet with six 192×192 tiles: team, generative AI, inference, search, research and infrastructure.
 - `orbit.webp`: 1248×832 sky with the brightest detail near the edges. The globe, orbits, geographic points and labels are rendered separately.
 
+## Screen motion
+
+Edit `cv/motion.css` to tune the shared timing: `--quick` (180 ms) for hover feedback, `--settle` (340 ms) for panels, `--arrive` (560 ms) for entrances and `--beat` (65 ms) between related items. Use `--ease-out` for settling and `--ease-travel` for movement along a route. Keep the timing of individual diagrams next to the graphic in the component stylesheet.
+
+- Add `data-reveal` to a heading or short block for a single entrance. Set `--order: 1` on a sibling to delay it by one beat. Start with fully visible HTML, keep text selectable and animate opacity or position without changing line breaks.
+- Add `data-glow` to a card for a local light that follows the mouse and centres on keyboard focus. It uses the card’s `::after` and accepts a translucent `--glow` colour. Keep an independent focus outline.
+- `assets/icons/pointer.svg` and `spark.svg` are hand-drawn SVGs. The browser positions the 24×26 pointer at hotspot `(3, 3)`. Only the decorative spark and current card follow mouse movement. Keep both icons and `cv/motion.{css,js}` in the offline package.
+- Load `motion.js` before the component scripts. Read `window.cvMotion.enabled` and listen for its `change` event to settle script-driven motion. **CV formats → Page animations** stores the device preference under `diego-cv-motion`. System reduced motion takes precedence. Keep CSS animation inside `prefers-reduced-motion: no-preference` and use `media="screen"` for motion stylesheets.
+
+Check a fresh visit, a direct project link and scrolling back up: text should enter once, and plots should replay on demand. Check the 100→114 reveal, the separate 5–10× range and 12× peak, and the same job highlighted at both ends of a ranking curve. Try Tab, touch, a drag on the globe, a mid-animation opt-out and a reload. Verify that print, offline and no-script readers can still see the results.
+
 ## Globe geography
 
 The globe uses two 2048×1024 equirectangular textures. `assets/diagrams/land.png` masks the continents. In `assets/diagrams/relief.webp`, grey values encode land and ocean relief around a midpoint of 128; inverse alpha carries the lights of populated places. Preserve the alpha channel and the common extent (180° W to 180° E, north at the top). See the [geographic sources and offline instructions](../../docs/cv-evidence-sources.md#visual-policy-decision).

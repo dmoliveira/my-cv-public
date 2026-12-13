@@ -143,6 +143,21 @@
 .match-skills .shared { color: var(--accent); font-weight: 700; }
 .rank-score { margin-left: auto; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .leading .rank-score b { color: var(--accent); }
+.rank-view .traced::before {
+  background: #fff2db;
+  border-color: #a15d2a;
+  color: #743a12;
+  box-shadow: 0 0 0 4px #eaa55130;
+}
+.rank-view path.traced { stroke: #ad6129; stroke-width: 3.5; }
+.new-order .traced { background: linear-gradient(90deg, transparent, #fff5e3 24%, #fff5e3); }
+.new-order li:focus-visible { outline-offset: 1px; border-radius: 6px; }
+@media (prefers-reduced-motion: no-preference) {
+  .rank-view li::before {
+    transition: background-color var(--quick), color var(--quick), border-color var(--quick), box-shadow var(--settle);
+  }
+  .rank-view path { transition: stroke var(--quick), stroke-width var(--quick); }
+}
 .rank-insight { margin-top: 14px; font-weight: 550; }
 .rank-method { font-size: .88rem; }
 .rank-method summary { color: var(--accent); font-weight: 650; padding-top: 10px; }

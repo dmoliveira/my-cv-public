@@ -135,9 +135,10 @@
   }
   .comparison::before { background: #8dadb4; }
   .comparison::after {
-    background: linear-gradient(90deg, #43c5ac, #76dfc5 var(--baseline), #c3ffe9 var(--baseline));
+    background: linear-gradient(90deg, #43c5ac, #76dfc5 var(--baseline), #ffcb8c var(--baseline), #ffe2b9);
   }
-  .comparison b:last-child, .gain-range span { color: #a2ffde; }
+  .comparison b:last-child { color: #ffdaaa; }
+  .gain-range span { color: #a2ffde; }
   .gain-range::before {
     height: 1em;
     border: 0;
@@ -148,8 +149,8 @@
   .gain-range::after { border-color: #79e7c8; }
   .gain-range span:first-child { color: #c2dcd8; }
   .gain-range span:first-child::after { background: #123e44; }
-  .gain-range span:last-child { color: white; }
-  .gain-range span:last-child::after { box-shadow: 0 0 0 4px #b8ffea26; }
+  .gain-range span:last-child { color: #ffdaaa; }
+  .gain-range span:last-child::after { box-shadow: 0 0 0 4px #ffcb8c30; }
   .replay { display: none; }
 }
 
@@ -165,7 +166,6 @@
     background: transparent;
     color: var(--accent);
     font-size: 1rem;
-    transition: none;
   }
   .replay:is(:hover, :focus-visible) { background: var(--tint); border-color: currentColor; }
   .result .replay, .project-art .replay {
@@ -185,7 +185,7 @@
 
   /* Trace both bars to the same baseline, then reveal the extra 14 points. */
   .animate .comparison::before, .animate .comparison::after {
-    animation: show-lift 1.55s ease-in-out .15s backwards;
+    animation: show-lift 1.55s var(--ease-travel) .15s backwards;
   }
   .comparison::after { --extra: calc(100% - var(--baseline)); }
   @keyframes show-lift {
@@ -197,9 +197,8 @@
   /* The highlighted range and the isolated peak are different observations. */
   .animate .gain-range::before, .animate .gain-range::after {
     transform-origin: left;
-    animation: draw-line .7s cubic-bezier(.2,.6,.25,1) .12s backwards;
+    animation: draw-line .7s var(--ease-out) .12s backwards;
   }
-  @keyframes draw-line { from { transform: scaleX(0); } }
   .animate .gain-range::after { animation-delay: .55s; }
   .animate .gain-range span::after { animation: mark-point .5s ease-out .1s backwards; }
   .animate .gain-range span:nth-child(2)::after { animation-delay: .45s; }
@@ -207,8 +206,18 @@
   .animate .gain-range span:last-child::after { animation-delay: 1.32s; }
   @keyframes mark-point {
     from { scale: 0; }
-    50% { scale: 1.3; box-shadow: 0 0 0 6px #a2ffde38; }
+    50% { scale: 1.2; box-shadow: 0 0 0 6px #a2ffde38; }
     to { scale: 1; }
+  }
+  /* Pick out each label as the plot reaches it, without counting through
+     fictitious values or putting transient numbers into the reading order. */
+  .animate .gain-range span:not(:first-child), .animate .comparison b:last-child {
+    animation: catch-light var(--arrive) var(--ease-out) 1.32s;
+  }
+  .animate .gain-range span:nth-child(2) { animation-delay: .45s; }
+  .animate .gain-range span:nth-child(3) { animation-delay: .97s; }
+  @keyframes catch-light {
+    40% { text-shadow: 0 0 9px currentColor; color: #fff; }
   }
 }
 

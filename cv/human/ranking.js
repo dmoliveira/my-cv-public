@@ -7,12 +7,12 @@
   const list = demo.querySelector(".new-order");
   const plot = demo.querySelector(".rank-view svg");
   const insight = demo.querySelector(".rank-insight");
-  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
   const jobs = [...demo.querySelectorAll(".query-order li")].map((item, index) => {
     const line = document.createElementNS("http://www.w3.org/2000/svg", "path");
     plot.append(line);
     const row = document.createElement("li");
-    row.innerHTML = `<div><strong></strong><span class="match-skills"></span></div>
+    row.tabIndex = 0;
+    row.innerHTML = `<div><strong></strong><span class="sr-only">Originally number ${index + 1}.</span><span class="match-skills"></span></div>
       <span class="rank-score"><span class="sr-only">Score: </span><b></b></span>`;
     const name = item.textContent;
     row.querySelector("strong").textContent = name;
@@ -30,10 +30,25 @@
     };
   });
 
+  // Trace either end of a curve back to the same job after any reordering.
+  function trace(active) {
+    for (const job of jobs) {
+      for (const part of [job.item, job.line, job.row]) part.classList.toggle("traced", job === active);
+    }
+  }
+  for (const job of jobs) {
+    for (const part of [job.item, job.line, job.row]) {
+      part.addEventListener("pointerenter", () => trace(job));
+      part.addEventListener("pointerleave", () => trace(jobs.find(j => j.row === document.activeElement)));
+    }
+    job.row.addEventListener("focus", () => trace(job));
+    job.row.addEventListener("blur", () => trace(null));
+  }
+
   let frame;
   // Wait for the plot to come into view on a long scroll from the introduction.
-  const entrance = window.IntersectionObserver && new IntersectionObserver(([entry]) => {
-    if (demo.open && entry.intersectionRatio >= .5) move();
+  const entrance = window.IntersectionObserver && new IntersectionObserver(entries => {
+    if (demo.open && entries.at(-1).intersectionRatio >= .5) move();
   }, { threshold: .5 });
 
   function draw(job) {
@@ -56,7 +71,7 @@
     const positions = jobs.map(job => job.position);
     const start = performance.now();
     function step(now) {
-      const t = reducedMotion.matches ? 1 : Math.min(1, Math.max(0, (now - start) / 600));
+      const t = window.cvMotion?.enabled ? Math.min(1, Math.max(0, (now - start) / 600)) : 1;
       const progress = t * t * (3 - 2 * t);
       for (const job of jobs) {
         const previous = positions[job.index];
@@ -101,7 +116,7 @@
     if (changed || opening) {
       list.replaceChildren(...ranked.map(job => job.row));
       plot.append(ranked[0].line);
-      if (opening && entrance && !reducedMotion.matches) {
+      if (opening && entrance && window.cvMotion?.enabled) {
         jobs.forEach(draw);
         entrance.observe(plot);
       } else {
@@ -119,12 +134,16 @@
   demo.querySelector(".rank-fallback").hidden = true;
   demo.querySelector(".rank-body").hidden = false;
   demo.addEventListener("input", rank);
+  window.cvMotion?.addEventListener("change", () => {
+    if (!window.cvMotion.enabled && demo.open) move();
+  });
   demo.addEventListener("toggle", () => {
     if (demo.open) {
       rank();
     } else {
       entrance?.disconnect();
       cancelAnimationFrame(frame);
+      trace(null);
       list.replaceChildren();
       for (const job of jobs) job.position = job.index;
     }

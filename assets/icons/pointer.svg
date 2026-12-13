@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="26" viewBox="0 0 24 26">
+  <defs>
+    <linearGradient id="jade" x2=".4" y2="1">
+      <stop stop-color="#16585a"/>
+      <stop offset=".6" stop-color="#00675d"/>
+      <stop offset="1" stop-color="#062a36"/>
+    </linearGradient>
+    <path id="arrow" d="M3 3 21 14.5 12 16 7.5 23Z"/>
+  </defs>
+  <g stroke-linejoin="round">
+    <use href="#arrow" stroke="#003337" stroke-opacity=".68" stroke-width="4"/>
+    <use href="#arrow" fill="url(#jade)" stroke="#fff" stroke-width="2"/>
+    <path fill="#5ae1ba" d="m5.5 6 13.2 8-7 1Z"/>
+    <path fill="#007666" d="M5.5 6 11.7 15 8 19.8Z"/>
+  </g>
+</svg>

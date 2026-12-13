@@ -21,7 +21,6 @@
   const tour = stage.querySelector(".map-tour");
   const expand = stage.querySelector(".map-expand");
   const dialog = map.querySelector("dialog");
-  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const canDraw = ctx && window.ResizeObserver && typeof createMarketMap === "function";
   const marketMap = canDraw && createMarketMap(globe, markets);
   const colours = ["#96f5d9", "#a9e4ff", "#ffd399", "#efd7b8", "#ffc3a2", "#b1efbe", "#b6cdff", "#ebcaff"];
@@ -38,7 +37,7 @@
   let highlight;
   let visible = false;
   let played = false;
-  let moving = !reduced.matches;
+  let moving = !!window.cvMotion?.enabled;
   let seconds = 0, spin = 0, lastFrame, pointer;
   let drag, draggedLink, frame, flight, timer, remaining;
   let angle = 0, pitch = 0;
@@ -88,10 +87,12 @@
     if (canDraw) item.append(tags);
     const project = { item, pin, label, keywords, skills };
     for (const target of [pin, item]) {
-      for (const event of ["focusin", "focusout", "pointerenter", "pointerleave"]) {
+      // A layout change can fire pointerenter under a stationary mouse. Keep
+      // the pin chosen in the index highlighted until the pointer really moves.
+      for (const event of ["focusin", "focusout", "pointermove", "pointerleave"]) {
         target.addEventListener(event, () => {
           if (stage.hidden || showingMarkets() || drag) return;
-          if (target.matches(":hover, :focus-within")) {
+          if (event === "pointermove" || event === "focusin") {
             stopTour();
             emphasize(project);
           } else if (highlight === project) {
@@ -667,7 +668,7 @@
     });
   }
   motion.addEventListener("click", () => setMotion(!moving));
-  reduced.addEventListener("change", () => setMotion(!reduced.matches));
+  window.cvMotion?.addEventListener("change", () => setMotion(window.cvMotion.enabled));
   tour.addEventListener("click", play);
   explorer.addEventListener("focusin", event => {
     if (event.target !== tour) stopTour();
@@ -772,17 +773,23 @@
     const index = areas.findIndex((_, i) => location.hash === fragment(i));
     if (index !== -1) return ["globe", index];
   }
-  const alignMap = () => map.closest("section").scrollIntoView({ behavior: "instant" });
+  function alignMap(behavior) {
+    // On a phone, fit the market choices and globe in the same view.
+    const compactMarkets = showingMarkets() && matchMedia("(max-width: 980px)").matches;
+    const target = compactMarkets ? map : map.closest("section");
+    target.scrollIntoView({ behavior });
+  }
   const initial = linkedView();
   setMotion(moving);
   showMap(...(initial || ["globe"]));
-  if (initial) window.addEventListener("load", alignMap, { once: true });
+  if (initial) window.addEventListener("load", () => alignMap("instant"), { once: true });
   window.addEventListener("hashchange", () => {
     stopTour();
     const view = linkedView();
     if (view) {
       showMap(...view);
-      alignMap();
+      // Only travel between sections. Keep controls steady on a view change.
+      alignMap(visible ? "instant" : "auto");
     }
   });
   document.querySelector(".map-shortcut").hidden = false;
