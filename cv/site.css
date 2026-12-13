@@ -91,6 +91,21 @@ li::marker { color: var(--accent); }
     width: min(var(--width), 100% - 2 * var(--gutter));
     margin-inline: auto;
   }
+  .atlas {
+    position: relative;
+    --portrait-fade: linear-gradient(105deg, transparent 12%, #0005 62%, #000 88%),
+      linear-gradient(#000 63%, transparent);
+  }
+  .atlas::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    pointer-events: none;
+    background: url("../assets/illustrations/atlas-small.webp") center / 100% 100% no-repeat;
+  }
+  @media (min-width: 761px) and (min-resolution: 1.2dppx), (min-width: 1360px) {
+    .atlas::before { background-image: url("../assets/illustrations/atlas.webp"); }
+  }
 
   .icon {
     width: 1.25em;

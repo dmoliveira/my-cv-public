@@ -54,6 +54,7 @@
         button.setAttribute("aria-pressed", active);
         const scene = document.getElementById(button.getAttribute("aria-controls"));
         scene.setAttribute("display", active ? "inline" : "none");
+        document.getElementById(`${scene.id}-photo`).hidden = !active;
       }
     });
   }

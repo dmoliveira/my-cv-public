@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>DM</title>
+  <rect width="64" height="64" rx="14" fill="#0c353b"/>
+  <path fill="#fffdf7" fill-rule="evenodd" d="M6 17h10a15 15 0 0 1 0 30H6zm6 6v18h4a9 9 0 0 0 0-18z"/>
+  <path fill="#95f3da" d="M33 47V17h6l7 13 7-13h6v30h-6V29l-7 13-7-13v18z"/>
+</svg>

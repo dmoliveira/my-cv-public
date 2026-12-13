@@ -2,7 +2,7 @@
 
 Prototype visuals generated via local Codex image workflow for the GitHub Pages CV.
 
-## Current concepts
+## Early concepts
 
 - `cv-social-card-concept-01.png`
   - Intended use: social / Open Graph preview exploration
@@ -14,8 +14,6 @@ Prototype visuals generated via local Codex image workflow for the GitHub Pages 
   - Current size: 2048x768
   - Notes: good lightweight backdrop candidate for the human CV only; should be integrated carefully so it does not reduce readability
 
-## Recommended next iteration
+## Production artwork
 
-1. Create a production-sized social card at exactly 1200x630 with Diego-specific layout and safe headshot placement.
-2. Generate a second hero background variant with slightly lower visual density on the right edge for easier text/headshot pairing.
-3. A/B test whether the hero concept is best used as a section background, side panel image, or standalone project visual.
+The published header and social card use the jade contour illustrations in `assets/illustrations/` with Diego’s existing portrait. See the [production design sources](../../artifacts/design/README.md) for the card template, exports and icon layout.
