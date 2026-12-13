@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 720 440">
+  <title>Illustrated home with rooftop solar panels and a pool</title>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#71b9be"/><stop offset=".46" stop-color="#ffe2b5"/><stop offset="1" stop-color="#f7b182"/>
+    </linearGradient>
+    <linearGradient id="pool" x2=".3" y2="1">
+      <stop stop-color="#16797f"/><stop offset="1" stop-color="#80e3cf"/>
+    </linearGradient>
+    <linearGradient id="glass" x2=".3" y2="1">
+      <stop stop-color="#193f48"/><stop offset=".47" stop-color="#497078"/>
+      <stop offset="1" stop-color="#f9c483"/>
+    </linearGradient>
+    <linearGradient id="wood" x2=".15" y2="1">
+      <stop stop-color="#995c44"/><stop offset="1" stop-color="#ebaa6f"/>
+    </linearGradient>
+    <pattern id="boards" width="8" height="100" patternUnits="userSpaceOnUse">
+      <path stroke="#693c2f" stroke-width="2" opacity=".35" d="M1 0v100"/>
+    </pattern>
+    <pattern id="panels" width="50" height="32" patternUnits="userSpaceOnUse">
+      <rect width="50" height="32" fill="#184358" stroke="#d2efe9" stroke-width="2"/>
+      <path stroke="#6694a1" stroke-width=".7" d="M12.5 0v32M25 0v32M37.5 0v32M0 8h50M0 16h50M0 24h50"/>
+    </pattern>
+    <g id="gum">
+      <path fill="#654b44" d="m0 254 4-94-33-83 38 70 16-52L6 71l21 13 16-44-8 59-17 56-4 99Z"/>
+      <path fill="currentColor" d="M-46 67Q-82 33-44 25Q-38 4-16 10Q0-16 28 7Q77-8 67 24Q96 20 95 50Q83 66 61 57Q55 85 30 59Q-12 85-22 55Z"/>
+      <path fill="currentColor" d="M-79 104Q-108 75-72 69Q-53 48-35 67Q-4 48 0 81Q22 85 6 104Q-7 115-32 99Q-54 124-79 104ZM29 90Q28 67 52 70Q74 53 98 70Q130 74 117 97Q98 111 79 101Q36 117 29 90Z"/>
+      <path fill="#ffe6a0" opacity=".2" d="M-60 48Q-65 26-45 25Q-40 4-17 10Q4-16 29 7Q75-7 67 24Q35 15 16 34Q1 24-22 38ZM-84 92Q-94 78-73 69Q-57 51-35 67Q-66 69-84 92Z"/>
+    </g>
+    <g id="plant" fill="currentColor">
+      <path d="M0 0Q-2-43-46-55Q-20-45 0 0Q-42-40-70-31Q-42-29 0 0Q-43-10-59 2ZM0 0Q-17-36-8-78Q1-46 0 0Q-2-56 39-69Q11-37 0 0Q34-50 59-40Q22-12 0 0Q43-26 70-8Z"/>
+    </g>
+  </defs>
+  <rect width="720" height="440" fill="url(#sky)"/>
+  <circle cx="159" cy="92" r="45" fill="#fff4c6"/>
+  <path fill="#fff2d6" opacity=".6" d="M0 64h22q16-26 42-11q29-36 67 0l30 11ZM398 84q21-28 46-16q24-20 43 0q35-12 59 16ZM490 40h42q18-17 34-10q37-22 74 10Z"/>
+  <path fill="#84afb0" d="M0 195q106-38 217 0q120-83 278-30q97-47 225-4v187H0Z"/>
+  <path fill="#5f9291" d="M59 219v-56h23v56h6V131h7v-18h2v18h10v88h6v-69h31v69h410v-65h37v65h8V129h26v90h10v-55h22v55Z"/>
+  <use xlink:href="#gum" transform="translate(127 148) scale(.75)" color="#4e8d79"/>
+  <use xlink:href="#gum" transform="translate(606 141) scale(.86)" color="#4a8277"/>
+  <use xlink:href="#gum" transform="translate(696 22) scale(1.4)" color="#236565"/>
+  <use xlink:href="#gum" transform="translate(31 26) scale(1.2)" color="#1a5a59"/>
+  <path fill="#185057" d="M0 236q75-48 130 2h431q67-42 159-11v146H0Z"/>
+  <path fill="#edc299" d="M0 335h720v105H0Z"/>
+  <!-- A timber gable and rendered garden wing. -->
+  <path fill="#b8997c" d="m268 53 274 46 66 94v132l-258 31Z"/>
+  <path fill="#173d42" d="M355 157 612 189v39l-257-26Z"/>
+  <path fill="url(#wood)" d="M123 162 267 53l88 105v184l-232-7Z"/>
+  <path fill="url(#boards)" d="M123 162 267 53l88 105v184l-232-7Z"/>
+  <path fill="#804b3e" opacity=".65" d="m122 162 145-109 88 105v16l-88-94-145 102Z"/>
+  <path fill="#344e53" d="m267 46 278 47 78 101-264-28Z"/>
+  <path fill="#152f39" d="M102 172 267 45l93 109 263 33v11l-268-30-89-104-164 121Z"/>
+  <path fill="none" stroke="#ffe4ae" stroke-width="4" d="M101 170 267 45l93 107"/>
+  <g transform="matrix(.95 .145 .88 1 311 67)">
+    <rect width="200" height="64" fill="url(#panels)" stroke="#f5f5da" stroke-width="2"/>
+    <path fill="#d1f8f5" opacity=".19" d="M0 0h112L79 64H0ZM143 0h34l-31 64h-43Z"/>
+  </g>
+  <path fill="url(#glass)" stroke="#263d40" stroke-width="6" d="m166 167 95-67 55 67v64H166Z"/>
+  <path stroke="#243e42" stroke-width="5" d="M205 140v88m56-128v132m-95-63h150"/>
+  <path fill="#ffe2a0" opacity=".26" d="M168 172h90l-74 56h-16Z"/>
+  <path fill="#f4e4c7" d="m352 196 278 17v116l-278 26Z"/>
+  <path fill="#d8ba97" d="M354 212 628 225v28l-274-6Z"/>
+  <path fill="#e8d0ad" d="M91 219 352 195v160L91 336Z"/>
+  <path fill="url(#glass)" stroke="#24454a" stroke-width="7" d="m113 246 207-8v100l-207-13Zm269-7 220 2v83l-220 15Z"/>
+  <path fill="#ffdfa4" opacity=".5" d="m119 254 53-2-42 70-11-2Zm274-5 107 6-56 74-51 5Z"/>
+  <path fill="#214347" d="M117 305h65v-12h49v38l-114-7Zm344-1 73-6v-10h64v32l-137 11Z"/>
+  <path stroke="#204246" stroke-width="6" d="M177 242v88m69-91v96m204-95v94m75-91v85"/>
+  <path fill="#fad8a4" d="m78 213 273-23 293 18v14l-293-12-273 20Z"/>
+  <path fill="#fff1ce" d="M78 213 351 190v20L78 230Z"/>
+  <path fill="#765b46" d="M78 230 351 210l293 12-28 7-270-5-234 14Z"/>
+  <path fill="#a26143" d="M76 338 352 355l307-30v10l-307 33-276-22Z"/>
+  <path fill="#744b3d" d="M355 357v-72h14v70Z"/>
+  <path stroke="#e3a974" stroke-width="3" d="M0 359 352 384l368-41M128 350l-60 90m138-85-41 85m129-77-8 77m149-85 34 85m87-96 74 96"/>
+  <path fill="url(#pool)" stroke="#fff4c5" stroke-width="10" d="m119 454 128-68 326-25 134 84Z"/>
+  <path stroke="#bdfde8" stroke-width="3" opacity=".62" d="m292 412 68-6m6-12 121-10m-57 35 79-8m-270 25 68-7m236-37 44-2m-39 40 95-8M237 409l35-5"/>
+  <use xlink:href="#plant" x="76" y="340" color="#548354"/>
+  <use xlink:href="#plant" x="635" y="335" color="#628851"/>
+  <use xlink:href="#plant" transform="translate(7 370) scale(2)" color="#164f49"/>
+  <use xlink:href="#plant" transform="translate(689 369) scale(-1.5 1.6)" color="#134b48"/>
+  <use xlink:href="#plant" transform="translate(58 445) scale(1.8)" color="#0c3c3d"/>
+  <use xlink:href="#plant" transform="translate(712 455) scale(-1.9 1.5)" color="#123b40"/>
+</svg>

@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 720 440">
+  <title>Illustrated living room with a fireplace and timber floorboards</title>
+  <defs>
+    <linearGradient id="wall" x2=".8" y2=".4">
+      <stop stop-color="#fff2d5"/><stop offset="1" stop-color="#dec2a1"/>
+    </linearGradient>
+    <linearGradient id="floor" x2="0" y2="1">
+      <stop stop-color="#b9774e"/><stop offset="1" stop-color="#f4be83"/>
+    </linearGradient>
+    <linearGradient id="window" x2="0" y2="1">
+      <stop stop-color="#9ed8dd"/><stop offset="1" stop-color="#fff3bf"/>
+    </linearGradient>
+    <linearGradient id="sofa" x2="0" y2="1">
+      <stop stop-color="#579795"/><stop offset="1" stop-color="#246765"/>
+    </linearGradient>
+    <linearGradient id="fire" x2="0" y2="1">
+      <stop stop-color="#da4e27"/><stop offset="1" stop-color="#ffda72"/>
+    </linearGradient>
+    <pattern id="timber" width="11" height="260" patternUnits="userSpaceOnUse">
+      <path stroke="#995832" stroke-width="3" d="M1 0v260"/>
+    </pattern>
+    <g id="books">
+      <path fill="#ffe7bd" d="M0-22h7v22H0Z"/>
+      <path fill="#cf6949" d="M7-28h6V0H7Z"/>
+      <path fill="#235c59" d="M14-27h9V0h-9ZM24-25l7-2 7 25-7 2Z"/>
+    </g>
+    <path id="leaf" d="M0 0q32-45 82-11Q35 17 0 0Z"/>
+  </defs>
+  <path fill="url(#wall)" d="M0 0h720v440H0Z"/>
+  <path fill="#fff1d7" d="M0 0h720l-95 38H177Z"/>
+  <path fill="#cdad8d" d="M620 37 720 0v440l-100-127Z"/>
+  <path fill="url(#floor)" d="M0 342 175 302h448l97 50v88H0Z"/>
+  <g stroke="#915937" stroke-width="2" opacity=".77">
+    <path d="M185 302 0 384m221-82L6 440m262-138L97 440m214-138L213 440m138-138-15 138m55-138 61 138m-17-138 130 138m-84-138 214 138M520 302l200 89m-141-89 141 53"/>
+    <path d="M78 325h570m-648 29h720M0 397h720"/>
+  </g>
+  <path fill="#fff3b5" opacity=".52" d="m50 331 150-28 401 89-388 44Z"/>
+  <path fill="url(#window)" d="M0 0 176 43v258L0 345Z"/>
+  <path fill="#79a578" d="M0 135q36-55 72 9 22-48 64-7 25-25 40 3v161L0 345Z"/>
+  <path fill="#438576" d="M0 160q42-23 68 32 47-49 68 4 19-37 40-18v123L0 345Z"/>
+  <path fill="#1b5a57" d="M0 242q64-42 99 15 18-51 78-20v64L0 345Z"/>
+  <path fill="none" stroke="#28585b" stroke-width="9" d="M0 4 176 43v258L0 345M49 17v314m74-300v283M0 96l176 19"/>
+  <path fill="#f9e3c3" d="M149 32 193 42v266l-51 11q40-144 7-287Z"/>
+  <path fill="#d3b294" d="M166 40q22 132-6 275l16-3Z"/>
+  <path fill="#fcf1d9" d="M191 290h420v12H191Z"/>
+  <rect fill="#a76d43" x="538" y="38" width="83" height="264"/>
+  <rect fill="url(#timber)" x="538" y="38" width="83" height="264"/>
+  <path fill="#f7ce98" d="M537 113h84v6h-84Zm0 67h84v7h-84Zm0 63h84v7h-84Z"/>
+  <use xlink:href="#books" x="556" y="112"/>
+  <use xlink:href="#books" x="570" y="243"/>
+  <path fill="#e5ede1" d="M560 180q-20-17 6-29v-10h13v10q20 14 6 29Z"/>
+  <path fill="#c37d51" d="M323 39h217v268H323Z"/>
+  <path fill="#e8a87a" d="M342 39h198v268H342Z"/>
+  <path fill="#ffe4ad" d="M342 39h198v25H342Z" opacity=".4"/>
+  <rect x="390" y="63" width="98" height="92" fill="#faebcd" stroke="#734331" stroke-width="5"/>
+  <circle cx="459" cy="92" r="15" fill="#ef955b"/>
+  <path fill="#3c827c" d="m397 128 30-33 24 28 31-19v43h-85Z"/>
+  <path fill="#1e5155" d="m397 115 28 7 24 18 33-11v18h-85Z"/>
+  <path fill="#674537" d="M308 173h245v13H308Z"/>
+  <path fill="#9b4e35" d="M322 186h217v8H322Z"/>
+  <rect x="364" y="207" width="150" height="93" fill="#19373a" rx="2"/>
+  <path fill="#482d28" d="M373 217h132v73H373Z"/>
+  <path fill="url(#fire)" d="M392 284q-6-11 8-31l17 16q8-14 3-41 19 11 19 30l12-14 5 18 13-23q22 26 10 45Z"/>
+  <path stroke="#e89244" stroke-width="7" stroke-linecap="round" d="m406 288 65-7m-22 9-17-9"/>
+  <path fill="#ffeacb" d="M302 297h255l18 13H290Z"/>
+  <path fill="#ad644a" d="M290 309h285v9H290Z"/>
+  <path stroke="#745544" stroke-width="3" d="M265 0v110"/>
+  <path fill="#edb46f" d="M203 116q10-50 62-50 43 0 61 50Z"/>
+  <ellipse fill="#fff0ae" cx="265" cy="116" rx="62" ry="9"/>
+  <!-- Sofa and coffee table -->
+  <ellipse fill="#a7603b" opacity=".45" cx="191" cy="383" rx="220" ry="23"/>
+  <path stroke="#3b3732" stroke-width="11" d="M32 330v64m246-69v51"/>
+  <path fill="url(#sofa)" d="M-10 233q8-25 42-20l222 23q36 0 37 40l-22 56-279 1Z"/>
+  <path fill="#21605c" d="M-10 324h287v41L0 386Z"/>
+  <path fill="#78aba4" d="M2 311 225 287l52 36L0 351Z"/>
+  <path fill="#306c6c" d="M-10 282q-5-17 12-15l75 17q23 4 19 28l-2 65-104 13Z"/>
+  <path fill="#f4c17e" d="m93 233 79 6-17 60-66-8Z"/>
+  <path fill="#c56742" d="m150 256 47-15 15 47-48 12Z"/>
+  <path fill="#2a605f" d="m222 286 49-9q21-6 33 13l12 63-40 9Z"/>
+  <g stroke="#643f31" stroke-width="7"><path d="M326 346v48m78-51 6 39m-47-36v25"/></g>
+  <ellipse fill="#9d5a3a" cx="364" cy="344" rx="70" ry="15"/>
+  <ellipse fill="#ffd492" cx="364" cy="338" rx="70" ry="15"/>
+  <path fill="#1d6663" d="M339 340q-19-19 3-34v-9h14v10q21 16 0 33Z"/>
+  <path fill="#bf6d47" d="M603 326h85l-14 73h-60Z"/>
+  <path fill="#8e483b" d="M647 326h41l-14 73h-29Z"/>
+  <path fill="none" stroke="#10483f" stroke-width="5" d="m644 330-3-154m7 150 39-101m-42 104-50-114"/>
+  <g fill="#225d50">
+    <use xlink:href="#leaf" transform="translate(640 184) rotate(-125)"/>
+    <use xlink:href="#leaf" transform="translate(639 220) rotate(-44)"/>
+    <use xlink:href="#leaf" transform="translate(608 248) rotate(-143)"/>
+    <use xlink:href="#leaf" transform="translate(670 260) rotate(-20)"/>
+    <use xlink:href="#leaf" transform="translate(639 297) rotate(205)"/>
+  </g>
+  <g fill="#488268">
+    <use xlink:href="#leaf" transform="translate(638 213) rotate(220)"/>
+    <use xlink:href="#leaf" transform="translate(644 256) rotate(-37)"/>
+    <use xlink:href="#leaf" transform="translate(652 308) rotate(-12)"/>
+  </g>
+</svg>

@@ -20,6 +20,9 @@
   color: var(--muted);
   font-size: .98rem;
   font-weight: 650;
+  line-height: 1.25;
+  text-wrap: balance;
+  padding: 6px 10px;
 }
 .project-tabs button + button { border-left: 1px solid var(--line); }
 .project-tabs button:hover { color: var(--accent); background: var(--tint); }
@@ -29,7 +32,7 @@
   box-shadow: inset 0 -3px currentColor;
 }
 .project-tabs button:focus-visible { outline-offset: -5px; }
-.project-tabs .icon { width: 21px; height: 21px; }
+.project-tabs .icon { width: 20px; height: 20px; }
 
 /* Stacking keeps all four fragment targets in the same place. Print and
    no-script readers see the full sequence in normal reading order. */
@@ -59,7 +62,7 @@
     radial-gradient(ellipse at center, #15565a, transparent 74%), #092f36;
 }
 .project-art > svg {
-  width: min(100%, 520px);
+  width: 100%;
   fill: none;
   stroke-linejoin: round;
   stroke-linecap: round;
@@ -68,15 +71,44 @@
   text-anchor: middle;
 }
 .project-art text { fill: #fff; }
-.project-art .small { font-size: 16px; fill: #a3efda; }
+.project-art .small { font-size: 17px; fill: #a3efda; }
 .project-art .tracks { stroke: #70c5b9; stroke-width: 1.75; }
 .project-art .nodes { fill: #104449; stroke: #7ac6b9; stroke-width: 1.5; }
 .project-art .line-art { stroke: #a2ffde; stroke-width: 2.25; }
 .project-art .light { fill: #a2ffde; filter: drop-shadow(0 0 10px #6affca40); }
 .project-art .ink { fill: #0a3c41; }
 .project-art .tree { stroke: #0a3c41; stroke-width: 2; }
-.orbit-art { stroke: #91f8dc; stroke-width: 1.5; opacity: .56; }
-.project-art .pulse { opacity: 0; }
+.project-art .stream { font-size: 19px; font-weight: 500; }
+.project-art .pulse, .project-art .scan { opacity: 0; }
+.project-art .target, .project-art .leader {
+  stroke: #c7ffec;
+  stroke-width: 3;
+  filter: drop-shadow(0 1px 2px #002d2f);
+}
+.project-art .target { fill: #81ffdb1c; }
+.project-art button.replay { background: #092f36; }
+.scene-switch {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  display: flex;
+  border-radius: 24px;
+  padding: 3px;
+  background: #092f36;
+}
+.scene-switch button {
+  min-height: 34px;
+  padding: 3px 13px;
+  border: 0;
+  border-radius: 20px;
+  background: transparent;
+  color: #fff;
+  font-size: .84rem;
+  font-weight: 650;
+}
+.scene-switch button[aria-pressed="true"] { background: #a2ffde; color: var(--deep); }
+.scene-switch button:hover { text-decoration: underline; }
+.scene-switch button:focus-visible { outline-color: #fff; outline-offset: 0; box-shadow: none; }
 
 @media (prefers-reduced-motion: no-preference) {
   .current .project-art.animate .pulse {
@@ -90,43 +122,56 @@
     transform-origin: center;
     animation: connect-node .5s ease-out var(--delay) backwards;
   }
-  .current .project-art.animate .orbit-art {
-    transform-origin: 220px 123px;
-    animation: orbit-turn 1.9s ease-in-out;
+  .current .project-art.animate .stream {
+    transform-box: fill-box;
+    animation: stream-line .48s steps(24) 1.28s backwards;
   }
-  .current .project-art.animate .answer path {
-    stroke-dasharray: 100;
-    animation: stream-line .32s ease-out 1.38s backwards;
-  }
-  .current .project-art.animate .answer path:nth-child(2) { animation-delay: 1.54s; }
-  .current .project-art.animate .answer path:nth-child(3) { animation-delay: 1.7s; }
+  .current .project-art.animate .stream + .stream { animation-delay: 1.76s; }
+  .current .project-art.animate .scan { animation: scan-photo 1.6s linear; }
+  /* SVG groups can run animations while hidden. Start the scan on selection. */
+  .current .project-art.animate [display="none"] * { animation: none; }
   @keyframes connect-node {
-    from { opacity: .25; transform: scale(.92); }
+    from { opacity: 0; transform: scale(.92); }
     70% { opacity: 1; transform: scale(1.04); }
   }
-  @keyframes orbit-turn { from { transform: rotate(-120deg); } }
-  @keyframes stream-line { from { stroke-dashoffset: 100; } }
+  @keyframes scan-photo {
+    from { transform: translateY(-54px); }
+    10%, 90% { opacity: 1; }
+    to { transform: translateY(310px); }
+  }
+  @keyframes stream-line {
+    from { clip-path: inset(0 100% 0 0); }
+    to { clip-path: inset(0); }
+  }
 }
 
+@media (max-width: 1100px) {
+  .project-tabs button { font-size: .9rem; gap: 7px; padding-inline: 7px; }
+}
 @media (max-width: 920px) {
-  .project-tabs button { font-size: .9rem; gap: 7px; }
   .project-copy { font-size: .94rem; }
 }
 @media (max-width: 800px) {
   .system-card { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
   .project-art { grid-row: 1; }
-  .project-art > svg { width: min(100%, 410px); }
+  .project-art > svg { width: min(100%, 500px); }
   .project-copy { align-self: start; }
 }
 @media (max-width: 650px) {
   .project-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .project-tabs button { min-height: 46px; font-size: clamp(.8rem, 3.6vw, .925rem); }
+  .project-tabs button { min-height: 52px; font-size: clamp(.8rem, 3.6vw, .925rem); }
   .project-tabs button:nth-child(3) { border-left: 0; }
   .project-tabs button:nth-child(n+3) { border-top: 1px solid var(--line); }
   .project-tabs .icon { width: 18px; height: 18px; }
-  .system-card { scroll-margin-top: 94px; }
+  .system-card { scroll-margin-top: 106px; }
   .project-copy { padding: 21px 19px; }
 }
-@media (max-width: 540px) and (prefers-reduced-motion: no-preference) {
-  .project-art { padding-top: max(6px, 58px - 10vw); }
+@media (max-width: 550px) {
+  .project-art { padding-top: max(0px, 50px - 8vw); }
+  .project-art button.replay { top: 6px; right: 6px; width: 36px; height: 36px; }
+  .scene-switch { top: 6px; left: 6px; padding: 2px; }
+  .scene-switch button { min-height: 32px; padding-inline: 10px; font-size: .79rem; }
+}
+@media (max-width: 470px) {
+  .project-tabs .icon { display: none; }
 }
