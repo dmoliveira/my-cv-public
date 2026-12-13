@@ -115,7 +115,7 @@
       `${viewed.name}: ${100 - percent}% × ${viewed.base} (search) + ${percent}% × 100 (activity) = ${viewed.score.toFixed(1)}.`;
   }
 
-  demo.querySelector("summary span").textContent = "Try personalised job ranking";
+  demo.querySelector("summary span").textContent = "Try Personalised AI Search";
   demo.querySelector(".rank-fallback").hidden = true;
   demo.querySelector(".rank-body").hidden = false;
   demo.addEventListener("input", rank);

@@ -11,10 +11,13 @@ The concise CV highlights team size, time to production, the JobsDB interaction 
 | Domain | Headline | Qualifier | Status |
 |---|---|---|---|
 | Leadership | Up to 18 people | Total data scientists and ML engineers across three teams | Confirmed by Diego on 2026-08-05 |
-| LLM search | One month | Initial natural-language property search deployment on AWS; later fine-tuning and SageMaker experiments are separate | Deployment confirmed on 2026-08-05; additional context from Diego’s working notes |
-| Personalised job search | 14% lift | Overall user interaction in one JobsDB Hong Kong A/B test of personalised job search | Diego’s working notes and clarification on 2026-12-12 |
+| Natural Language Search | One month | First deployment on AWS of REA’s first natural language property search in 25+ years; subsequent fine-tuning trials are separate | Deployment confirmed on 2026-08-05; REA milestone supplied by Diego on 2026-12-13 |
+| Personalised AI Search | 14% lift | Overall user interaction in one A/B test of JobsDB Hong Kong’s first Personalised AI Search. The first applies to JobsDB in that market. | Diego’s notes and clarifications on 2026-12-12 and 2026-12-13 |
 | Experimentation | Estimated 150–200 A/B tests | Across search, ranking and recommendations over seven years at SEEK (2017–2024) | Updated estimate from Diego on 2026-12-12 |
 | Agentic AI | First real-time conversational AI for realestate.com.au | Production agent framework and runtime with tool access, guardrails and request/response contracts; memory design, evaluation and vendor comparison | Confirmed by Diego on 2026-08-05 |
+| AI Assistant release | Available to millions of consumers | Rollout audience, not a count of active users or conversations. “Record time” describes the team’s launch, not the one-month search deployment. | Diego’s description on 2026-12-13; REA confirms platform availability below |
+| Real-time Computer Vision | 45+ property features | Multimodal transformer using photos and listing descriptions; examples include solar panels, pools, fireplaces and floorboards | Diego’s working notes and Vision LLM terminology supplied on 2026-12-13 |
+| SEEK leadership | AI Lead for Recommendations | Functional responsibility as AI / Data Scientist Manager. Teams in Australia, Asia and South America are distinct from the nine recommendation markets. | Scope supplied by Diego on 2026-12-13 |
 | Recommenders | 9 markets | Seven Asian markets (MY, SG, PH, TH, ID, HK and VN), Australia and New Zealand during Diego’s time at SEEK; gains remain separately qualified | Confirmed by Diego on 2026-08-04 |
 
 Diego confirmed the following self-reported contribution wording on 2026-08-05: Designed and implemented the end-to-end GenAI property-search solution, including evaluation and structured outputs; led its cloud-scale deployment in one month, helping change a search approach established over 25+ years. Designed and implemented the AI agent framework and production agentic runtime for realestate.com.au’s first production, real-time conversational AI—including tool access, guardrails and request/response contracts—and led the design, evaluation and vendor comparison for memory. Led the definition and rollout of AI governance controls across rate limiting, evaluation, monitoring and guardrails; partnered with Security to ensure the penetration test was completed and the solution passed its security checks.
@@ -35,7 +38,7 @@ Diego also reported experience with personalised agents, cloud GPUs, fine-tuning
 
 | Claim | Published wording | Qualification |
 |---|---|---|
-| JobsDB personalised job search | 14% lift in overall user interaction | Controlled online experiment in Hong Kong; the chart indexes the original search to 100 and personalised search to 114, not raw counts or percentage points |
+| JobsDB Personalised AI Search | 14% lift in overall user interaction | Controlled online experiment in Hong Kong; the chart indexes the original search to 100 and personalised search to 114, not raw counts or percentage points |
 | Multi-market recommendations | 5–10× gains in a primary recommendation metric; 12× peak in one market | Separate market-specific controlled experiments. The chart shows multiples of baseline (1×), not a result for every market or a confidence interval |
 | Catho recommendations | More than 115% uplift in a primary user engagement metric | Real-time candidate and hirer experience; self-reported |
 | Experimentation scale | Estimated 150–200 A/B tests | Total over Diego’s time at SEEK, not the sample size or number of trials for the JobsDB result |
@@ -43,8 +46,10 @@ Diego also reported experience with personalised agents, cloud GPUs, fine-tuning
 
 ## Public technical work
 
-- [AI Observatory](https://github.com/dmoliveira/coding-agent-observability) and its [dashboard documentation](https://github.com/dmoliveira/coding-agent-observability/blob/main/docs/agent-observability.md): self-hosted Langfuse, OpenTelemetry, traces, latency percentiles, token counts and reported costs.
-- [LLM Server](https://github.com/dmoliveira/llm-server): local MLX-LM serving on Apple Silicon. The [catalogue](https://github.com/dmoliveira/llm-server/blob/main/src/llm_server/catalog.py) lists 4-bit models. The [capacity estimator](https://github.com/dmoliveira/llm-server/blob/main/src/llm_server/capacity.py) and [multi-service planner](https://github.com/dmoliveira/llm-server/blob/main/src/llm_server/admission.py) account for weights and KV caches.
+- [AI Agent Observability](https://github.com/dmoliveira/coding-agent-observability) and its [dashboard documentation](https://github.com/dmoliveira/coding-agent-observability/blob/main/docs/agent-observability.md): self-hosted Langfuse, OpenTelemetry, traces, latency percentiles, token counts and reported costs.
+- [Local LLM Inference on Apple Silicon](https://github.com/dmoliveira/llm-server): MLX-LM serving. The [catalogue](https://github.com/dmoliveira/llm-server/blob/main/src/llm_server/catalog.py) lists 4-bit models. The [capacity estimator](https://github.com/dmoliveira/llm-server/blob/main/src/llm_server/capacity.py) and [multi-service planner](https://github.com/dmoliveira/llm-server/blob/main/src/llm_server/admission.py) account for weights and KV caches.
+- [PyTorch Neural Recommender](https://github.com/dmoliveira/learn-python-quick/blob/main/src/learn_python_quick/deep_learning.py#L86) and [CPU example](https://github.com/dmoliveira/learn-python-quick/blob/main/chapters/10_recommenders/neural_example.py): Diego trained user and item embeddings from scratch with Adam and ranked unseen items by dot product. This is model training in PyTorch. The public code and PRs reviewed do not establish a fine-tuning contribution to PyTorch itself.
+- [Learning to Rank in Julia](https://github.com/dmoliveira/MLRanking.jl): Diego’s [training](https://github.com/dmoliveira/MLRanking.jl/blob/master/src/Training.jl) and [prediction](https://github.com/dmoliveira/MLRanking.jl/blob/master/src/Predict.jl) interfaces call RankLib for LambdaMART and RankNet. The ranking algorithms belong to RankLib.
 - [ailoop](https://github.com/dmoliveira/ailoop): [released Python CLI](https://github.com/dmoliveira/ailoop/releases/tag/v0.2.8) with durable task state, pause/resume controls and replayable history for coding agents.
 - [FS-NER](https://github.com/dmoliveira/FSNER): Java implementation of the named entity recognition research published in the WWW ’13 Companion.
 - [Travel date planner](https://github.com/dmoliveira/adk-travel-agent): independent Google ADK demo with optional MCP tools.
@@ -78,9 +83,9 @@ Checked the author (`dmoliveira`), merge status and files changed on 2026-12-12.
 
 ## Related public coverage
 
-[Diego’s December 2025 launch post](https://www.linkedin.com/posts/dmztheone_rea-group-unveils-openai-powered-realassist-activity-7401930489135075328-ECX4) describes his design and engineering leadership for realAssist and his work on the original natural-language search solution. It credits the wider teams that delivered and scaled both products.
+[Diego’s December 2025 launch post](https://www.linkedin.com/posts/dmztheone_rea-group-unveils-openai-powered-realassist-activity-7401930489135075328-ECX4) describes his design and engineering leadership for the AI Assistant and his work on the original natural-language search solution. It credits the wider teams that delivered and scaled both products.
 
-[Mediaweek’s launch coverage](https://www.mediaweek.com.au/rea-group-unveils-openai-powered-realassist/) names OpenAI-powered realAssist and distinguishes the search pilot from its subsequent rollout. [REA’s product announcement](https://www.rea-group.com/about-us/news-and-insights/media-releases/ai-assistant-supporting-the-australian-property-journey-as-realestate-com-au-launches-nextgen-now-showcase/) and [AI Search guide](https://help.realestate.com.au/hc/en-us/articles/55860282166937-How-AI-Search-works-on-realestate-com-au) describe the search feature. The example questions in the CV are illustrative, not customer logs.
+[Mediaweek’s launch coverage](https://www.mediaweek.com.au/rea-group-unveils-openai-powered-realassist/) describes the OpenAI-powered assistant and distinguishes the search pilot from its subsequent rollout. [REA’s August 2026 announcement](https://www.rea-group.com/about-us/news-and-insights/media-releases/ai-assistant-supporting-the-australian-property-journey-as-realestate-com-au-launches-nextgen-now-showcase/) reports full rollout of the member-exclusive AI Assistant on iOS, Android and web. The [AI Search guide](https://help.realestate.com.au/hc/en-us/articles/55860282166937-How-AI-Search-works-on-realestate-com-au) describes the search feature.
 
 ## Technical talks
 
@@ -164,6 +169,6 @@ The charts animate the published comparisons as they enter the viewport. Animati
 
 The [ranking demo](https://dmoliveira.github.io/my-cv-public/cv/human/#reranking) uses four fictional jobs and a weighted average of sample search scores and skill overlap. It illustrates the principle of reranking after retrieval. It does not reproduce the JobsDB scoring function or provide the data for the measured 14% lift.
 
-The four production project diagrams illustrate the inputs and outputs described above. The house drawing and query are examples. Node counts, ordering, animation speed and line lengths do not report production volumes, response timings or model outputs. The SEEK Asia homepage illustration refers to the JuliaCon example, separate from the JobsDB search experiment.
+The four walkthroughs use an illustrative reply, query, map, property drawings and job titles. The annotations show examples of feature classes, not model-generated bounding boxes. Node counts, ordering, animation speed and line lengths do not report production volumes, response timings or model outputs. The SEEK Asia homepage illustration refers to the JuliaCon example, separate from the JobsDB search experiment.
 
 The CV uses semantic HTML, CSS, official tracked REA/SEEK/Catho/Appus marks and neutral lettermark fallbacks for brands without reliable assets. Decorative marks are hidden in print so company names and dates remain selectable and ATS-safe. Generated corporate logos are intentionally excluded because they could misrepresent real brands. The career history has dates but no comparable time-series measure, so a trend chart would imply unsupported precision.

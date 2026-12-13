@@ -44,6 +44,21 @@
 
   show(Math.max(0, linked()));
   list.hidden = false;
+
+  const scenes = document.querySelector(".scene-switch");
+  const choices = scenes.querySelectorAll("button");
+  for (const choice of choices) {
+    choice.addEventListener("click", () => {
+      for (const button of choices) {
+        const active = button === choice;
+        button.setAttribute("aria-pressed", active);
+        const scene = document.getElementById(button.getAttribute("aria-controls"));
+        scene.setAttribute("display", active ? "inline" : "none");
+      }
+    });
+  }
+  scenes.hidden = false;
+
   window.addEventListener("hashchange", () => {
     const index = linked();
     if (index === -1) return;
