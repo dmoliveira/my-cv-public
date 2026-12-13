@@ -259,8 +259,18 @@
               GitHub<span class="sr-only"> (opens in a new tab)</span>
             </a>
             <a class="map-shortcut" href="#capabilities" hidden>
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 22 7.5v9L12 22 2 16.5v-9ZM2 7.5l10 5.6 10-5.6M12 13.1V22M7 4.8l10 5.5"/></svg>
+              <svg class="skill-orb" viewBox="0 0 36 36" aria-hidden="true">
+                <circle cx="18" cy="18" r="13" fill="#0b4248"/>
+                <g fill="none" stroke="#7de6ce" transform="rotate(-32 18 18)">
+                  <ellipse cx="18" cy="18" rx="7" ry="13"/>
+                  <ellipse cx="18" cy="18" rx="13" ry="6"/>
+                  <path d="M5 18h26M18 5v26"/>
+                  <ellipse cx="18" cy="18" rx="18" ry="4" stroke="#00937a"/>
+                </g>
+                <circle cx="31.5" cy="7.5" r="2.6" fill="#007666" stroke="white"/>
+              </svg>
               Explore skills in 3D
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-6-6 6 6 6-6"/></svg>
             </a>
           </div>
         </div>
@@ -939,100 +949,204 @@
           <a class="skills-link" href="https://dmoliveira.github.io/my-cv-public/cv/human/#capabilities">Explore skills in 3D</a>
         </div>
 
-        <div class="skill-map print-secondary" hidden>
-          <p class="map-intro">Explore 12 projects across six skill areas. Choose a skill, then open a numbered project.</p>
-          <div class="explorer">
-            <div class="map-stage">
+        <div class="skill-map print-secondary">
+          <div class="map-toolbar" hidden>
+            <p class="map-intro"><span></span> <span class="map-hint">Open a numbered project to see the work.</span></p>
+            <div class="map-modes" role="group" aria-label="Browse projects">
+              <button type="button" aria-controls="skill-explorer" data-view="globe">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4.5" ry="9"/><path d="M3 12h18"/></svg>
+                3D map
+              </button>
+              <button type="button" aria-controls="skill-explorer" data-view="index">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h2m4 0h12M3 12h2m4 0h12M3 19h2m4 0h12"/></svg>
+                Project index
+              </button>
+            </div>
+          </div>
+          <div class="explorer" id="skill-explorer">
+            <div class="map-stage" hidden>
               <div class="globe">
                 <canvas aria-hidden="true"></canvas>
                 <div class="map-areas" role="group" aria-label="Explore projects by skill">
-                  <button type="button" data-area="agents" data-title="AI agents &amp; orchestration">AI agents</button>
-                  <button type="button" data-area="search" data-title="Search &amp; retrieval">Search</button>
-                  <button type="button" data-area="ranking" data-title="Ranking &amp; recommendations">Ranking</button>
-                  <button type="button" data-area="evaluation" data-title="Evaluation &amp; safety">Evaluation</button>
-                  <button type="button" data-area="inference" data-title="LLM inference">Inference</button>
-                  <button type="button" data-area="mlops" data-title="ML platforms &amp; operations">MLOps</button>
+                  <button type="button" data-area="agents" data-title="AI agents &amp; orchestration">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3q1 8 9 9-8 1-9 9-1-8-8-9 7-1 8-9Zm9-1v6m-3-3h6m-3 12v4m-2-2h4"/></svg>
+                    AI agents
+                  </button>
+                  <button type="button" data-area="search" data-title="Search &amp; retrieval">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6"/></svg>
+                    Search
+                  </button>
+                  <button type="button" data-area="ranking" data-title="Ranking &amp; recommendations">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h12M3 12h8M3 19h4M18 9v11m-4-4 4 4 4-4"/></svg>
+                    Ranking
+                  </button>
+                  <button type="button" data-area="leadership" data-title="Engineering leadership">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="8" r="4"/><path d="M2 21a8 8 0 0 1 16 0M16 4a4 4 0 0 1 0 8m2 2q4 2 4 7"/></svg>
+                    Leadership
+                  </button>
+                  <button type="button" data-area="research" data-title="Applied research">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8m-6 0v7l-6 9q-1 2 2 2h12q3 0 2-2l-6-9V3M8 14h8"/></svg>
+                    Research
+                  </button>
+                  <button type="button" data-area="evaluation" data-title="Evaluation &amp; safety">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v6q0 6 9 10 9-4 9-10V6ZM8 12l3 3 5-6"/></svg>
+                    Evaluation
+                  </button>
+                  <button type="button" data-area="mlops" data-title="ML platforms &amp; operations">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 7 10-5 10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>
+                    MLOps
+                  </button>
+                  <button type="button" data-area="inference" data-title="LLM inference">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3M9 9h6v6H9Z"/></svg>
+                    Inference
+                  </button>
                 </div>
               </div>
               <div class="map-controls">
-                <span>Drag to rotate</span>
-                <button type="button" aria-label="Rotate map left" title="Rotate left" data-turn="-1">
-                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m11 6-6 6 6 6m-6-6h14"/></svg>
+                <button type="button" class="map-tour" aria-pressed="false">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10" pathLength="1"/>
+                    <path d="m10 8 6 4-6 4Z" fill="currentColor"/>
+                    <path d="M10 9v6m4-6v6"/>
+                  </svg>
+                  <span>Play tour</span>
                 </button>
-                <button type="button" aria-label="Reset map rotation" title="Reset rotation" data-turn="0">
+                <span class="drag-hint">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h20m-5-5 5 5-5 5M7 7l-5 5 5 5"/></svg>
+                  Drag to rotate
+                </span>
+                <button type="button" aria-label="Previous skill" title="Previous skill" data-turn="-1">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
+                </button>
+                <button type="button" aria-label="Reset skills map" title="Reset skills map" data-turn="0">
                   <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M4 10a8.3 8.3 0 1 1 .4 5"/></svg>
                 </button>
-                <button type="button" aria-label="Rotate map right" title="Rotate right" data-turn="1">
-                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m13 6 6 6-6 6m6-6H5"/></svg>
+                <button type="button" aria-label="Next skill" title="Next skill" data-turn="1">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+                </button>
+                <button type="button" class="map-expand" aria-label="Expand skills map" title="Expand skills map" aria-haspopup="dialog" hidden>
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/>
+                    <path d="m5 5 14 14M5 19 19 5"/>
+                  </svg>
                 </button>
               </div>
             </div>
-            <div class="map-detail" id="skill-detail" aria-live="polite" aria-atomic="true">
-              <h3></h3>
-              <ol>
+            <details class="map-detail" id="skill-detail">
+              <summary>Browse projects and research</summary>
+              <div class="map-skill" hidden>
+                <p class="metric-line"></p>
+                <h3 aria-live="polite"></h3>
+              </div>
+              <div class="map-find" hidden>
+                <label>
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+                  <span class="sr-only">Search projects, skills or tools</span>
+                  <input type="search" placeholder="Search projects, skills or tools" aria-controls="map-projects" />
+                </label>
+                <span role="status"></span>
+              </div>
+              <ol id="map-projects">
                 <li data-areas="agents inference">
+                  <small>REA Group</small>
                   <a href="#personalised-agents">AI Assistant</a>
-                  <p>Built the agent runtime that explains home valuations to owners.</p>
+                  <p>Built the runtime behind a home valuation assistant available to millions.</p>
                   <span>OpenAI · Tool calling · Prompt caching</span>
                 </li>
-                <li data-areas="search" data-label="JobsDB">
+                <li data-areas="search" data-label="JobsDB search">
+                  <small>JobsDB · Hong Kong</small>
                   <a href="#reranking">Personalised AI Search</a>
-                  <p>Reranked JobsDB Hong Kong results using each candidate’s activity.</p>
+                  <p>Reranked jobs using recent activity. Overall interaction rose 14% in an A/B test.</p>
                   <span>Solr · Query expansion · Reranking</span>
                 </li>
                 <li data-areas="ranking" data-label="SEEK Asia">
+                  <small>SEEK Asia · JuliaCon</small>
                   <a href="#seek-asia">SEEK Asia homepage</a>
-                  <p>Combined retrieval and learning to rank for live job recommendations.</p>
+                  <p>Built a real-time ranker. The JuliaCon example processed 100,000+ features in 250 ms.</p>
                   <span>Julia · XGBoost · Genie · AWS</span>
                 </li>
+                <li data-areas="leadership" data-label="REA teams">
+                  <small>REA Group</small>
+                  <a href="#rea">Three AI teams</a>
+                  <p>Led up to 18 people, set roadmaps and coached engineers through pair programming.</p>
+                  <span>Team design · Mentoring · AI strategy</span>
+                </li>
+                <li data-areas="research" data-label="Fairness">
+                  <small>ACM RecSys · 2022</small>
+                  <a href="https://doi.org/10.1145/3523227.3547404">Fairness in recommendations</a>
+                  <p>Studied how gaps in activity data can bias the jobs different groups see.</p>
+                  <span>Collaborative filtering · Data sparsity</span>
+                </li>
                 <li data-areas="evaluation mlops" data-label="Vision LLM">
+                  <small>REA Group</small>
                   <a href="#listing-features">Real-time Computer Vision</a>
-                  <p>Led labelling, evaluation and serving for 45+ property features.</p>
-                  <span>Vision LLM · Photos and listing text</span>
+                  <p>Led labelling, evaluation and serving for a model that detects 45+ property features.</p>
+                  <span>Vision LLM · Multimodal inference</span>
                 </li>
                 <li data-areas="agents mlops" data-label="Agent traces">
+                  <small>Open source · Python</small>
                   <a href="https://github.com/dmoliveira/coding-agent-observability">AI Agent Observability</a>
-                  <p>Traced tool calls and checked model judgements on synthetic cases.</p>
+                  <p>Traced tool calls, token costs and latency. Checked model judgements against reference labels.</p>
                   <span>OpenTelemetry · Langfuse · LM Studio</span>
                 </li>
                 <li data-areas="search inference" data-label="Property search">
+                  <small>REA Group</small>
                   <a href="#property-search">Natural Language Search</a>
-                  <p>Translated property queries into filters and tested lower-cost models.</p>
+                  <p>Deployed an LLM search service to AWS in one month, then tested a lower-cost model.</p>
                   <span>LLM fine-tuning · Amazon SageMaker</span>
                 </li>
                 <li data-areas="ranking" data-label="PyTorch">
+                  <small>Open source · Python</small>
                   <a href="https://github.com/dmoliveira/learn-python-quick/blob/main/src/learn_python_quick/deep_learning.py#L86">PyTorch Neural Recommender</a>
-                  <p>Trained user and item embeddings to rank unseen items.</p>
+                  <p>Trained user and item embeddings to rank unseen items by dot product.</p>
                   <span>Python · PyTorch · Adam</span>
                 </li>
-                <li data-areas="evaluation">
+                <li data-areas="leadership evaluation">
+                  <small>Agent evaluation · Creator</small>
                   <a href="#ethos-eval">Ethos Eval</a>
-                  <p>Reran scenarios to verify fixes to agent behaviour and safety.</p>
+                  <p>Built a scenario framework to verify agent fixes faster, cutting weeks from development.</p>
                   <span>Model ablations · Memory · Orchestration</span>
                 </li>
+                <li data-areas="research" data-label="FS-NER">
+                  <small>WWW ’13 Companion · First author</small>
+                  <a href="https://doi.org/10.1145/2487788.2488003">Named entity recognition</a>
+                  <p>Designed a five-filter approach that ran faster than CRF baselines with comparable quality.</p>
+                  <span>Java · NLP · FS-NER</span>
+                </li>
                 <li data-areas="agents" data-label="Travel planner">
+                  <small>Open source · Python</small>
                   <a href="https://github.com/dmoliveira/adk-travel-agent">Google ADK travel agent</a>
                   <p>Combined calendar calculations and web search to plan travel dates.</p>
                   <span>Python · Google ADK · MCP</span>
                 </li>
                 <li data-areas="search ranking" data-label="MLRanking.jl">
+                  <small>Open source · Julia</small>
                   <a href="https://github.com/dmoliveira/MLRanking.jl">Learning to Rank in Julia</a>
-                  <p>Built Julia training and prediction interfaces for retrieval models.</p>
+                  <p>Built Julia interfaces to train ranking models and score search results.</p>
                   <span>RankLib · LambdaMART · RankNet</span>
                 </li>
-                <li data-areas="evaluation" data-label="Reliability Score">
-                  <a href="https://doi.org/10.1145/3460231.3474608">Recommender evaluation at SEEK</a>
+                <li data-areas="leadership" data-label="9 markets">
+                  <small>SEEK</small>
+                  <a href="#seek">Global recommendations</a>
+                  <p>Led about 10 data scientists and unified recommendations across nine markets.</p>
+                  <span>Global teams · Experimentation</span>
+                </li>
+                <li data-areas="evaluation research" data-label="Reliability">
+                  <small>SEEK · ACM RecSys 2021</small>
+                  <a href="https://doi.org/10.1145/3460231.3474608">Recommender evaluation</a>
                   <p>Co-developed a score to identify gaps in offline recommender tests.</p>
                   <span>Evaluation design · Reliability Score</span>
                 </li>
                 <li data-areas="inference mlops" data-label="LLM inference">
-                  <a href="https://github.com/dmoliveira/llm-server">Local LLM Inference on Apple Silicon</a>
+                  <small>Open source · Apple Silicon</small>
+                  <a href="https://github.com/dmoliveira/llm-server">Local LLM Inference</a>
                   <p>Checked that weights and KV caches fit in memory before loading models.</p>
                   <span>MLX-LM · FastAPI · Pydantic · 4-bit models</span>
                 </li>
               </ol>
-            </div>
+            </details>
           </div>
+          <dialog class="map-focus" aria-label="Expanded skills map"></dialog>
         </div>
 
         <h3 class="toolkit-heading print-secondary" id="toolkit">What I use</h3>

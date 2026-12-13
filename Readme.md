@@ -94,7 +94,7 @@ Led a team building real-time recommendations for candidates and employers with 
 
 ## Leadership & technical skills
 
-[Explore 12 projects by skill in 3D](https://dmoliveira.github.io/my-cv-public/cv/human/#capabilities) · [What I use](https://dmoliveira.github.io/my-cv-public/cv/human/#toolkit)
+[Explore 16 projects across eight skills in 3D](https://dmoliveira.github.io/my-cv-public/cv/human/#capabilities) · [Search the project index](https://dmoliveira.github.io/my-cv-public/cv/human/#project-index) · [What I use](https://dmoliveira.github.io/my-cv-public/cv/human/#toolkit)
 
 - **Leadership:** AI strategy, organisational design, hiring, mentoring, roadmaps, OKRs and AI governance with Product, Security and Legal.
 - **Agents and LLMs:** agent orchestration, Google ADK, MCP, tool calling, context and memory, structured outputs, guardrails, fine-tuning, GPU inference, quantised model serving and cost optimisation.
