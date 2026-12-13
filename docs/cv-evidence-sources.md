@@ -57,7 +57,7 @@ Diego also reported experience with personalised agents, cloud GPUs, fine-tuning
 
 ### Skills map and toolkit
 
-Each point represents a project, and a line means that project illustrates the selected skill. The positions and rotation are layout choices. Numbered markers identify the examples in the adjacent list. The map does not score proficiency, estimate similarity or count years of experience.
+The [skills map](https://dmoliveira.github.io/my-cv-public/cv/human/#capabilities) connects eight skill areas to 16 examples from industry, open source and research. A numbered pin corresponds to the same entry in the adjacent list. Each skill has three examples; some appear under two skills. For instance, Ethos Eval illustrates both engineering leadership and evaluation. The [project index](https://dmoliveira.github.io/my-cv-public/cv/human/#project-index) lists each example once. Positions and rotation are layout choices, not proficiency scores or similarity measures.
 
 The [saved LinkedIn skills page](../assets/images/2025-12-Linkedin-Skills.png) includes statistical modelling, information retrieval, natural language processing, recommender systems, Python, R, Java, Scala, Julia, Spark and scikit-learn. The experience capture and career notes describe the use of Spark, Redis, Docker, AWS, Terraform, Buildkite, Solr and XGBoost at SEEK. Additional project sources checked on 2026-12-12:
 
