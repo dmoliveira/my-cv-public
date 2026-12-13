@@ -138,6 +138,7 @@
             "LLM fine-tuning and evaluation",
             "GPU inference and cost optimisation",
             "Search ranking and reranking",
+            "Hybrid learning to rank with jobseeker behaviour and multilingual job content",
             "AI evaluation and observability",
             "AI guardrails and governance",
             "MLOps"
@@ -456,7 +457,7 @@
                 <span class="print-secondary">One platform served the homepage, email and push notifications.</span>
               </li>
               <li class="print-secondary">
-                Combined multilingual job data and candidate preferences. Used collaborative filtering to find matches and XGBoost to rank them.
+                Built a <a href="#seek-asia"><strong>hybrid learning-to-rank model</strong></a> that combined jobseeker behaviour with multilingual job content.
               </li>
               <li>
                 Co-developed a <a href="https://doi.org/10.1145/3460231.3474608"><strong>Reliability Score</strong></a> to identify gaps in offline recommender tests.
@@ -822,27 +823,29 @@
             </div>
             <div class="system-card" id="seek-asia">
               <div class="project-copy">
-                <p class="metric-line">SEEK Asia · Recommender systems</p>
-                <h3>Ranking jobs in real time</h3>
+                <p class="metric-line">SEEK Asia · Job recommendations</p>
+                <h3>Hybrid learning to rank</h3>
                 <p>
-                  My Julia and XGBoost service ranked jobs for the SEEK Asia homepage. The <a href="https://juliacon.org/2018/talks.html#:~:text=Diego%20Marinho%20de%20Oliveira">JuliaCon example</a>
-                  processed <strong>over 100,000 features in 250 ms</strong>.
+                  <span class="print-secondary">We used collaborative filtering to shortlist jobs for the SEEK Asia homepage.</span>
+                  I built a real-time ranker that combined jobseeker behaviour with multilingual job content.
                 </p>
-                <p class="print-secondary">We retrieved likely matches, then used XGBoost to rank them for each candidate based on their activity and the job descriptions.</p>
+                <p>
+                  <span class="print-secondary">I deployed the Julia service on AWS.</span>
+                  The <a href="https://juliacon.org/2018/talks.html#:~:text=Diego%20Marinho%20de%20Oliveira">JuliaCon example</a> processed <strong>over 100,000 features in 250 ms</strong>.
+                </p>
               </div>
               <div class="project-art print-secondary" data-replay="job recommendations">
                 <svg viewBox="0 0 480 310" aria-hidden="true">
                   <defs>
-                    <rect id="vacancy" width="145" height="46" rx="10" fill="#0d3a41" stroke="#6fafa8"/>
+                    <rect id="rank-signal" width="156" height="78" rx="12" fill="#0d3a41" stroke="#6fafa8"/>
                     <rect id="ranked-vacancy" width="157" height="46" rx="10"/>
                   </defs>
-                  <text x="87" y="56" class="small">Example jobs</text>
+                  <text x="90" y="56" class="small">Example inputs</text>
                   <text x="381" y="56" class="small">Homepage</text>
                   <g class="tracks">
-                    <g id="retrieve-paths">
-                      <path pathLength="100" d="M152 103C194 103 181 171 227 171"/>
-                      <path pathLength="100" d="M152 171H227"/>
-                      <path pathLength="100" d="M152 239C194 239 181 171 227 171"/>
+                    <g id="signal-paths">
+                      <path pathLength="100" d="M164 118C197 118 184 171 235 171"/>
+                      <path pathLength="100" d="M164 224C197 224 184 171 235 171"/>
                     </g>
                     <g id="rank-paths">
                       <path pathLength="100" d="M240 171C282 171 270 103 315 103"/>
@@ -850,23 +853,24 @@
                       <path pathLength="100" d="M240 171C282 171 270 239 315 239"/>
                     </g>
                   </g>
-                  <use class="pulse" href="#retrieve-paths"/>
+                  <use class="pulse" href="#signal-paths"/>
                   <use class="pulse" href="#rank-paths" style="--delay: .88s"/>
-                  <use href="#vacancy" x="14" y="80"/><use href="#vacancy" x="14" y="148"/><use href="#vacancy" x="14" y="216"/>
-                  <circle cx="31" cy="103" r="6" fill="#ffe0aa"/>
-                  <circle cx="31" cy="171" r="6" fill="#bbdafe"/>
-                  <circle cx="31" cy="239" r="6" fill="#a2ffde"/>
-                  <g text-anchor="start">
-                    <text x="46" y="109">Analyst</text><text x="46" y="177">Developer</text><text x="46" y="245">ML Engineer</text>
+                  <use href="#rank-signal" x="12" y="79"/>
+                  <path class="line-art" d="M29 104h5l4-9 6 18 4-9h5"/>
+                  <text class="small" x="104" y="110">Behaviour</text>
+                  <text x="90" y="138">Jobs viewed</text>
+                  <use href="#rank-signal" x="12" y="185"/>
+                  <g class="line-art">
+                    <circle cx="49" cy="210" r="10"/>
+                    <ellipse cx="49" cy="210" rx="4.5" ry="10"/>
+                    <path d="M39 210h20"/>
                   </g>
+                  <text class="small" x="105" y="216">Content</text>
+                  <text x="90" y="244">Multilingual ads</text>
                   <g class="reveal" style="--delay: .58s">
-                    <circle class="light" cx="234" cy="171" r="39"/>
-                    <path class="tree" d="M234 151v10m-15 9v-9h30v10m0 0v10m-10 10v-10h20v10"/>
-                    <g class="ink">
-                      <circle cx="234" cy="151" r="5"/><circle cx="219" cy="170" r="5"/><circle cx="249" cy="170" r="5"/>
-                      <circle cx="239" cy="191" r="4"/><circle cx="259" cy="191" r="4"/>
-                    </g>
-                    <text x="234" y="117">XGBoost</text>
+                    <circle class="light" cx="237" cy="171" r="45"/>
+                    <text class="ink" x="237" y="166">Hybrid</text>
+                    <text class="ink" x="237" y="188">ranker</text>
                   </g>
                   <g class="reveal" style="--delay: 1.28s">
                     <use href="#ranked-vacancy" x="308" y="80" fill="#a2ffde"/>
@@ -1062,8 +1066,8 @@
                 <li data-areas="ranking" data-label="SEEK Asia">
                   <small>SEEK Asia · JuliaCon</small>
                   <a href="#seek-asia">SEEK Asia homepage</a>
-                  <p>Built a real-time ranker. The JuliaCon example processed 100,000+ features in 250 ms.</p>
-                  <span>Julia · XGBoost · Genie · AWS</span>
+                  <p>Combined jobseeker behaviour with multilingual job content to rank jobs in real time.</p>
+                  <span>Hybrid learning to rank · Julia · AWS</span>
                 </li>
                 <li data-areas="leadership" data-label="REA teams">
                   <small>REA Group</small>

@@ -139,8 +139,8 @@
 
         <h3>Real-time and email recommendations</h3>
         <ul class="achievement-list">
-          <li>Built a Julia and XGBoost ranking service for the SEEK Asia homepage and deployed it on AWS. The <a href="https://juliacon.org/2018/talks.html#:~:text=Diego%20Marinho%20de%20Oliveira">2018 JuliaCon example</a> processed <strong>over 100,000 features in 250 ms</strong>.</li>
-          <li>Combined candidate behaviour with multilingual job content. Used Spark to extract features, distributed collaborative filtering to retrieve jobs and XGBoost to rank them.</li>
+          <li>Built a <strong>hybrid learning-to-rank model</strong> for the SEEK Asia homepage. It combined jobseeker behaviour with multilingual job content to personalise recommendations.</li>
+          <li>Used Spark to extract features and distributed collaborative filtering to shortlist jobs. Deployed the Julia ranking service on AWS. The <a href="https://juliacon.org/2018/talks.html#:~:text=Diego%20Marinho%20de%20Oliveira">2018 JuliaCon example</a> processed <strong>over 100,000 features in 250 ms</strong>.</li>
           <li>Replaced an error-prone email batch process with event-driven pipelines. Load-tested real-time recommendations against a service response target of <strong>about 500 ms</strong>.</li>
         </ul>
 

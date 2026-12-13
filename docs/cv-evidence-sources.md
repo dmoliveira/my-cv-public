@@ -93,6 +93,8 @@ Checked the author (`dmoliveira`), merge status and files changed on 2026-12-12.
 - **Monash DeepNeuron, 28 February 2025.** The [Immersion Day recap](https://deepneuron.org/blogs/mdn-x-rea-immersion-day-bridging-industry-and-education) names Danni Garcia and Diego Marinho as joint session leads for postgraduate AI students.
 - **JuliaCon 2018.** [Diego’s conference abstract](https://juliacon.org/2018/talks_workshops/90/index.html) describes the SEEK Asia homepage service, retrieval, learning to rank, Genie, XGBoost and AWS deployment. The CV cites the abstract, without asserting a recorded presentation.
 
+Diego confirmed on 2026-12-13 that SEEK’s hybrid learning-to-rank approach combined jobseeker behaviour with multilingual job content. The walkthrough illustrates these inputs with job views and multilingual ads.
+
 ## Company context
 
 | Entity | Approved public context | Primary source |

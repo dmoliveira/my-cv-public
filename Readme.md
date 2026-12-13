@@ -48,8 +48,9 @@ Melbourne, Australia · March 2017 — April 2024
 - Built JobsDB Hong Kong’s first **Personalised AI Search** with Solr, query expansion and reranking based on recent candidate activity. A Hong Kong A/B test showed a **14% lift in overall user interaction**.
 - Ran an estimated **150–200 A/B tests** over seven years at SEEK to guide changes to job search, ranking and recommendations. Built experiment assignment rules and Databricks reports to compare results by market and user segment.
 - Unified recommendations for millions of users across Australia, New Zealand and **seven Asian markets**. Market-specific tests showed **5–10× gains in a primary recommendation metric**, peaking at 12× in one market.
-- Built a Julia and XGBoost ranking service for the SEEK Asia homepage. In the [example I reported for JuliaCon](https://juliacon.org/2018/talks.html#:~:text=Diego%20Marinho%20de%20Oliveira), it processed **over 100,000 features in 250 ms**.
-- Built hybrid recommenders with Spark, distributed training, collaborative filtering and XGBoost ranking. Replaced an error-prone email batch process with event-driven pipelines.
+- Built a [**hybrid learning-to-rank model**](https://dmoliveira.github.io/my-cv-public/cv/human/#seek-asia) that combined jobseeker behaviour with multilingual job content to personalise the SEEK Asia homepage.
+- Used Spark to extract features and distributed collaborative filtering to shortlist jobs. The Julia ranking service processed **over 100,000 features in 250 ms** in the [example I reported for JuliaCon](https://juliacon.org/2018/talks.html#:~:text=Diego%20Marinho%20de%20Oliveira).
+- Replaced an error-prone email batch process with event-driven pipelines.
 - Evaluated relevance offline and load-tested recommendations against a response target of about 500 ms.
 - Co-developed a Reliability Score to help teams prioritise fixes to offline recommender tests. Studied how gaps in candidate activity data can introduce bias in job recommendations.
 
