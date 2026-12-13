@@ -152,7 +152,7 @@
 .rank-view path.traced { stroke: #ad6129; stroke-width: 3.5; }
 .new-order .traced { background: linear-gradient(90deg, transparent, #fff5e3 24%, #fff5e3); }
 .new-order li:focus-visible { outline-offset: 1px; border-radius: 6px; }
-@media (prefers-reduced-motion: no-preference) {
+:where(html[data-motion]) {
   .rank-view li::before {
     transition: background-color var(--quick), color var(--quick), border-color var(--quick), box-shadow var(--settle);
   }

@@ -37,7 +37,7 @@
   let highlight;
   let visible = false;
   let played = false;
-  let moving = !!window.cvMotion?.enabled;
+  let moving = window.cvMotion?.globe ?? !matchMedia("(prefers-reduced-motion: reduce)").matches;
   let seconds = 0, spin = 0, lastFrame, pointer;
   let drag, draggedLink, frame, flight, timer, remaining;
   let angle = 0, pitch = 0;
@@ -514,7 +514,8 @@
     lastFrame = now;
     const elapsed = Math.min(delta, 80) / 1000;
     seconds += elapsed;
-    if (!showingMarkets()) spin += elapsed * .088;
+    // One turn every 42 seconds, independent of frame rate and project pins.
+    if (!showingMarkets()) spin += elapsed * tau / 42;
     const turning = !!flight;
     if (flight) {
       const t = Math.min(1, Math.max(0, now - flight.start) / flight.duration);
@@ -667,8 +668,11 @@
       navigate(direction ? current() + direction : 0);
     });
   }
-  motion.addEventListener("click", () => setMotion(!moving));
-  window.cvMotion?.addEventListener("change", () => setMotion(window.cvMotion.enabled));
+  motion.addEventListener("click", () => {
+    if (window.cvMotion?.setGlobe) window.cvMotion.setGlobe(!moving);
+    else setMotion(!moving);
+  });
+  window.cvMotion?.addEventListener("globechange", () => setMotion(window.cvMotion.globe));
   tour.addEventListener("click", play);
   explorer.addEventListener("focusin", event => {
     if (event.target !== tour) stopTour();
