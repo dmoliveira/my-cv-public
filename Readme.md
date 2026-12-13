@@ -95,7 +95,7 @@ Led a team building real-time recommendations for candidates and employers with 
 
 ## Leadership & technical skills
 
-[Explore 16 projects across eight skills in 3D](https://dmoliveira.github.io/my-cv-public/cv/human/#capabilities) · [Search the project index](https://dmoliveira.github.io/my-cv-public/cv/human/#project-index) · [What I use](https://dmoliveira.github.io/my-cv-public/cv/human/#toolkit)
+[Explore 16 projects across eight skills in 3D](https://dmoliveira.github.io/my-cv-public/cv/human/#capabilities) · [Map SEEK’s nine recommendation markets](https://dmoliveira.github.io/my-cv-public/cv/human/#seek-markets) · [Search the project index](https://dmoliveira.github.io/my-cv-public/cv/human/#project-index) · [What I use](https://dmoliveira.github.io/my-cv-public/cv/human/#toolkit)
 
 - [**AI engineering leadership**](https://dmoliveira.github.io/my-cv-public/cv/human/#skill-leadership): AI strategy, organisational design, hiring, mentoring, technical roadmaps, OKRs and cross-functional delivery with Product, Security and Legal.
 - [**Generative AI and LLM agents**](https://dmoliveira.github.io/my-cv-public/cv/human/#skill-agents): agent orchestration, Google ADK, Model Context Protocol (MCP), tool calling, context management, memory, structured outputs and guardrails.

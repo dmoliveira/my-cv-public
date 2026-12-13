@@ -38,6 +38,14 @@ The WebP illustrations and project icons were generated with `codex-image` using
 - `solar-home.webp` and `timber-interior.webp`: 960×620 scenes. Their SVG overlays use a 480×310 viewBox. Check all four labels and their leader lines after any crop change.
 - `model-layers.webp`: 660×440 illustration for the GDG talk. Keep the focal point centred for the narrow layout.
 - `assets/icons/ml-projects.webp`: 384×384 sheet with four 192×192 tiles, ordered left to right, then top to bottom: tracing, inference, embeddings and ranking.
+- `assets/icons/toolkit.webp`: 576×384 sheet with six 192×192 tiles: team, generative AI, inference, search, research and infrastructure.
+- `orbit.webp`: 1248×832 sky with the brightest detail near the edges. The globe, orbits, geographic points and labels are rendered separately.
+
+## Globe geography
+
+The globe uses two 2048×1024 equirectangular textures. `assets/diagrams/land.png` masks the continents. In `assets/diagrams/relief.webp`, grey values encode land and ocean relief around a midpoint of 128; inverse alpha carries the lights of populated places. Preserve the alpha channel and the common extent (180° W to 180° E, north at the top). See the [geographic sources and offline instructions](../../docs/cv-evidence-sources.md#visual-policy-decision).
+
+Check the `#seek-markets` view with animation off: Australia should point to Melbourne, New Zealand to Auckland and Hong Kong to the south China coast. Verify the same alignment in the expanded view and with WebGL disabled.
 
 ## Browser and home screen icons
 

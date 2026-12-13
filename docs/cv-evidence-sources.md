@@ -59,6 +59,8 @@ Diego also reported experience with personalised agents, cloud GPUs, fine-tuning
 
 The [skills map](https://dmoliveira.github.io/my-cv-public/cv/human/#capabilities) connects eight skill areas to 16 examples from industry, open source and research. A numbered pin corresponds to the same entry in the adjacent list. Each skill has three examples; some appear under two skills. For instance, Ethos Eval illustrates both engineering leadership and evaluation. The [project index](https://dmoliveira.github.io/my-cv-public/cv/human/#project-index) lists each example once. Positions and rotation are layout choices, not proficiency scores or similarity measures.
 
+The [nine-market view](https://dmoliveira.github.io/my-cv-public/cv/human/#seek-markets) shows SEEK recommendation coverage during Diego’s tenure (2017–2024). Melbourne is his base. Auckland, Jakarta, Singapore, Kuala Lumpur, Bangkok, Ho Chi Minh City, Hong Kong and Manila represent the other markets. The arcs illustrate coverage, not offices, team locations, data flows or experiment results. The current company footprint can differ from this historical scope.
+
 Terminology reviewed against public roles on 2026-12-13:
 
 | Role reference | Corresponding work in the CV |
@@ -178,9 +180,12 @@ The [LinkedIn awards capture](../assets/images/2025-12-Honors-Awards.png) descri
 
 ## Visual-policy decision
 
-The globe uses a self-hosted [Three.js r187](https://github.com/mrdoob/three.js/tree/r187) subset with its MIT licence included in `assets/vendor/three.min.js`. The equirectangular `assets/diagrams/land.png` mask is a 2048×1024 raster of the [Natural Earth 1:50m land polygons](https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/) ([public domain](https://www.naturalearthdata.com/about/terms-of-use/)). Geography is decorative: project pins are not job locations. The browser draws the same project links over the WebGL and canvas views.
+The globe uses a self-hosted [Three.js r187](https://github.com/mrdoob/three.js/tree/r187) subset with its MIT licence included in `assets/vendor/three.min.js`. The browser draws the same project links and market overlays with WebGL and canvas. Only the market view uses geographic positions. The sky is AI-generated artwork; the geography comes from [public-domain Natural Earth data](https://www.naturalearthdata.com/about/terms-of-use/):
 
-To reproduce the vendor bundle, use `three@0.187.0` and `esbuild@0.27.4` in a scratch directory. Bundle a single entry point that re-exports `AdditiveBlending, BufferGeometry, CanvasTexture, Color, Float32BufferAttribute, Mesh, PerspectiveCamera, Points, Scene, ShaderMaterial, SphereGeometry, SRGBColorSpace, Texture, Vector2, WebGLRenderer` from `three`, with `--bundle --format=iife --global-name=THREE --target=es2020 --minify --legal-comments=none` and the package’s full `LICENSE` as a comment banner. For offline `file:` use, inline the land PNG as a data URL in the packaged `globe.js` so the texture can be uploaded to WebGL.
+- `assets/diagrams/land.png`: a 2048×1024 raster of the [1:50m land polygons](https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/). The lightweight canvas view samples this same mask.
+- `assets/diagrams/relief.webp`: [1:50m Gray Earth](https://www.naturalearthdata.com/downloads/50m-raster-data/50m-gray-earth/) shaded relief and bathymetry, with [1:10m populated places](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/) in inverse alpha. The lights are illustrative, not satellite observations or usage data.
+
+To reproduce the vendor bundle, use `three@0.187.0` and `esbuild@0.27.4` in a scratch directory. Bundle a single entry point that re-exports `AdditiveBlending, BufferGeometry, CanvasTexture, Color, Float32BufferAttribute, Mesh, PerspectiveCamera, Points, Scene, ShaderMaterial, SphereGeometry, SRGBColorSpace, Texture, Vector2, WebGLRenderer` from `three`, with `--bundle --format=iife --global-name=THREE --target=es2020 --minify --legal-comments=none` and the package’s full `LICENSE` as a comment banner. For offline `file:` use, include `markets.js` and inline the land PNG in `skills.js` and the relief WebP in `globe.js` as data URLs so both renderers can read the textures.
 
 The charts animate the published comparisons as they enter the viewport. Animation timing does not encode elapsed time, traffic allocation or a series of measurements. The JobsDB bars meet at index 100 before revealing the 14-point difference; the recommendation chart marks the 5–10× range separately from the 12× peak. The branching A/B diagram belongs to SEEK’s experimentation work.
 
