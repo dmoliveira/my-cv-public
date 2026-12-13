@@ -7,7 +7,7 @@ linkedin: https://www.linkedin.com/in/dmztheone
 ---
 
 # Diego Marinho de Oliveira
-**Senior Engineering Manager / Principal AI** · LLM agents and applied ML research · [Search, recommendations and personalisation](https://dmoliveira.github.io/my-cv-public/cv/human/#search-results)
+**Senior Engineering Manager / Principal AI** · AI agents and applied ML research · [Search, recommendations and personalisation](https://dmoliveira.github.io/my-cv-public/cv/human/#search-results)
 
 Melbourne, Australia · [Email](mailto:dmarinho.ai@gmail.com) · [LinkedIn](https://www.linkedin.com/in/dmztheone/) · [GitHub](https://github.com/dmoliveira)
 
@@ -98,7 +98,7 @@ Led a team building real-time recommendations for candidates and employers with 
 [Explore 16 projects across eight skills in 3D](https://dmoliveira.github.io/my-cv-public/cv/human/#capabilities) · [Map SEEK’s nine recommendation markets](https://dmoliveira.github.io/my-cv-public/cv/human/#seek-markets) · [Search the project index](https://dmoliveira.github.io/my-cv-public/cv/human/#project-index) · [What I use](https://dmoliveira.github.io/my-cv-public/cv/human/#toolkit)
 
 - [**AI engineering leadership**](https://dmoliveira.github.io/my-cv-public/cv/human/#skill-leadership): AI strategy, organisational design, hiring, mentoring, technical roadmaps, OKRs and cross-functional delivery with Product, Security and Legal.
-- [**Generative AI and LLM agents**](https://dmoliveira.github.io/my-cv-public/cv/human/#skill-agents): agent orchestration, Google ADK, Model Context Protocol (MCP), tool calling, context management, memory, structured outputs and guardrails.
+- [**AI agents and generative AI**](https://dmoliveira.github.io/my-cv-public/cv/human/#skill-agents): agent orchestration, Google ADK, Model Context Protocol (MCP), tool calling, context management, memory, structured outputs and guardrails.
 - [**LLM inference and serving**](https://dmoliveira.github.io/my-cv-public/cv/human/#skill-inference): fine-tuning, GPU inference, quantisation, KV caches, streaming, latency and cost optimisation.
 - [**Evaluation and observability**](https://dmoliveira.github.io/my-cv-public/cv/human/#skill-evaluation): model ablations, retrieval-augmented generation (RAG) evaluation, LLM-as-judge, offline benchmarks, online experimentation, OpenTelemetry and Langfuse.
 - [**Search relevance**](https://dmoliveira.github.io/my-cv-public/cv/human/#skill-search), [**recommendations and personalisation**](https://dmoliveira.github.io/my-cv-public/cv/human/#skill-ranking): information retrieval, embeddings, hybrid and semantic search, learning to rank, reranking, sequential recommenders and collaborative filtering.
