@@ -60,7 +60,7 @@ function createMarketMap(globe, buttons) {
   }
 
   function draw(ctx, index, seconds, radius) {
-    const copper = "#ffc382", mint = "#99ffde";
+    const copper = "#ffcf94", ice = "#9ceaff";
     ctx.save();
     ctx.lineCap = "round";
     for (let k = 1; k <= paths.length; k++) {
@@ -69,11 +69,11 @@ function createMarketMap(globe, buttons) {
       const path = projected[i];
       if (markers[0].depth < .25 || markers[i].depth < .25) continue;
       const active = index === i;
-      const colour = active ? copper : mint;
+      const colour = active ? copper : ice;
       ctx.globalAlpha = active ? 1 : index ? .38 : .83;
       ctx.beginPath();
       for (const p of path) ctx.lineTo(p.x, p.y);
-      ctx.strokeStyle = "#00202999";
+      ctx.strokeStyle = "#0a0d3299";
       ctx.lineWidth = active ? 5 : 3;
       ctx.stroke();
       ctx.strokeStyle = colour;
@@ -99,7 +99,7 @@ function createMarketMap(globe, buttons) {
       ctx.moveTo(x, y);
       ctx.lineTo(x + 19, y - 19);
       ctx.lineTo(labelX, y - 19);
-      ctx.strokeStyle = "#062831";
+      ctx.strokeStyle = "#101638";
       ctx.lineWidth = 3;
       ctx.stroke();
       ctx.strokeStyle = copper;
@@ -113,9 +113,9 @@ function createMarketMap(globe, buttons) {
       if (depth < .25) continue;
       const active = index === id;
       const size = active ? 6 : id === 0 ? 4.5 : Math.min(4, Math.max(2.9, radius * .017));
-      ctx.strokeStyle = "#08262b";
+      ctx.strokeStyle = "#101638";
       ctx.lineWidth = 1.6;
-      ctx.fillStyle = active || id === 0 ? copper : "#edfff9";
+      ctx.fillStyle = active || id === 0 ? copper : "#f1f7ff";
       ctx.beginPath();
       ctx.arc(x, y, size, 0, Math.PI * 2);
       ctx.fill();

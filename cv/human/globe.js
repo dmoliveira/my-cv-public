@@ -68,13 +68,14 @@ async function createSkillsGlobe(land) {
         float detail = field.r - .5;
         float land = texture2D(coast, mapUV).r;
         float coastDistance = texture2D(coast, mapUV, 1.85).r - land;
-        vec3 jade = vec3(.38, .98, .84);
-        vec3 gold = vec3(1., .61, .29);
-        vec3 water = mix(vec3(.008, .054, .118), vec3(.018, .275, .312), day);
-        vec3 earth = mix(vec3(.047, .26, .28), vec3(.41, .73, .59), day);
-        earth += detail * mix(vec3(.34, .61, .6), vec3(1.25, .95, .77), day);
-        water += vec3(.02, .31, .42) * detail;
-        water += max(0., coastDistance) * vec3(.04, .61, .53);
+        vec3 ice = vec3(.40, .85, 1.);
+        vec3 violet = vec3(.69, .40, 1.);
+        vec3 dawnLight = vec3(1., .71, .52);
+        vec3 water = mix(vec3(.024, .042, .15), vec3(.08, .22, .49), day);
+        vec3 earth = mix(vec3(.15, .16, .41), vec3(.35, .67, .95), day);
+        earth += detail * mix(vec3(.56, .54, .82), vec3(1.25, .95, .68), day);
+        water += vec3(.11, .29, .46) * detail;
+        water += max(0., coastDistance) * vec3(.06, .48, .76);
 
         // Fine tidal contours echo the header. Fade them before they alias.
         float phase = mapUV.x * 6.2831853;
@@ -82,21 +83,27 @@ async function createSkillsGlobe(land) {
           + 1.8 * cos(5. * phase - .19 * time) + 1.4 * sin(21. * mapUV.y + phase);
         float crest = pow(.5 + .5 * cos(wave * .56 - time * .29), 3.);
         float engraving = 1. - smoothstep(.015, .06 + .55 * fwidth(wave), abs(fract(wave) - .5));
-        water += (.035 + .12 * crest) * engraving * jade * (1. - smoothstep(.12, .4, fwidth(wave)));
+        water += (.035 + .13 * crest) * engraving * ice * (1. - smoothstep(.12, .4, fwidth(wave)));
         vec3 colour = mix(water, earth, land);
-        colour += abs(coastDistance) * mix(jade, vec3(1., .91, .68), day) * .57;
-        colour += vec3(.64, .96, .91) * (pow(glint, 48.) * .18 + pow(glint, 7.) * .08) * (1. - .68 * land);
+        colour += abs(coastDistance) * mix(ice, vec3(.96, .93, 1.), day) * .57;
+        colour += vec3(.64, .91, 1.) * (pow(glint, 48.) * .18 + pow(glint, 7.) * .08) * (1. - .68 * land);
         vec2 grid = mapUV * vec2(24., 12.);
         vec2 lines = abs(fract(grid + .5) - .5) / max(fwidth(grid), vec2(.0001));
-        colour += jade * .092 * (1. - smoothstep(.0, .8, min(lines.x, lines.y)));
+        colour += ice * .092 * (1. - smoothstep(.0, .8, min(lines.x, lines.y)));
 
+        // Two soft curtains of polar light follow geographic latitude. They
+        // share the rotation clock, so pausing freezes the entire scene.
+        float fold = sin(4. * phase + time * .31) + .46 * sin(7. * phase - time * .39);
+        float band = abs(mapUV.y - .5) - .34 + .023 * fold;
+        float curtain = exp(-1050. * band * band) + .48 * exp(-2100. * pow(abs(band + .045), 2.));
+        colour += mix(ice, violet, .5 + .44 * sin(phase * 3.)) * curtain * (.15 + .05 * fold) * (1. - day);
         float lights = (1. - field.a) * 1.7 + (1. - texture2D(terrain, mapUV, 1.45).a);
-        colour += lights * gold * (1.52 - 1.24 * day);
-        colour += accent * focus * .2;
-        vec3 air = mix(vec3(.12, .54, .88), jade, day);
+        colour += lights * dawnLight * (1.72 - 1.4 * day);
+        colour += accent * focus * .23;
+        vec3 air = mix(violet, ice, day);
         float dawn = pow(max(0., dot(n, normalize(vec3(-.63, .95, .29)))), 16.);
         colour += air * (.18 * rim * rim + .41 * pow(rim, 6.));
-        colour += (gold * dawn * 1.7 + vec3(.62, .89, .96)) * pow(rim, 12.);
+        colour += (dawnLight * dawn * 1.7 + vec3(.68, .82, 1.)) * pow(rim, 12.);
         gl_FragColor = vec4(colour, 1.);
       }`
   }));
@@ -147,7 +154,7 @@ async function createSkillsGlobe(land) {
     return points;
   }
   const inner = orbit(.097, .82, .38, accent);
-  const outer = orbit(.073, .59, -.49, { value: new THREE.Color(1., .64, .34) });
+  const outer = orbit(.073, .59, -.49, { value: new THREE.Color(.83, .51, 1.) });
 
   let radius, width, height;
   return {

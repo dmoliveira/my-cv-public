@@ -6,24 +6,24 @@
     content: "Diego Marinho de Oliveira   ·   dmarinho.ai@gmail.com";
     width: 80%;
     margin-top: 2mm;
-    border-top: .25mm solid #bbc9c5;
+    border-top: .25mm solid #c3cbe0;
     font: 8pt Arial, sans-serif;
-    color: #435e63;
+    color: #485575;
   }
   @bottom-right {
     content: counter(page) "  /  " counter(pages);
     width: 20%;
     margin-top: 2mm;
-    border-top: .25mm solid #bbc9c5;
+    border-top: .25mm solid #c3cbe0;
     font: bold 8pt Arial, sans-serif;
-    color: #006c5e;
+    color: #3147bb;
   }
 }
 .concise, .detailed { page: recruiter; }
 
 body {
   font: 10pt/1.3 Arial, Helvetica, sans-serif;
-  color: #20292b;
+  color: #242938;
 }
 
 .site-nav, .skip-link, footer, .cta-row, .closing-cta, picture, .portrait, .icon,
@@ -62,7 +62,7 @@ h3 { font-size: 11pt; margin: 3mm 0 1mm; }
 
 /* Recruiter CV: experience on page one, projects and research on page two. */
 .hero {
-  border-bottom: .3mm solid #bbc9c5;
+  border-bottom: .3mm solid #c3cbe0;
   padding-bottom: 3mm;
 }
 .eyebrow, .proof-domain {
@@ -83,14 +83,14 @@ h3 { font-size: 11pt; margin: 3mm 0 1mm; }
   margin-top: 3mm;
   list-style: none;
 }
-.proof-card { padding-top: 1.8mm; border-top: .3mm solid #bbc9c5; }
+.proof-card { padding-top: 1.8mm; border-top: .3mm solid #c3cbe0; }
 .proof-value { display: block; font-size: 14pt; margin: .6mm 0; }
 .proof-context { display: block; font-size: 9pt; }
 .concise h2 { margin: 4mm 0 2mm; }
 .concise h3 { margin: 0; }
 .experience-card, .early-career, .system-card, .capability-card, .compact-card {
   padding-top: 1.8mm;
-  border-top: .25mm solid #bbc9c5;
+  border-top: .25mm solid #c3cbe0;
   break-inside: avoid;
 }
 .experience-card + .experience-card, .early-career { margin-top: 2.7mm; }
@@ -167,7 +167,7 @@ h3 { font-size: 11pt; margin: 3mm 0 1mm; }
 .ats h2 {
   margin: 3mm 0 1.2mm;
   padding-bottom: 1mm;
-  border-bottom: .25mm solid #bbc9c5;
+  border-bottom: .25mm solid #c3cbe0;
   font-size: 11pt;
   letter-spacing: .08em;
   text-transform: uppercase;
@@ -183,6 +183,6 @@ h3 { font-size: 11pt; margin: 3mm 0 1mm; }
 .formats .intro, .formats .contact-links { margin-top: 3mm; }
 .contact-links a { margin-right: 5mm; }
 .version-grid { padding: 0; list-style: none; }
-.version-grid li { padding: 4mm 0; border-top: .25mm solid #bbc9c5; }
+.version-grid li { padding: 4mm 0; border-top: .25mm solid #c3cbe0; }
 .version-grid h3 { margin-top: 1mm; }
 .version-grid a { color: var(--accent); }

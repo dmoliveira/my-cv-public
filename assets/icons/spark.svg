@@ -1,16 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="26" height="24" viewBox="0 0 26 24">
   <defs>
-    <linearGradient id="glass" x1=".3" x2=".7" y2="1">
-      <stop stop-color="#073a40"/>
-      <stop offset=".52" stop-color="#008574"/>
-      <stop offset="1" stop-color="#063e3d"/>
+    <linearGradient id="glass" x1=".25" x2=".75" y2="1">
+      <stop stop-color="#3926ad"/>
+      <stop offset=".52" stop-color="#215eff"/>
+      <stop offset="1" stop-color="#7322cd"/>
     </linearGradient>
     <path id="star" d="M0-10Q1.7-1.7 9 0 1.7 1.7 0 10-1.7 1.7-9 0-1.7-1.7 0-10Z"/>
   </defs>
   <g stroke="#fff" stroke-width="1.1" stroke-linejoin="round">
     <use href="#star" x="10" y="13" fill="url(#glass)"/>
-    <use href="#star" transform="translate(20 6) scale(.56)" fill="#b1612e" stroke-width="1.8"/>
+    <use href="#star" transform="translate(20 6) scale(.56)" fill="#952edc" stroke-width="1.8"/>
   </g>
-  <path fill="#9effda" d="M10 6v7H4q5-1 6-7m0 14v-7h6q-5 1-6 7"/>
-  <path fill="#ffd095" d="M20 2v4h-3q2.5-.5 3-4m0 8V6h3q-2.5.5-3 4"/>
+  <path fill="#81f4ff" d="M10 6v7H4q5-1 6-7m0 14v-7h6q-5 1-6 7"/>
+  <path fill="#ffbcff" d="M20 2v4h-3q2.5-.5 3-4m0 8V6h3q-2.5.5-3 4"/>
 </svg>

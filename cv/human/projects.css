@@ -15,7 +15,7 @@
   justify-content: center;
   gap: 10px;
   min-height: 60px;
-  background: #f8fbfa;
+  background: #f6f8ff;
   border: 0;
   color: var(--muted);
   font-size: .98rem;
@@ -59,8 +59,8 @@
   place-items: center;
   position: relative;
   background:
-    radial-gradient(#b0ecdc1c .8px, transparent 1px) center / 18px 18px,
-    radial-gradient(ellipse at 43% 42%, #0c606a, transparent 68%), #071d31;
+    radial-gradient(#b5d4ff1c .8px, transparent 1px) center / 18px 18px,
+    radial-gradient(ellipse at 46% 42%, #374ea0, transparent 68%), var(--night);
 }
 /* The photos and their animated annotations share one coordinate system. */
 .project-art > :is(img, svg) {
@@ -80,25 +80,25 @@
   text-anchor: middle;
 }
 .project-art text { fill: #fff; }
-.project-art .small { font-size: 17px; fill: #a3efda; }
-.project-art .tracks { stroke: #70c5b9; stroke-width: 1.75; }
-.project-art .nodes { fill: #104449; stroke: #7ac6b9; stroke-width: 1.5; }
-.project-art .line-art { stroke: #a2ffde; stroke-width: 2.25; }
-.project-art .light { filter: drop-shadow(0 0 12px #6affca6b); }
-.project-art .ink { fill: #0a3c41; }
-.project-art .tree { stroke: #0a3c41; stroke-width: 2; }
+.project-art .small { font-size: 17px; fill: var(--ice); }
+.project-art .tracks { stroke: #96b2ff; stroke-width: 1.75; }
+.project-art .nodes { fill: #25336b; stroke: #96baff; stroke-width: 1.5; }
+.project-art .line-art { stroke: var(--ice); stroke-width: 2.25; }
+.project-art .light { filter: drop-shadow(0 0 12px #7dceff80); }
+.project-art .ink { fill: var(--deep); }
+.project-art .tree { stroke: var(--deep); stroke-width: 2; }
 .project-art .stream { font-size: 19px; font-weight: 500; }
 .project-art .pulse, .project-art .scan { opacity: 0; }
-.project-art .echo { opacity: 0; stroke: #9effea; stroke-width: 2; }
-#property-search .echo { stroke: #007769; }
-#property-search use.reveal { filter: drop-shadow(0 3px 3px #082b2b80); }
+.project-art .echo { opacity: 0; stroke: var(--lilac); stroke-width: 2; }
+#property-search .echo { stroke: #414de0; }
+#property-search use.reveal { filter: drop-shadow(0 3px 3px #10183980); }
 .project-art .target, .project-art .leader {
-  stroke: #c7ffec;
+  stroke: #c1efff;
   stroke-width: 3;
-  filter: drop-shadow(0 1px 2px #002d2f);
+  filter: drop-shadow(0 1px 2px #0b1240);
 }
-.project-art .target { fill: #81ffdb1c; }
-.project-art button.replay { background: #092f36; }
+.project-art .target { fill: #a3deff20; }
+.project-art button.replay { background: var(--ink); }
 .scene-switch {
   position: absolute;
   z-index: 1;
@@ -107,7 +107,7 @@
   display: flex;
   border-radius: 24px;
   padding: 3px;
-  background: #092f36;
+  background: var(--ink);
 }
 .scene-switch button {
   min-height: 34px;
@@ -119,7 +119,7 @@
   font-size: .84rem;
   font-weight: 650;
 }
-.scene-switch button[aria-pressed="true"] { background: #a2ffde; color: var(--deep); }
+.scene-switch button[aria-pressed="true"] { background: var(--ice); color: var(--deep); }
 .scene-switch button:hover { text-decoration: underline; }
 .scene-switch button:focus-visible { outline-color: #fff; outline-offset: 0; box-shadow: none; }
 
@@ -131,11 +131,15 @@
     position: absolute;
     inset: auto 0 0;
     height: 3px;
-    background: var(--accent);
+    background: var(--spectrum);
     transform: scaleX(0);
     transition: transform var(--settle) var(--ease-out);
   }
   .project-tabs [aria-selected="true"]::after { transform: scaleX(1); }
+  .project-tabs [aria-selected="true"] .icon { animation: tab-focus var(--arrive) var(--ease-out); }
+  @keyframes tab-focus {
+    40% { transform: translateY(-2px) scale(1.16); color: var(--violet); }
+  }
   :where(.arrived) .current .project-copy > * {
     --rise: 6px;
     animation: arrive var(--settle) var(--ease-out) backwards;
@@ -146,7 +150,7 @@
   @keyframes dissolve { from { opacity: .45; } }
   .current .project-art.animate .pulse {
     stroke: white;
-    filter: drop-shadow(0 0 4px #47ffe0);
+    filter: drop-shadow(0 0 4px #82daff);
     stroke-width: 4;
     stroke-dasharray: 12 110;
     animation: send-signal .9s ease-in-out var(--delay, .1s);
@@ -164,7 +168,7 @@
   }
   .current .project-art.animate .stream + .stream { animation-delay: 1.76s; }
   .current .project-art.animate .scan {
-    filter: drop-shadow(0 2px 5px #52ffda);
+    filter: drop-shadow(0 2px 5px #5eceff);
     animation: scan-photo 1.6s linear;
   }
   /* SVG groups can run animations while hidden. Start the scan on selection. */
@@ -180,7 +184,7 @@
   }
   @keyframes sparkle {
     from { transform: rotate(-90deg); }
-    45% { transform: rotate(-10deg) scale(1.2); filter: drop-shadow(0 0 5px #1addba); }
+    45% { transform: rotate(-10deg) scale(1.2); filter: drop-shadow(0 0 5px #9691ff); }
   }
   @keyframes scan-photo {
     from { transform: translateY(-54px); }

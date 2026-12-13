@@ -61,7 +61,7 @@
 .comparison::before {
   grid-row: 1;
   width: var(--baseline);
-  border-color: #6e8788;
+  border-color: #74809d;
 }
 .comparison::after { grid-row: 2; }
 
@@ -75,7 +75,7 @@
 .gain-range::before, .gain-range::after {
   content: "";
   grid-area: 2 / 1 / 3 / -1;
-  border-top: 2px solid #8fa7a3;
+  border-top: 2px solid #9daac3;
 }
 .gain-range::after {
   grid-column: 5 / 10;
@@ -117,15 +117,17 @@
     --inset: clamp(18px, 2vw, 26px);
     position: relative;
     padding: var(--inset);
-    border-color: #144d51;
-    color: #deefed;
+    border-color: #25356b;
+    color: #e3eaff;
     background:
-      radial-gradient(#b0ecdc16 .8px, transparent 1px) center / 18px 18px,
-      radial-gradient(ellipse at 95% 0%, #13575a, transparent 76%), #092f36;
+      radial-gradient(#b5d4ff17 .8px, transparent 1px) center / 18px 18px,
+      radial-gradient(ellipse at 95% 0%, var(--bloom, #214d88), transparent 77%), #101b41;
   }
-  .result-title { color: #a8efdc; }
+  .result:nth-child(even) { --bloom: #493683; }
+  .result-title { color: var(--ice); }
+  .result:nth-child(even) .result-title { color: var(--lilac); }
   .result strong { color: white; font-size: clamp(2.15rem, 3.2vw, 2.65rem); }
-  .result p { color: #c2dcd8; border-color: #ffffff36; }
+  .result p { color: #d6def8; border-color: #ffffff36; }
   .comparison, .gain-range { color: #fff; min-height: 4.6em; }
   .comparison b { color: inherit; }
   .comparison::before, .comparison::after {
@@ -133,24 +135,24 @@
     border: 0;
     border-radius: 0 4px 4px 0;
   }
-  .comparison::before { background: #8dadb4; }
+  .comparison::before { background: #97aace; }
   .comparison::after {
-    background: linear-gradient(90deg, #43c5ac, #76dfc5 var(--baseline), #ffcb8c var(--baseline), #ffe2b9);
+    background: linear-gradient(90deg, #508dff, #7ce4ff var(--baseline), #c995ff var(--baseline), #f6d1ff);
   }
-  .comparison b:last-child { color: #ffdaaa; }
-  .gain-range span { color: #a2ffde; }
+  .comparison b:last-child { color: #efcaff; }
+  .gain-range span { color: var(--ice); }
   .gain-range::before {
     height: 1em;
     border: 0;
     background:
-      linear-gradient(#90afb1 0 0) center / 100% 2px no-repeat,
-      linear-gradient(90deg, #90afb180 1px, transparent 1px) left center / calc(100% / 11) 75% repeat-x;
+      linear-gradient(#98accb 0 0) center / 100% 2px no-repeat,
+      linear-gradient(90deg, #98accb80 1px, transparent 1px) left center / calc(100% / 11) 75% repeat-x;
   }
-  .gain-range::after { border-color: #79e7c8; }
-  .gain-range span:first-child { color: #c2dcd8; }
-  .gain-range span:first-child::after { background: #123e44; }
-  .gain-range span:last-child { color: #ffdaaa; }
-  .gain-range span:last-child::after { box-shadow: 0 0 0 4px #ffcb8c30; }
+  .gain-range::after { border-color: #80d7ff; }
+  .gain-range span:first-child { color: #d6def8; }
+  .gain-range span:first-child::after { background: var(--deep); }
+  .gain-range span:last-child { color: #efcaff; }
+  .gain-range span:last-child::after { box-shadow: 0 0 0 4px #d19dff38; }
   .replay {
     display: grid;
     place-items: center;
@@ -168,14 +170,14 @@
     position: absolute;
     top: calc(var(--inset, 18px) - 8px);
     right: calc(var(--inset, 18px) - 8px);
-    color: #a8efdc;
-    border-color: #a8efdc66;
+    color: var(--ice);
+    border-color: #a4eaff66;
   }
   .result:has(.replay) .result-title { padding-right: 36px; }
   :is(.result, .project-art) .replay:is(:hover, :focus-visible) {
-    color: #092f36;
-    background: #a8efdc;
-    outline-color: #a8efdc;
+    color: var(--ink);
+    background: var(--ice);
+    outline-color: var(--ice);
     box-shadow: none;
   }
 
@@ -202,7 +204,7 @@
   .animate .gain-range span:last-child::after { animation-delay: 1.32s; }
   @keyframes mark-point {
     from { scale: 0; }
-    50% { scale: 1.2; box-shadow: 0 0 0 6px #a2ffde38; }
+    50% { scale: 1.2; box-shadow: 0 0 0 6px #a4eaff38, 0 0 14px currentColor; }
     to { scale: 1; }
   }
   /* Pick out each label as the plot reaches it, without counting through

@@ -23,7 +23,7 @@
   const dialog = map.querySelector("dialog");
   const canDraw = ctx && window.ResizeObserver && typeof createMarketMap === "function";
   const marketMap = canDraw && createMarketMap(globe, markets);
-  const colours = ["#96f5d9", "#a9e4ff", "#ffd399", "#efd7b8", "#ffc3a2", "#b1efbe", "#b6cdff", "#ebcaff"];
+  const colours = ["#9ceaff", "#bdc8ff", "#e2b5ff", "#ffcfb2", "#ffbddd", "#a8f1ef", "#9bcaff", "#deceff"];
   const tau = 2 * Math.PI;
   const step = tau / areas.length;
   const home = { lon: 2.16, lat: -.12 };
@@ -213,7 +213,7 @@
   const shades = [];
   for (let i = 0; i < 32; i++) {
     const t = i / 31;
-    shades.push(`rgba(${59 + 165 * t ** 2},${144 + 111 * Math.sqrt(t)},${178 + 62 * t},${.18 + .82 * t})`);
+    shades.push(`rgba(${98 + 111 * t ** 2},${93 + 151 * Math.sqrt(t)},${223 + 32 * t},${.18 + .82 * t})`);
   }
   function buildSurface(image) {
     const sample = document.createElement("canvas");
@@ -251,25 +251,25 @@
     bg.setTransform(ratio, 0, 0, ratio, width / 2 * ratio, height / 2 * ratio);
     bg.scale(radius, radius);
     const ocean = bg.createRadialGradient(-.45, -.55, .03, 0, 0, 1.024);
-    ocean.addColorStop(0, "#12797f");
-    ocean.addColorStop(.4, "#053b45");
-    ocean.addColorStop(.78, "#041c2c");
-    ocean.addColorStop(.91, "#082841");
-    ocean.addColorStop(.98, "#105467");
-    ocean.addColorStop(1, "#4eb6b9");
+    ocean.addColorStop(0, "#285ba9");
+    ocean.addColorStop(.4, "#182969");
+    ocean.addColorStop(.78, "#0b1439");
+    ocean.addColorStop(.91, "#1b195d");
+    ocean.addColorStop(.98, "#41368c");
+    ocean.addColorStop(1, "#9782fe");
     bg.fillStyle = ocean;
     bg.beginPath();
     bg.arc(0, 0, 1.024, 0, tau);
     bg.fill();
     const rim = bg.createLinearGradient(-.6, -.8, .7, .85);
     rim.addColorStop(0, "#b7ffff");
-    rim.addColorStop(.48, "#6df1f588");
-    rim.addColorStop(1, "#6cbcff");
+    rim.addColorStop(.48, "#6dc1ff88");
+    rim.addColorStop(1, "#c28eff");
     bg.strokeStyle = rim;
     bg.lineWidth = 1.3 / radius;
     bg.stroke();
     light(bg, -.52, -.88, .46, "#ffcd8a8a");
-    light(bg, .63, .8, .42, "#2995ca77");
+    light(bg, .63, .8, .42, "#8048f677");
   }
 
   function beacon(x, y, colour, size) {
@@ -350,8 +350,8 @@
       ctx.stroke();
       beacon(radius * 1.042 * Math.cos(start), radius * 1.042 * Math.sin(start), colours[selected], 2.2);
     }
-    orbit(-.38, seconds * .63 + .76, "#63ffe0");
-    orbit(.55, seconds * .47 + 2.34, "#ffc382");
+    orbit(-.38, seconds * .63 + .76, colours[selected]);
+    orbit(.55, seconds * .47 + 2.34, "#d482ff");
     ctx.restore();
   }
 
@@ -377,7 +377,7 @@
     ctx.beginPath();
     ctx.moveTo(start.x, start.y);
     ctx.quadraticCurveTo(bx, by, end.x, end.y);
-    ctx.strokeStyle = "#00192382";
+    ctx.strokeStyle = "#080e3082";
     ctx.lineWidth = focused ? 5 : 3.5;
     ctx.stroke();
     ctx.strokeStyle = focused ? colour : `${colour}db`;

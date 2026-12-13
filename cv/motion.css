@@ -3,6 +3,7 @@
 :root {
   --ease-out: cubic-bezier(.2, .78, .24, 1);
   --ease-travel: cubic-bezier(.4, 0, .18, 1);
+  --spring: cubic-bezier(.25, 1.45, .47, 1);
   --quick: 180ms;
   --settle: 340ms;
   --arrive: 560ms;
@@ -49,13 +50,26 @@ html:not([data-motion]) .result:has(.replay) .result-title { padding-right: 0; }
   }
   .introduce .eyebrow { --rise: 4px; }
   h1 { --order: 1; }
+  @supports (background-clip: text) {
+    @media (forced-colors: none) {
+      .introduce h1 span {
+        background-image: linear-gradient(110deg, transparent 38%, #1d64d4 47%, #6936c4 55%, transparent 63%), var(--prism);
+        background-size: 300% 100%, 115% 100%;
+        animation: refract 1.6s var(--ease-travel) var(--quick) backwards;
+      }
+    }
+  }
+  @keyframes refract {
+    from { background-position: 100% 50%, 0 50%; }
+    to { background-position: 0 50%, 0 50%; }
+  }
   .hero-profile, .headline, .version-grid li:nth-child(3), .career-route a:nth-child(3) { --order: 2; }
   .hero-top .cta-row, .intro, .contact, .career-route a:nth-child(4) { --order: 3; }
   .contact-links { --order: 4; }
   .project-links li:nth-child(even), .capability-card:nth-child(even),
   .version-grid li:nth-child(2), .career-route a:nth-child(2) { --order: 1; }
 
-  /* The copper tip traces the same short rule at each chapter. */
+  /* Carry the same band of light through the chapters and reading line. */
   .section-heading { position: relative; }
   .section-heading::after {
     content: "";
@@ -63,7 +77,8 @@ html:not([data-motion]) .result:has(.replay) .result-title { padding-right: 0; }
     bottom: -1px;
     width: 62px;
     height: 2px;
-    background: linear-gradient(90deg, var(--accent), #46b89e 84%, transparent 84% 90%, #bf7943 90%);
+    background: var(--spectrum);
+    mask-image: linear-gradient(90deg, black 84%, transparent 84% 90%, black 90%);
     transform-origin: left;
   }
   .section-heading.arrived::after {
@@ -75,12 +90,16 @@ html:not([data-motion]) .result:has(.replay) .result-title { padding-right: 0; }
     z-index: -1;
     inset: auto 0 -1px;
     height: 2px;
-    background: linear-gradient(90deg, var(--accent), #42bea0 89%, #d79255);
+    background: var(--spectrum);
+    box-shadow: 0 0 6px #766fff63;
     transform-origin: left;
     transform: scaleX(var(--read, 0));
     pointer-events: none;
   }
   .nav-links a::after { transform-origin: left; transition: transform var(--settle) var(--ease-out); }
+  .brand img { transition: transform var(--settle) var(--spring); }
+  .brand:is(:hover, :focus-visible) img { transform: scale(1.07) rotate(-3deg); }
+  .page-motion::after { transition: background-position var(--settle) var(--ease-out); }
   .formats-menu[open] .menu-panel, .rank-demo[open] .rank-body, .career-detail,
   .scenario-output p[id], .map-focus[open] {
     --rise: 5px;
@@ -102,11 +121,18 @@ html:not([data-motion]) .result:has(.replay) .result-title { padding-right: 0; }
   .replay .icon { transition: transform var(--arrive) var(--ease-out); }
   .replay:is(:hover, :focus-visible) .icon { transform: rotate(-45deg); }
   .button, .map-shortcut, .light-surface, .map-detail li, .rank-controls fieldset label,
+  .map-modes button, .map-areas button, .market-list button, .project-tabs button,
   .replay, .checks button, .proof-value, .proof-domain, .switch-track {
     transition: color var(--quick), background-color var(--quick), border-color var(--quick),
-      box-shadow var(--settle) var(--ease-out);
+      background-position var(--arrive) var(--ease-out), box-shadow var(--settle) var(--ease-out),
+      scale var(--settle) var(--spring);
   }
-  .button:is(:hover, :focus-visible) { box-shadow: 0 6px 16px -5px #00574d66; }
+  .button, .hero-top .map-shortcut:not(.button) { background-size: 145% 100%; }
+  .button:is(:hover, :focus-visible), .hero-top .map-shortcut:not(.button):is(:hover, :focus-visible) {
+    background-position: 100% 50%;
+    box-shadow: 0 6px 18px -4px #3741b958;
+  }
+  :is(.button, .map-shortcut, .replay, .market-list button, .checks button):active { scale: .965; }
   .light-surface { position: relative; isolation: isolate; }
   .light-surface::after {
     content: "";
@@ -116,14 +142,16 @@ html:not([data-motion]) .result:has(.replay) .result-title { padding-right: 0; }
     border-radius: inherit;
     pointer-events: none;
     opacity: 0;
-    background: radial-gradient(180px circle at var(--light-at, 50% 50%), var(--glow, #45d5aa24), transparent);
+    background: radial-gradient(150px circle at var(--light-at, 50% 50%), var(--glow, #448dff22), transparent),
+                radial-gradient(270px circle at var(--light-at, 50% 50%), #a56bff18, transparent);
     transition: opacity var(--settle) var(--ease-out);
   }
-  .proof-card, .recording, .result, .version-grid li:first-child { --glow: #76fada2b; }
+  .proof-card, .recording, .result, .version-grid li:first-child { --glow: #62caff3b; }
+  .proof-card:nth-child(even), .result:nth-child(even) { --glow: #bf99ff40; }
   .light-surface:is(.lit, :focus-visible, :has(:focus-visible))::after { opacity: 1; }
   .light-surface:not(.lit):is(:focus-visible, :has(:focus-visible))::after { --light-at: 50% 50%; }
   :is(.project-links li, .career-route a, .recording):is(:hover, :focus-within) {
-    box-shadow: 0 10px 22px -12px #073e3c52;
+    box-shadow: 0 10px 22px -12px #293d9e52;
   }
 }
 
@@ -131,36 +159,64 @@ html:not([data-motion]) .result:has(.replay) .result-title { padding-right: 0; }
   /* Use a real cursor hotspot. Leave text, fields, dragging and the globe to
      the browser. The companion never participates in hit testing. */
   html[data-motion] :is(a[href], button, summary, .rank-controls fieldset label):not(.globe *, dialog *) {
-    cursor: url("../assets/icons/pointer.svg") 3 3, pointer;
+    cursor: url("../assets/icons/pointer.svg?v=3") 3 3, pointer;
   }
-  .pointer-spark {
+  .pointer-spark, .pointer-pulse {
     position: fixed;
     z-index: 40;
-    top: -14px;
-    left: 7px;
-    width: 24px;
-    height: 22px;
     pointer-events: none;
     opacity: 0;
-    transition: opacity var(--quick);
+    user-select: none;
   }
-  .pointer-spark.visible { opacity: .78; }
+  .pointer-spark {
+    left: 17px;
+    top: -5px;
+    width: 0;
+    height: 0;
+    transition: opacity 120ms ease-out;
+  }
+  .pointer-spark.visible { opacity: .82; }
   .pointer-spark.visible.active { opacity: 1; }
+  .pointer-spark svg {
+    position: absolute;
+    inset: -60px;
+    max-width: none;
+    width: 120px;
+    height: 120px;
+    filter: drop-shadow(0 0 2px #849cff89);
+  }
   .pointer-spark::before {
     content: "";
-    display: block;
-    height: 100%;
-    background: url("../assets/icons/spark.svg") center / contain no-repeat;
-    filter: drop-shadow(0 1px 2px #093d4238);
-    transform: scale(.62);
-    transition: transform var(--settle) var(--ease-out);
+    position: absolute;
+    z-index: 1;
+    inset: -12px -16px -12px -10px;
+    background: url("../assets/icons/spark.svg?v=3") center / contain no-repeat;
+    filter: drop-shadow(0 1px 2px #24228047);
+    transform: scale(.61);
+    transition: transform var(--settle) var(--spring), filter var(--quick);
   }
   .pointer-spark.active::before {
-    transform: scale(.86);
+    transform: translate(2px, -2px);
+    filter: drop-shadow(0 0 3px #a0cdff) drop-shadow(0 0 5px #8861ff7a);
     animation: glint var(--arrive) var(--ease-out);
   }
   @keyframes glint {
-    from { transform: scale(.62) rotate(-30deg); }
-    42% { transform: scale(1.14) rotate(8deg); }
+    from { transform: scale(.61) rotate(-55deg); }
+    42% { transform: translate(2px, -2px) scale(1.19) rotate(10deg); }
+  }
+  .pointer-pulse {
+    width: 36px;
+    height: 36px;
+    margin: -18px;
+    border-radius: 50%;
+    border: 1.5px solid #7c7aff;
+    box-shadow: inset 0 0 9px #80caff99, 0 0 9px #c687ff88;
+  }
+  .pointer-pulse::before {
+    content: "";
+    position: absolute;
+    inset: calc(50% - 2px);
+    border-radius: 50%;
+    box-shadow: -22px -9px #5788ff, 13px -19px #b77bff, 19px 14px #72cfff, -12px 22px #8660ff;
   }
 }
