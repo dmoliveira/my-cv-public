@@ -261,14 +261,21 @@
             </a>
             <a class="map-shortcut" href="#capabilities" hidden>
               <svg class="skill-orb" viewBox="0 0 36 36" aria-hidden="true">
-                <circle cx="18" cy="18" r="13" fill="#0b4248"/>
-                <g fill="none" stroke="#7de6ce" transform="rotate(-32 18 18)">
-                  <ellipse cx="18" cy="18" rx="7" ry="13"/>
-                  <ellipse cx="18" cy="18" rx="13" ry="6"/>
-                  <path d="M5 18h26M18 5v26"/>
-                  <ellipse cx="18" cy="18" rx="18" ry="4" stroke="#00937a"/>
+                <defs>
+                  <radialGradient id="orb-light" cx=".32" cy=".25" r=".78">
+                    <stop stop-color="#34e4c8"/>
+                    <stop offset=".68" stop-color="#0c5368"/>
+                    <stop offset="1" stop-color="#326ec2"/>
+                  </radialGradient>
+                </defs>
+                <g fill="none" stroke="#99ffe6" transform="rotate(-32 18 18)">
+                  <circle cx="18" cy="18" r="12.5" fill="url(#orb-light)"/>
+                  <ellipse class="meridian" cx="18" cy="18" rx="7" ry="12.5"/>
+                  <ellipse cx="18" cy="18" rx="12.5" ry="6"/>
+                  <path d="M6 18h24M18 6v24"/>
+                  <ellipse cx="18" cy="18" rx="17.5" ry="5" stroke="#68dfff"/>
+                  <ellipse class="satellite" cx="18" cy="18" rx="17.5" ry="5" stroke="white" stroke-width="4" stroke-linecap="round" pathLength="100" stroke-dasharray=".1 99.9"/>
                 </g>
-                <circle cx="31.5" cy="7.5" r="2.6" fill="#007666" stroke="white"/>
               </svg>
               Explore skills in 3D
               <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-6-6 6 6 6-6"/></svg>
@@ -685,7 +692,7 @@
                   </g>
                   <g class="reveal" style="--delay: .94s">
                     <rect x="23" y="202" width="434" height="92" rx="15" fill="#effbf6"/>
-                    <path fill="#007663" d="M52 211q1 11 12 12-11 1-12 12-1-11-12-12 11-1 12-12Z"/>
+                    <path class="spark" fill="#007663" d="M52 211q1 11 12 12-11 1-12 12-1-11-12-12 11-1 12-12Z"/>
                     <g text-anchor="start">
                       <text x="72" y="229" class="ink">AI Assistant · Example reply</text>
                       <text class="ink stream" x="44" y="256">Recent sales of similar homes nearby</text>
@@ -750,9 +757,18 @@
                     <rect class="nodes" x="325" y="111" width="136" height="70" rx="12"/>
                     <text class="small" x="393" y="136">Price</text><text x="393" y="163">&lt; $2m</text>
                   </g>
-                  <use class="reveal" href="#home-pin" x="94" y="247" style="--delay: 1.2s"/>
-                  <use class="reveal" href="#home-pin" x="213" y="268" style="--delay: 1.36s"/>
-                  <use class="reveal" href="#home-pin" x="337" y="241" style="--delay: 1.52s"/>
+                  <g style="--delay: 1.2s">
+                    <ellipse class="echo" cx="94" cy="247" rx="21" ry="9"/>
+                    <use class="reveal" href="#home-pin" x="94" y="247"/>
+                  </g>
+                  <g style="--delay: 1.36s">
+                    <ellipse class="echo" cx="213" cy="268" rx="21" ry="9"/>
+                    <use class="reveal" href="#home-pin" x="213" y="268"/>
+                  </g>
+                  <g style="--delay: 1.52s">
+                    <ellipse class="echo" cx="337" cy="241" rx="21" ry="9"/>
+                    <use class="reveal" href="#home-pin" x="337" y="241"/>
+                  </g>
                 </svg>
               </div>
             </div>
@@ -867,6 +883,7 @@
                   </g>
                   <text class="small" x="105" y="216">Content</text>
                   <text x="90" y="244">Multilingual ads</text>
+                  <circle class="echo" cx="237" cy="171" r="45" style="--delay: .74s"/>
                   <g class="reveal" style="--delay: .58s">
                     <circle class="light" cx="237" cy="171" r="45"/>
                     <text class="ink" x="237" y="166">Hybrid</text>
@@ -1007,6 +1024,10 @@
                 </div>
               </div>
               <div class="map-controls">
+                <button type="button" class="map-motion" role="switch" aria-checked="false">
+                  <span class="switch-track" aria-hidden="true"></span>
+                  <span>Animate<span> globe</span></span>
+                </button>
                 <button type="button" class="map-tour" aria-pressed="false">
                   <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
                     <circle cx="12" cy="12" r="10" pathLength="1"/>

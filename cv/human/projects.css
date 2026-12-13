@@ -59,7 +59,7 @@
   position: relative;
   background:
     radial-gradient(#b0ecdc1c .8px, transparent 1px) center / 18px 18px,
-    radial-gradient(ellipse at center, #15565a, transparent 74%), #092f36;
+    radial-gradient(ellipse at 43% 42%, #0c606a, transparent 68%), #071d31;
 }
 .project-art > svg {
   width: 100%;
@@ -80,6 +80,8 @@
 .project-art .tree { stroke: #0a3c41; stroke-width: 2; }
 .project-art .stream { font-size: 19px; font-weight: 500; }
 .project-art .pulse, .project-art .scan { opacity: 0; }
+.project-art .echo { opacity: 0; stroke: #9effea; stroke-width: 2; }
+#property-search .echo { stroke: #007769; }
 .project-art .target, .project-art .leader {
   stroke: #c7ffec;
   stroke-width: 3;
@@ -112,27 +114,42 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .current .project-art.animate .pulse {
-    stroke: #acffdb;
+    stroke: white;
+    filter: drop-shadow(0 0 4px #47ffe0);
     stroke-width: 4;
     stroke-dasharray: 12 110;
     animation: send-signal .9s ease-in-out var(--delay, .1s);
   }
-  .current .project-art.animate .reveal {
+  .project-art :is(.reveal, .spark, .echo) {
     transform-box: fill-box;
     transform-origin: center;
-    animation: connect-node .5s ease-out var(--delay) backwards;
   }
+  .current .project-art.animate .reveal { animation: connect-node .5s ease-out var(--delay) backwards; }
+  .current .project-art.animate .echo { animation: signal-echo .72s ease-out var(--delay); }
+  .current .project-art.animate .spark { animation: sparkle .85s ease-out 1.12s; }
   .current .project-art.animate .stream {
     transform-box: fill-box;
     animation: stream-line .48s steps(24) 1.28s backwards;
   }
   .current .project-art.animate .stream + .stream { animation-delay: 1.76s; }
-  .current .project-art.animate .scan { animation: scan-photo 1.6s linear; }
+  .current .project-art.animate .scan {
+    filter: drop-shadow(0 2px 5px #52ffda);
+    animation: scan-photo 1.6s linear;
+  }
   /* SVG groups can run animations while hidden. Start the scan on selection. */
   .current .project-art.animate [display="none"] * { animation: none; }
   @keyframes connect-node {
     from { opacity: 0; transform: scale(.92); }
     70% { opacity: 1; transform: scale(1.04); }
+  }
+  @keyframes signal-echo {
+    from { transform: scale(.8); }
+    30% { opacity: .95; }
+    to { opacity: 0; transform: scale(1.65); }
+  }
+  @keyframes sparkle {
+    from { transform: rotate(-90deg); }
+    45% { transform: rotate(-10deg) scale(1.2); filter: drop-shadow(0 0 5px #1addba); }
   }
   @keyframes scan-photo {
     from { transform: translateY(-54px); }
