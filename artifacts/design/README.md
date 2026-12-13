@@ -18,30 +18,27 @@ For headless Chrome, the equivalent Playwright `page.pdf` options are `format: "
 - Published export: `../../assets/social/diego-cv-1200x630.jpg`
 - Critical text and portrait stay inside a 64 px safe zone.
 - The site and card use local Latin variable fonts [DM Sans](https://fonts.google.com/specimen/DM+Sans) and [Newsreader](https://fonts.google.com/specimen/Newsreader). Their SIL Open Font Licences are in `assets/fonts/`.
-- The portrait is the tracked real headshot derivative. Regenerate its high-density WebP with `cwebp -q 88 -resize 720 720 assets/photos/dmz-2.png -o assets/photos/dmz-2-720.webp`.
+- The card combines the original headshot, the DM mark and the large atlas illustration. Regenerate the website’s high-density portrait with `cwebp -q 88 -resize 720 720 assets/photos/dmz-2.png -o assets/photos/dmz-2-720.webp`.
 
 Reproducible export from the repository root:
 
 1. Serve the repository on `http://127.0.0.1:4174`.
-2. Open `/artifacts/design/cv-social-card-1200x630.svg` in headless Chrome with a 1200×630 viewport.
-3. Wait for `document.fonts.ready` and capture an exact 1200×630 PNG screenshot.
-4. Convert it with `sips -s format jpeg -s formatOptions 88` to the published path.
+2. Open `/artifacts/design/cv-social-card-1200x630.svg` in headless Chrome with a 1200×630 viewport and `deviceScaleFactor: 2`.
+3. Wait for `document.fonts.ready` and capture the 2400×1260 PNG screenshot as `social.png`.
+4. Run `sips -z 630 1200 -s format jpeg -s formatOptions 92 social.png --out assets/social/diego-cv-1200x630.jpg`.
 
 The production JPEG must be RGB, exactly 1200×630, and no larger than 400,000 bytes.
 
-## Portrait icon derivatives
+## Website artwork
 
-- Source: `../../assets/photos/dmz-2.png` (square, 1024×1024)
-- Browser favicon: `../../assets/icons/diego-64.png`
-- Apple touch icon: `../../assets/icons/diego-180.png`
+The WebP illustrations and project icons were generated with `codex-image` using the Codex provider, then cropped and compressed. All labels, charts and controls are HTML or SVG. Keep the illustrations out of the print layouts.
 
-Reproducible exports from the repository root on macOS:
+- `assets/illustrations/atlas.webp` and `atlas-small.webp`: 1344×896 and 720×480 versions of the same contour artwork. The portrait and text are separate layers.
+- `melbourne.webp` and `neighbourhood.webp`: 960×320 panoramas, aligned to the top and bottom of the walkthrough canvas respectively.
+- `solar-home.webp` and `timber-interior.webp`: 960×620 scenes. Their SVG overlays use a 480×310 viewBox. Check all four labels and their leader lines after any crop change.
+- `model-layers.webp`: 660×440 illustration for the GDG talk. Keep the focal point centred for the narrow layout.
+- `assets/icons/ml-projects.webp`: 384×384 sheet with four 192×192 tiles, ordered left to right, then top to bottom: tracing, inference, embeddings and ranking.
 
-```sh
-mkdir -p assets/icons
-sips -z 64 64 assets/photos/dmz-2.png --out assets/icons/diego-64.png
-sips -z 180 180 assets/photos/dmz-2.png --out assets/icons/diego-180.png
-sips -g format -g pixelWidth -g pixelHeight assets/icons/diego-64.png assets/icons/diego-180.png
-```
+## Browser and home screen icons
 
-Both outputs must remain square RGB PNGs at their named dimensions. They are deterministic derivatives of the tracked real portrait, not generated likenesses.
+`assets/icons/dm.svg` adapts the navigation monogram for small sizes. Render it at 64×64 on transparency for `diego-64.png`. For `diego-180.png`, use a square background without rounded corners and wrap the two letter paths in `<g transform="translate(4 4) scale(.875)">` before rasterising at 180×180. The device applies its own icon mask.

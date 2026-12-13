@@ -1,6 +1,13 @@
 header {
-  background: linear-gradient(105deg, #fdfdfa, #eaf5f1);
+  isolation: isolate;
+  background: linear-gradient(105deg, #fdfdfa 15%, #f9f7f0 82%);
   border-bottom: 1px solid var(--line);
+}
+header::before {
+  left: 50%;
+  right: 0;
+  z-index: -1;
+  mask-image: linear-gradient(100deg, transparent 30%, #000 67%);
 }
 .bar { padding-block: 0; }
 header .wrap { padding-block: clamp(36px, 4vw, 58px); }
@@ -69,6 +76,12 @@ h1 { font-size: clamp(2.4rem, 5.2vw, 3.7rem); margin: 16px 0 5px; }
 .version-grid li:has(h3 a:hover) h3 a { text-decoration: underline; }
 
 @media (max-width: 880px) {
+  header::before {
+    left: 42%;
+    height: clamp(160px, 42vw, 228px);
+    mask-image: var(--portrait-fade);
+    mask-composite: intersect;
+  }
   .version-grid { grid-template-columns: 1fr; gap: 14px; }
   .version-grid h3 { margin: 12px 0 6px; }
   .version-grid p { margin-bottom: 10px; }

@@ -55,14 +55,23 @@
 .project-copy p + p { margin-top: 10px; }
 .project-art {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   place-items: center;
   position: relative;
   background:
     radial-gradient(#b0ecdc1c .8px, transparent 1px) center / 18px 18px,
     radial-gradient(ellipse at 43% 42%, #0c606a, transparent 68%), #071d31;
 }
-.project-art > svg {
+/* The photos and their animated annotations share one coordinate system. */
+.project-art > :is(img, svg) {
+  grid-area: 1 / 1;
   width: 100%;
+  height: auto;
+  aspect-ratio: 480 / 310;
+}
+.project-art > img { object-fit: contain; object-position: top; }
+#property-search .project-art > img { object-position: bottom; }
+.project-art > svg {
   fill: none;
   stroke-linejoin: round;
   stroke-linecap: round;
@@ -75,13 +84,14 @@
 .project-art .tracks { stroke: #70c5b9; stroke-width: 1.75; }
 .project-art .nodes { fill: #104449; stroke: #7ac6b9; stroke-width: 1.5; }
 .project-art .line-art { stroke: #a2ffde; stroke-width: 2.25; }
-.project-art .light { fill: #a2ffde; filter: drop-shadow(0 0 10px #6affca40); }
+.project-art .light { filter: drop-shadow(0 0 12px #6affca6b); }
 .project-art .ink { fill: #0a3c41; }
 .project-art .tree { stroke: #0a3c41; stroke-width: 2; }
 .project-art .stream { font-size: 19px; font-weight: 500; }
 .project-art .pulse, .project-art .scan { opacity: 0; }
 .project-art .echo { opacity: 0; stroke: #9effea; stroke-width: 2; }
 #property-search .echo { stroke: #007769; }
+#property-search use.reveal { filter: drop-shadow(0 3px 3px #082b2b80); }
 .project-art .target, .project-art .leader {
   stroke: #c7ffec;
   stroke-width: 3;
@@ -91,6 +101,7 @@
 .project-art button.replay { background: #092f36; }
 .scene-switch {
   position: absolute;
+  z-index: 1;
   top: 10px;
   left: 10px;
   display: flex;
@@ -171,7 +182,7 @@
 @media (max-width: 800px) {
   .system-card { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
   .project-art { grid-row: 1; }
-  .project-art > svg { width: min(100%, 500px); }
+  .project-art > :is(img, svg) { width: min(100%, 500px); }
   .project-copy { align-self: start; }
 }
 @media (max-width: 650px) {
