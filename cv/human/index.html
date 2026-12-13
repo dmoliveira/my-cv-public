@@ -142,7 +142,11 @@
             "Hybrid learning to rank with jobseeker behaviour and multilingual job content",
             "LLM observability, tracing and hallucination monitoring",
             "AI guardrails and governance",
-            "MLOps, Amazon SageMaker and Google Cloud Vertex AI"
+            "Python, SQL, Julia, Java, Scala, Rust and R",
+            "PyTorch, scikit-learn, multimodal transformers, decision trees and gradient boosting",
+            "Data pipelines with Apache Spark and Databricks",
+            "Cloud deployment with AWS, Amazon SageMaker and Google Cloud Vertex AI",
+            "DevOps and MLOps with Docker, Kubernetes, Terraform and CI/CD"
           ],
           "alumniOf": [
             {
@@ -170,20 +174,20 @@
 
     <link rel="preload" as="font" href="../../assets/fonts/dm-sans-latin.woff2" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="../site.css?v=3" />
-    <link rel="stylesheet" href="profile.css?v=3" media="screen" />
+    <link rel="stylesheet" href="profile.css?v=4" media="screen" />
     <link rel="stylesheet" href="projects.css?v=3" media="screen" />
     <link rel="stylesheet" href="ranking.css?v=3" media="screen" />
-    <link rel="stylesheet" href="skills.css?v=3" media="screen" />
+    <link rel="stylesheet" href="skills.css?v=4" media="screen" />
     <link rel="stylesheet" href="../results.css?v=3" />
     <link rel="stylesheet" href="../motion.css?v=3" media="screen" />
-    <link rel="stylesheet" href="../print.css?v=3" media="print" />
+    <link rel="stylesheet" href="../print.css?v=4" media="print" />
     <script defer src="../motion.js?v=3"></script>
     <script defer src="../site.js?v=3"></script>
     <script defer src="../charts.js"></script>
     <script defer src="ranking.js?v=3"></script>
     <script defer src="globe.js?v=3"></script>
     <script defer src="markets.js?v=3"></script>
-    <script defer src="skills.js?v=3"></script>
+    <script defer src="skills.js?v=4"></script>
     <script defer src="projects.js"></script>
   </head>
   <body class="concise">
@@ -254,6 +258,11 @@
               I created <a href="#ethos-eval">Ethos Eval</a> to test AI agents and verify fixes faster, cutting weeks from development.
               At SEEK, I led recommendations across nine markets, built <a href="#reranking">Personalised AI Search</a>
               and co-authored <a href="#recognition">ACM RecSys research</a>.
+            </p>
+            <p class="stack-summary print-secondary">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>
+              <span>Python · Julia · PyTorch · AWS · Google Cloud</span>
+              <a href="#toolkit">Skills in practice <span aria-hidden="true">↓</span></a>
             </p>
             <details class="reading-routes print-secondary">
               <summary>
@@ -451,7 +460,7 @@
                 <span class="print-secondary">I then built the LLM fine-tuning and evaluation framework to test a lower-cost model on Amazon SageMaker.</span>
               </li>
               <li class="print-secondary">
-                Led <a href="#listing-features"><strong>Real-time Computer Vision</strong></a> at REA. Designed a Vision LLM to identify <strong>45+ property features</strong> from photos and listing descriptions.
+                Led <a href="#listing-features"><strong>Real-time Computer Vision</strong></a> at REA. Designed a multimodal transformer to identify <strong>45+ property features</strong> from photos and listing descriptions.
               </li>
             </ul>
           </article>
@@ -992,12 +1001,15 @@
       <section class="content-section wrap" id="capabilities" aria-labelledby="capabilities-title">
         <div class="section-heading">
           <h2 id="capabilities-title">AI/ML leadership &amp; technical skills</h2>
-          <a class="section-summary" href="#toolkit">What I use <span aria-hidden="true">↓</span></a>
-          <a class="skills-link" href="https://dmoliveira.github.io/my-cv-public/cv/human/#capabilities">Explore skills in 3D</a>
+          <a class="section-summary" href="#toolkit">Examples <span aria-hidden="true">↓</span></a>
+          <span class="skills-link">
+            <a href="https://dmoliveira.github.io/my-cv-public/cv/human/#toolkit">Skills in practice</a> ·
+            <a href="https://dmoliveira.github.io/my-cv-public/cv/human/#capabilities">Explore skills in 3D</a>
+          </span>
         </div>
 
         <div class="skill-map print-secondary" id="seek-markets">
-          <div class="map-toolbar" hidden>
+          <div class="map-toolbar" id="project-index" hidden>
             <p class="map-intro"><span></span> <span class="map-hint"></span></p>
             <div class="map-modes" role="group" aria-label="Explore skills, markets and projects">
               <button type="button" aria-controls="skill-explorer" data-view="globe">
@@ -1022,7 +1034,7 @@
                 <div class="map-areas" role="group" aria-label="Explore projects by skill">
                   <button type="button" data-area="agents" data-domain="Generative AI" data-title="AI agents &amp; orchestration">
                     <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3q1 8 9 9-8 1-9 9-1-8-8-9 7-1 8-9Zm9-1v6m-3-3h6m-3 12v4m-2-2h4"/></svg>
-                    Agentic AI
+                    AI agents
                   </button>
                   <button type="button" data-area="search" data-domain="Information retrieval" data-title="Search relevance &amp; ranking">
                     <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6"/></svg>
@@ -1098,11 +1110,11 @@
                 <label>
                   <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
                   <span class="sr-only">Search projects, skills or tools</span>
-                  <input type="search" placeholder="Search projects, skills or tools" aria-controls="map-projects" />
+                  <input type="search" placeholder="Search projects, skills or tools" aria-controls="map-projects toolkit-matches" />
                 </label>
                 <span role="status"></span>
                 <div class="map-topics" role="group" aria-label="Filter projects by expertise">
-                  <button type="button">Agentic AI</button>
+                  <button type="button">AI agents</button>
                   <button type="button">AI evals</button>
                   <button type="button">Fine-tuning</button>
                   <button type="button">MLOps</button>
@@ -1110,7 +1122,10 @@
                   <button type="button">Search relevance</button>
                   <button type="button">Recommender systems</button>
                   <button type="button">AI leadership</button>
+                  <button type="button">PyTorch</button>
+                  <button type="button">Cloud</button>
                 </div>
+                <div id="toolkit-matches" hidden><strong>Related skills</strong></div>
               </div>
               <ol id="map-projects">
                 <li data-areas="agents inference">
@@ -1129,7 +1144,7 @@
                   <small>SEEK Asia · JuliaCon</small>
                   <a href="#seek-asia">SEEK Asia homepage</a>
                   <p>Ranked jobs in real time using jobseeker behaviour and multilingual job content.</p>
-                  <span>Hybrid learning to rank · Julia · AWS</span>
+                  <span>Hybrid learning to rank · Julia · Spark · AWS</span>
                 </li>
                 <li data-areas="leadership" data-label="AI strategy">
                   <small>REA Group</small>
@@ -1147,10 +1162,10 @@
                   <small>REA Group</small>
                   <a href="#listing-features">Real-time Computer Vision</a>
                   <p>Designed a multimodal Vision LLM to detect 45+ features from property photos and text.</p>
-                  <span>Model evaluation · Real-time serving</span>
+                  <span>Transformers · Evaluation · Serving</span>
                 </li>
                 <li data-areas="agents mlops" data-label="LLM tracing">
-                  <small>Open source · Python</small>
+                  <small>Open source · Python · Docker</small>
                   <a href="https://github.com/dmoliveira/coding-agent-observability">AI Agent Observability</a>
                   <p>Traced tool calls, p95 latency and token costs. Checked LLM scores against reference labels.</p>
                   <span>OpenTelemetry · Langfuse · LLM-as-judge</span>
@@ -1195,7 +1210,7 @@
                   <small>SEEK</small>
                   <a href="#seek" data-market-link>Global recommendations</a>
                   <p>Led about 10 data scientists. Unified job recommendations for millions across nine markets.</p>
-                  <span>Cross-functional leadership · A/B testing</span>
+                  <span>Team leadership · A/B testing · Databricks</span>
                 </li>
                 <li data-areas="evaluation research" data-label="Offline evals">
                   <small>SEEK · ACM RecSys 2021</small>
@@ -1207,7 +1222,7 @@
                   <small>Open source · Apple Silicon</small>
                   <a href="https://github.com/dmoliveira/llm-server">Local LLM Inference</a>
                   <p>Built a model server that checks memory for weights and KV caches before loading 4-bit LLMs.</p>
-                  <span>Quantisation · MLX-LM · FastAPI</span>
+                  <span>Quantisation · MLX-LM · Python · FastAPI</span>
                 </li>
               </ol>
             </details>
@@ -1237,44 +1252,88 @@
           <dialog class="map-focus" aria-label="Expanded skills map"></dialog>
         </div>
 
-        <h3 class="toolkit-heading print-secondary" id="toolkit">What I use</h3>
+        <div class="toolkit-heading print-secondary" id="toolkit">
+          <h3>Skills in practice</h3>
+          <a class="section-summary" href="#project-index" hidden>Search skills &amp; projects <span aria-hidden="true">↑</span></a>
+        </div>
         <div class="capability-grid">
-          <article class="capability-card team-icon">
-            <h3>Engineering leadership</h3>
-            <p>
-              AI strategy, hiring, mentoring, technical roadmaps, OKRs and cross-functional delivery with Product, Security and Legal.
+          <article class="capability-card server-icon" id="programming">
+            <h3>Programming &amp; data</h3>
+            <p>Python, SQL, Julia, Java, Scala, Rust, R, Apache Spark, NumPy and pandas.</p>
+            <p class="example print-secondary">
+              I wrote a <a href="https://github.com/dmoliveira/FSNER">Java NLP pipeline</a> and a
+              <a href="https://github.com/dmoliveira/dyaml">Scala YAML reader</a>. My
+              <a href="https://github.com/dmoliveira/scikit-learn-in-rust">Rust library</a> lets Python users fit regression models in batches.
             </p>
+            <details class="print-secondary">
+              <summary>More languages &amp; data tools</summary>
+              <p>At RBS Group and Appus I worked on forecasting, classification and text analysis with Hadoop, MapReduce, MongoDB and Redis. My relational database experience includes MySQL, SQL Server and Oracle.</p>
+              <p>My <a href="https://github.com/dmoliveira/dmoliveira.github.io">project library</a> uses TypeScript and Astro. This CV combines HTML, CSS and JavaScript with <a href="https://github.com/dmoliveira/my-cv-public/blob/main/cv/human/globe.js">Three.js and WebGL</a>. I’ve also worked with C++, C#/.NET and Go.</p>
+            </details>
           </article>
-          <article class="capability-card agent-icon">
+          <article class="capability-card research-icon" id="ml-models">
+            <h3>Machine learning &amp; decision models</h3>
+            <p>PyTorch, scikit-learn, transformers, decision trees, random forests and gradient boosting.</p>
+            <p class="example print-secondary">
+              I designed a <a href="#listing-features">multimodal transformer</a> for property photos and built the training pipeline for
+              <a href="detailed/#consumer-models">buyer and renter predictions</a> using decision trees.
+            </p>
+            <details class="print-secondary">
+              <summary>Model comparisons &amp; research</summary>
+              <p>In <a href="https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning">TabRivet</a>, I used Rust and PyTorch’s LibTorch runtime to train neural networks on tabular data. I <a href="https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/blob/main/docs/evaluation.md">compared forecasts</a> with XGBoost, LightGBM and CatBoost on held-out data.</p>
+              <p>My <a href="https://github.com/dmoliveira/learn-python-quick/blob/main/src/learn_python_quick/ml.py#L56">scikit-learn example</a> compares a decision tree and a random forest on the same split. Other work includes TensorFlow, statistical modelling, computer vision and <a href="https://doi.org/10.1109/IJCNN.2009.5178914">neural network forecasting</a>.</p>
+            </details>
+          </article>
+          <article class="capability-card agent-icon" id="ai-engineering">
             <h3>AI agents &amp; generative AI</h3>
-            <p>
-              Agent orchestration, tool calling, memory, guardrails, LLM fine-tuning and retrieval-augmented generation (RAG) evaluation.
+            <p>LLM fine-tuning, tool calling, memory, guardrails, RAG evaluation, GPU inference and cost optimisation.</p>
+            <p class="example print-secondary">
+              I built the <a href="#personalised-agents">AI Assistant runtime</a> at REA. In my
+              <a href="https://github.com/dmoliveira/coding-agent-observability">observability project</a>, I trace tool calls, latency and token costs with OpenTelemetry and Langfuse.
             </p>
-            <p class="tools print-secondary">Google ADK · Model Context Protocol (MCP) · Langfuse · OpenTelemetry</p>
+            <details class="print-secondary">
+              <summary>Agent tools, evaluation &amp; serving</summary>
+              <p>I used Google ADK and optional Model Context Protocol (MCP) tools in a <a href="https://github.com/dmoliveira/adk-travel-agent">travel agent</a>. I test agent behaviour with <a href="#ethos-eval">Ethos Eval</a> and evaluate <a href="https://github.com/dmoliveira/ai-ml-core-notes/blob/main/docs/practice/lab-02-rag.md">retrieval-augmented generation (RAG)</a> at both retrieval and answer stages.</p>
+              <p>My <a href="https://github.com/dmoliveira/llm-server">local inference server</a> uses FastAPI, Pydantic and MLX-LM. It checks memory for quantised models and KV caches before loading them.</p>
+            </details>
           </article>
-          <article class="capability-card chip-icon">
-            <h3>Inference &amp; MLOps</h3>
-            <p>
-              Model serving, GPU inference, quantisation, prompt caching, latency and cost optimisation.
-              <span class="tools">AWS SageMaker · Google Cloud Vertex AI · Docker · Kubernetes</span>
+          <article class="capability-card chip-icon" id="cloud-devops">
+            <h3>Cloud, MLOps &amp; DevOps</h3>
+            <p>AWS (SageMaker), Google Cloud (Vertex AI), Docker, Kubernetes, Terraform and CI/CD.</p>
+            <p class="example print-secondary">
+              I led the <a href="#property-search">AWS launch of Natural Language Search</a> in one month. At GDG Melbourne I showed
+              <a href="#talks">how to fine-tune LLMs on Vertex AI</a>.
             </p>
+            <details class="print-secondary">
+              <summary>Deployment pipelines &amp; infrastructure</summary>
+              <p>At SEEK I used Terraform for infrastructure as code and Buildkite for <a href="detailed/#recommendation-platform">recommendation services on AWS</a>. The stack included Docker, EC2, S3 and Elastic Container Registry (ECR).</p>
+              <p>I use Git, Bash and Linux, with <a href="https://github.com/dmoliveira/scikit-learn-in-rust/blob/main/.github/workflows/ci.yml">GitHub Actions</a> to test Rust code and Python bindings. My <a href="https://github.com/dmoliveira/coding-agent-observability">Docker Compose setup</a> runs Langfuse locally with PostgreSQL, ClickHouse and Redis.</p>
+            </details>
           </article>
-          <article class="capability-card search-icon">
+          <article class="capability-card search-icon" id="search-ranking">
             <h3>Search, recommendations &amp; personalisation</h3>
-            <p>
-              Hybrid retrieval, semantic search, embeddings, learning to rank, collaborative filtering and A/B testing.
-              <span class="tools">Python · SQL · Julia · PyTorch · Spark · Solr</span>
+            <p>Hybrid and semantic search, embeddings, learning to rank, collaborative filtering and A/B testing.</p>
+            <p class="example print-secondary">
+              I deployed a <a href="#seek-asia">Julia ranking service</a> at SEEK. My
+              <a href="https://github.com/dmoliveira/learn-python-quick/blob/main/src/learn_python_quick/deep_learning.py#L86">PyTorch recommender</a> learns which items to suggest from previous interactions.
             </p>
+            <details class="print-secondary">
+              <summary>Retrieval, training &amp; experiments</summary>
+              <p>I used Solr to retrieve jobs for <a href="#reranking">JobsDB Hong Kong</a>, Spark for feature engineering and Databricks to analyse experiments. My work spans distributed training, matrix factorisation and offline evaluation with Precision@K, Recall@K and mean average precision.</p>
+              <p>I built a <a href="https://github.com/dmoliveira/neighbourhood_assistant_hack/blob/main/app.py">semantic search prototype</a> with MiniLM, txtai and Streamlit. Other tools include Elasticsearch, OpenSearch, vector databases and BigQuery.</p>
+            </details>
           </article>
-          <article class="capability-card research-icon print-secondary">
-            <h3>ML research &amp; experimentation</h3>
-            <p>Feature engineering, offline evaluation, online experiments, statistical modelling, NLP, computer vision and multimodal transformers.</p>
-            <p class="tools">R · pandas · scikit-learn · TensorFlow · XGBoost · Databricks · BigQuery</p>
-          </article>
-          <article class="capability-card server-icon print-secondary">
-            <h3>Software &amp; infrastructure</h3>
-            <p>API design, distributed training, event-driven data pipelines, infrastructure as code and CI/CD.</p>
-            <p class="tools">Scala · Java · Rust · FastAPI · Redis · Terraform · Buildkite</p>
+          <article class="capability-card team-icon" id="engineering-leadership">
+            <h3>Engineering leadership</h3>
+            <p>AI strategy, hiring, mentoring, roadmaps, OKRs and governance with Product, Security and Legal.</p>
+            <p class="example print-secondary">
+              I led <a href="#rea">three teams at REA</a>. For the
+              <a href="https://www.linkedin.com/posts/dmztheone_rea-group-unveils-openai-powered-realassist-activity-7401930489135075328-ECX4">AI Assistant launch</a>, I designed the system, mentored the team and worked alongside engineers on delivery and testing.
+            </p>
+            <details class="print-secondary">
+              <summary>Coaching &amp; cross-team delivery</summary>
+              <p>At <a href="#seek">SEEK</a> I worked with teams across Australia, Asia and South America to unify recommendations across nine markets. At REA I coached engineers through design reviews and model evaluations, and worked with Security on release checks.</p>
+            </details>
           </article>
         </div>
       </section>

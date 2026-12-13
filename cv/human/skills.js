@@ -17,6 +17,7 @@
   const find = map.querySelector(".map-find");
   const search = find.querySelector("input");
   const topics = find.querySelectorAll(".map-topics button");
+  const matches = find.querySelector("#toolkit-matches");
   const motion = stage.querySelector(".map-motion");
   const tour = stage.querySelector(".map-tour");
   const expand = stage.querySelector(".map-expand");
@@ -30,7 +31,12 @@
   // Match common abbreviations and both US and Australian spelling.
   const words = text => text.toLowerCase().replace(/ization/g, "isation")
     .replace(/\bgen ?ai\b/g, "generative ai").replace(/\bmachine learning\b/g, "ml")
-    .replace(/\blarge language models?\b/g, "llm").match(/[a-z0-9]+/g) || [];
+    .replace(/\blarge language models?\b/g, "llm").replace(/\bnatural language processing\b/g, "nlp")
+    .replace(/\bagentic(?: ai)?\b/g, "ai agents").replace(/\bsklearn\b/g, "scikit learn")
+    .replace(/\b(ml|dev) ops\b/g, "$1ops").replace(/\b(?:amazon web services|aws)\b/g, "aws cloud")
+    .replace(/\b(?:gcp|google cloud platform)\b/g, "google cloud")
+    .replace(/\bk8s\b/g, "kubernetes").match(/[a-z0-9]+(?:\+\+|#)?/g) || [];
+  const indexWords = text => words(`${text} ${text.replace(/[-/]/g, "")}`);
   let selected = 0, market = 0;
   const current = () => showingMarkets() ? market : selected;
   const choices = () => showingMarkets() ? markets : areas;
@@ -60,7 +66,7 @@
     const keys = item.dataset.areas.split(" ");
     const skills = areas.filter(a => keys.includes(a.dataset.area));
     const text = [item.textContent, item.dataset.label, ...skills.map(a => `${a.textContent} ${a.dataset.domain} ${a.dataset.title}`)].join(" ");
-    const keywords = words(`${text} ${text.replace(/[-/]/g, "")}`);
+    const keywords = indexWords(text);
     const pin = document.createElement("a");
     const label = document.createElement("span");
     pin.className = "map-pin";
@@ -106,6 +112,23 @@
   });
   const groups = areas.map(area => projects.filter(p => p.skills.includes(area)));
 
+  // Search the cards themselves, including collapsed examples. A technology
+  // can have a code sample without being a separate project on the globe.
+  const toolkit = [...document.querySelectorAll(".capability-card")].map(card => {
+    const link = document.createElement("a");
+    link.href = `#${card.id}`;
+    link.textContent = card.querySelector("h3").textContent;
+    matches.append(link);
+    return { link, keywords: indexWords(card.textContent) };
+  });
+  function revealSkill() {
+    // The initial fragment is available before some browsers set :target.
+    const target = document.getElementById(location.hash.slice(1));
+    if (target?.matches(".capability-card")) target.querySelector("details").open = true;
+  }
+  revealSkill();
+  window.addEventListener("hashchange", revealSkill);
+
   function emphasize(project) {
     if (highlight === project) return;
     highlight = project;
@@ -119,17 +142,28 @@
 
   function filter() {
     const terms = words(search.value);
+    // Don't let R, Go or Java match "ranking", "Google" or "JavaScript".
+    const includesTerms = keywords => terms.every(term =>
+      ["r", "go", "java"].includes(term) ? keywords.includes(term) : keywords.some(word => word.startsWith(term))
+    );
     for (const topic of topics) {
       topic.setAttribute("aria-pressed", words(topic.textContent).join(" ") === terms.join(" "));
     }
     let count = 0;
     for (const project of projects) {
-      project.item.hidden = !terms.every(term => project.keywords.some(word => word.startsWith(term)));
+      project.item.hidden = !includesTerms(project.keywords);
       if (!project.item.hidden) count++;
     }
-    find.querySelector("[role=status]").textContent = count
-      ? `${count} of ${projects.length} projects`
-      : "No matches. Try another skill or tool.";
+    let cards = 0;
+    for (const { link, keywords } of toolkit) {
+      link.hidden = !terms.length || !includesTerms(keywords);
+      if (!link.hidden) cards++;
+    }
+    matches.hidden = !cards;
+    const results = [];
+    if (count) results.push(`${count} of ${projects.length} projects`);
+    if (cards) results.push(`${cards} skill ${cards === 1 ? "group" : "groups"}`);
+    find.querySelector("[role=status]").textContent = results.join(" · ") || "No matches. Try another skill or tool.";
   }
 
   function showMap(view, index = selected) {
@@ -179,6 +213,11 @@
   detail.open = true;
   detail.querySelector("summary").hidden = true;
   toolbar.hidden = false;
+  const lookup = document.querySelector(".toolkit-heading a");
+  lookup.hidden = false;
+  lookup.addEventListener("click", () => {
+    if (!find.hidden) search.focus({ preventScroll: true });
+  });
   search.addEventListener("input", filter);
   for (const topic of topics) {
     topic.addEventListener("click", () => {
@@ -792,6 +831,7 @@
     const view = linkedView();
     if (view) {
       showMap(...view);
+      if (!find.hidden) search.focus({ preventScroll: true });
       // Only travel between sections. Keep controls steady on a view change.
       alignMap(visible ? "instant" : "auto");
     }

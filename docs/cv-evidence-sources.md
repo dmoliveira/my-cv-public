@@ -14,7 +14,7 @@ The concise CV highlights team size, time to production, the JobsDB interaction 
 | Natural Language Search | One month | First deployment on AWS of REA’s first natural language property search in 25+ years; subsequent fine-tuning trials are separate | Deployment confirmed on 2026-08-05; REA milestone supplied by Diego on 2026-12-13 |
 | Personalised AI Search | 14% lift | Overall user interaction in one A/B test of JobsDB Hong Kong’s first Personalised AI Search. The first applies to JobsDB in that market. | Diego’s notes and clarifications on 2026-12-12 and 2026-12-13 |
 | Experimentation | Estimated 150–200 A/B tests | Across search, ranking and recommendations over seven years at SEEK (2017–2024) | Updated estimate from Diego on 2026-12-12 |
-| Agentic AI | First real-time conversational AI for realestate.com.au | Production agent framework and runtime with tool access, guardrails and request/response contracts; memory design, evaluation and vendor comparison | Confirmed by Diego on 2026-08-05 |
+| AI agents | First real-time conversational AI for realestate.com.au | Production agent framework and runtime with tool access, guardrails and request/response contracts; memory design, evaluation and vendor comparison | Confirmed by Diego on 2026-08-05 |
 | AI Assistant release | Available to millions of consumers | Rollout audience, not a count of active users or conversations. “Record time” describes the team’s launch, not the one-month search deployment. | Diego’s description on 2026-12-13; REA confirms platform availability below |
 | Real-time Computer Vision | 45+ property features | Multimodal transformer using photos and listing descriptions; examples include solar panels, pools, fireplaces and floorboards | Diego’s working notes and Vision LLM terminology supplied on 2026-12-13 |
 | SEEK leadership | AI Lead for Recommendations | Functional responsibility as AI / Data Scientist Manager. Teams in Australia, Asia and South America are distinct from the nine recommendation markets. | Scope supplied by Diego on 2026-12-13 |
@@ -82,6 +82,19 @@ The [saved LinkedIn skills page](../assets/images/2025-12-Linkedin-Skills.png) i
 | Travel date planner | [Agent definition](https://github.com/dmoliveira/adk-travel-agent/blob/main/app/agent.py) combines Google ADK, date calculations, web search and optional MCP tools. |
 | Coding tools | [ailoop state management](https://github.com/dmoliveira/ailoop/blob/main/src/ailoop/state.py) uses Python. The [image CLI](https://github.com/dmoliveira/codex-image-cli/blob/main/src/api.rs) uses Rust. |
 | Machine learning | [PyTorch example](https://github.com/dmoliveira/pytorch-tome/blob/main/train_nn.py) includes training, evaluation and early stopping. |
+
+The [skills in practice](https://dmoliveira.github.io/my-cv-public/cv/human/#toolkit) section adds six groups of examples to the searchable index. The 16 projects pinned to the globe are a selection. The index also searches the text of the six groups, including their expandable examples. The concise print view uses the short skills summaries.
+
+Additional evidence reviewed on 2026-12-13:
+
+| Skill | Source and scope |
+|---|---|
+| Programming and data | [DYAML](https://github.com/dmoliveira/dyaml) is Diego’s Scala YAML reader. [FS-NER](https://github.com/dmoliveira/FSNER) is his Java research implementation. The [project library](https://github.com/dmoliveira/dmoliveira.github.io) uses TypeScript. The saved LinkedIn experience and skills pages also cover Apache Spark, Hadoop, MapReduce, SQL databases, C++, Linux and Git. |
+| Decisions and prediction | Diego’s REA notes describe a training pipeline for decision-tree models for buyer and renter predictions, with Vertex AI deployment options explored. His separate [scikit-learn example](https://github.com/dmoliveira/learn-python-quick/blob/main/src/learn_python_quick/ml.py#L56) compares a decision tree with a random forest. |
+| Neural networks and boosted trees | [TabRivet](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning) uses PyTorch’s LibTorch runtime from Rust. Its [evaluation](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/blob/main/docs/evaluation.md) compares held-out regression forecasts with XGBoost, LightGBM and CatBoost. These are independent experiments, separate from the SEEK ranking service. |
+| ML libraries and CI | [Scikit-learn in Rust](https://github.com/dmoliveira/scikit-learn-in-rust) includes streaming ridge regression and NumPy bindings. Its [GitHub Actions workflow](https://github.com/dmoliveira/scikit-learn-in-rust/blob/main/.github/workflows/ci.yml) tests both Rust and Python. This is an independent library. |
+| Cloud and DevOps | Diego’s SEEK notes describe Docker, Terraform, Buildkite, EC2, S3 and ECR. The separate [observability project](https://github.com/dmoliveira/coding-agent-observability) uses Docker Compose with Langfuse, PostgreSQL, ClickHouse and Redis. |
+| Leadership | Diego’s [move from SEEK to REA](https://www.linkedin.com/posts/dmztheone_after-seven-rewarding-years-at-seek-where-activity-7190518766366003200-i6J0) and his launch post below describe team leadership and hands-on delivery. Posts discussing other authors’ tools are not evidence of implementation. |
 
 ### Selected merged pull requests
 

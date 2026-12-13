@@ -38,7 +38,7 @@ Previously Senior Tech Lead, Machine Learning (April 2024 – July 2025).
 - Met **1–2 second response targets** with streaming and prompt caching. Monitored time to first token, throughput, end-to-end latency and inference cost per token.
 - Introduced offline quality and safety tests, live hallucination monitoring, tracing, audit logs and rate limits. Partnered with Security to pass penetration testing.
 - Led **Real-time Computer Vision** from data labelling through evaluation and serving. Designed a Vision LLM that combines photos and listing descriptions to identify **45+ property features**, including solar panels and fireplaces.
-- Rebuilt homepage recommendations with matrix factorisation and sliding training windows. Led the replacement of buyer and renter models, developing the training pipeline and exploring deployment on Vertex AI.
+- Rebuilt homepage recommendations with matrix factorisation and sliding training windows. Led the replacement of buyer and renter models with decision trees, built the training pipeline and explored deployment on Google Cloud Vertex AI.
 
 ### AI Lead for Recommendations · [SEEK](https://au.seek.com/about)
 
@@ -50,6 +50,7 @@ Melbourne, Australia · March 2017 — April 2024
 - Unified recommendations for millions of users across Australia, New Zealand and **seven Asian markets**. Market-specific tests showed **5–10× gains in a primary recommendation metric**, peaking at 12× in one market.
 - Built a [**hybrid learning-to-rank model**](https://dmoliveira.github.io/my-cv-public/cv/human/#seek-asia) that combined jobseeker behaviour with multilingual job content to personalise the SEEK Asia homepage.
 - Used Spark to extract features and distributed collaborative filtering to shortlist jobs. The Julia ranking service processed **over 100,000 features in 250 ms** in the [example I reported for JuliaCon](https://juliacon.org/2018/talks.html#:~:text=Diego%20Marinho%20de%20Oliveira).
+- Deployed the Julia service on AWS. Used Docker, Terraform and Buildkite for infrastructure and delivery.
 - Replaced an error-prone email batch process with event-driven pipelines.
 - Evaluated search relevance offline with Precision@K, Recall@K and mean average precision. Load-tested recommendations against a response target of about 500 ms.
 - Co-developed a Reliability Score to help teams prioritise fixes to offline recommender tests. Studied how gaps in candidate activity data can introduce bias in job recommendations.
@@ -95,16 +96,21 @@ Led a team building real-time recommendations for candidates and employers with 
 
 ## Leadership & technical skills
 
-[Explore 16 projects across eight skills in 3D](https://dmoliveira.github.io/my-cv-public/cv/human/#capabilities) · [Map SEEK’s nine recommendation markets](https://dmoliveira.github.io/my-cv-public/cv/human/#seek-markets) · [Search the project index](https://dmoliveira.github.io/my-cv-public/cv/human/#project-index) · [What I use](https://dmoliveira.github.io/my-cv-public/cv/human/#toolkit)
+[Skills in practice](https://dmoliveira.github.io/my-cv-public/cv/human/#toolkit) · [Search skills and projects](https://dmoliveira.github.io/my-cv-public/cv/human/#project-index) · [Explore 16 projects in 3D](https://dmoliveira.github.io/my-cv-public/cv/human/#capabilities) · [Map SEEK’s nine recommendation markets](https://dmoliveira.github.io/my-cv-public/cv/human/#seek-markets)
 
 - [**AI engineering leadership**](https://dmoliveira.github.io/my-cv-public/cv/human/#skill-leadership): AI strategy, organisational design, hiring, mentoring, technical roadmaps, OKRs and cross-functional delivery with Product, Security and Legal.
 - [**AI agents and generative AI**](https://dmoliveira.github.io/my-cv-public/cv/human/#skill-agents): agent orchestration, Google ADK, Model Context Protocol (MCP), tool calling, context management, memory, structured outputs and guardrails.
 - [**LLM inference and serving**](https://dmoliveira.github.io/my-cv-public/cv/human/#skill-inference): fine-tuning, GPU inference, quantisation, KV caches, streaming, latency and cost optimisation.
 - [**Evaluation and observability**](https://dmoliveira.github.io/my-cv-public/cv/human/#skill-evaluation): model ablations, retrieval-augmented generation (RAG) evaluation, LLM-as-judge, offline benchmarks, online experimentation, OpenTelemetry and Langfuse.
 - [**Search relevance**](https://dmoliveira.github.io/my-cv-public/cv/human/#skill-search), [**recommendations and personalisation**](https://dmoliveira.github.io/my-cv-public/cv/human/#skill-ranking): information retrieval, embeddings, hybrid and semantic search, learning to rank, reranking, sequential recommenders and collaborative filtering.
-- **Data science:** Python, SQL, Julia, R, pandas, PyTorch, TensorFlow, scikit-learn, XGBoost, Spark, statistical modelling, NLP, multimodal transformers and distributed training.
-- **Engineering:** Scala, Java, Go, [Rust](https://github.com/dmoliveira/codex-image-cli), FastAPI, Pydantic and [semantic search with txtai and Streamlit](https://github.com/dmoliveira/neighbourhood_assistant_hack).
-- **Cloud and MLOps:** AWS, SageMaker, GCP, Vertex AI, BigQuery, Databricks, Docker, Kubernetes, Terraform, Buildkite, CI/CD, Solr, OpenSearch, Redis and vector databases.
+
+| Technical skills | Where I used them |
+|---|---|
+| **Programming** · Python, Julia, Java, Scala, Rust, R, SQL, Go, TypeScript | [Learning to rank in Julia](https://github.com/dmoliveira/MLRanking.jl), [Java NLP pipeline](https://github.com/dmoliveira/FSNER), [Scala YAML reader](https://github.com/dmoliveira/dyaml) and [streaming ML in Rust with Python bindings](https://github.com/dmoliveira/scikit-learn-in-rust). |
+| **ML and decision models** · PyTorch, TensorFlow, scikit-learn, transformers, statistical modelling | [Multimodal property classification](https://dmoliveira.github.io/my-cv-public/cv/human/#listing-features), [decision trees vs random forests](https://github.com/dmoliveira/learn-python-quick/blob/main/src/learn_python_quick/ml.py#L56) and [TabRivet’s comparison of neural networks with XGBoost, LightGBM and CatBoost](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/blob/main/docs/evaluation.md). |
+| **Data and retrieval** · Spark, Databricks, BigQuery, pandas, NumPy, Solr, OpenSearch, Redis, vector databases | Feature engineering and distributed training at SEEK, [JobsDB reranking](https://dmoliveira.github.io/my-cv-public/cv/human/#reranking) and a [semantic search prototype with MiniLM, txtai and Streamlit](https://github.com/dmoliveira/neighbourhood_assistant_hack). |
+| **Cloud and MLOps** · AWS, SageMaker, Google Cloud (GCP), Vertex AI, Docker, Kubernetes, FastAPI, Pydantic | [Property search deployment on AWS](https://dmoliveira.github.io/my-cv-public/cv/human/#property-search), [Vertex AI fine-tuning talk](https://www.youtube.com/watch?v=1HZv7SJI48w) and [local model serving](https://github.com/dmoliveira/llm-server). |
+| **DevOps** · Terraform, Buildkite, GitHub Actions, Docker Compose, Linux, Git | [Infrastructure and delivery at SEEK](https://dmoliveira.github.io/my-cv-public/cv/human/detailed/#recommendation-platform), [CI for Rust and Python](https://github.com/dmoliveira/scikit-learn-in-rust/blob/main/.github/workflows/ci.yml) and [self-hosted agent tracing](https://github.com/dmoliveira/coding-agent-observability). |
 
 ## Education
 

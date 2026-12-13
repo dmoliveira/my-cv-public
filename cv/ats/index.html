@@ -16,7 +16,7 @@
     <link rel="preload" as="font" href="../../assets/fonts/dm-sans-latin.woff2" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="../site.css?v=3" />
     <link rel="stylesheet" href="../documents.css?v=3" media="screen" />
-    <link rel="stylesheet" href="../print.css?v=3" media="print" />
+    <link rel="stylesheet" href="../print.css?v=4" media="print" />
     <script defer src="../site.js?v=3"></script>
   </head>
   <body id="top" class="ats">
@@ -90,9 +90,9 @@
             <li>Met <strong>1–2 second response targets</strong> for the AI Assistant. Cached prompts and tracked per-token inference costs, time to first token, throughput and end-to-end latency.</li>
             <li>Implemented offline agent evaluation, guardrails, live hallucination monitoring, tracing, audit logs and rate limits. Partnered with Security to pass penetration testing.</li>
             <li>Built REA’s first <strong>Natural Language Search in 25+ years</strong>, using a large language model (LLM) to convert requests into property filters. Led the first AWS deployment in <strong>one month</strong>.</li>
-            <li>Built an LLM fine-tuning and evaluation framework for query understanding. Led lower-cost model trials on Amazon SageMaker.</li>
-            <li>Led the <strong>Real-time Computer Vision</strong> project from labelling and training to evaluation and serving. Designed a Vision LLM to extract <strong>45+ property features</strong> from photos and listing text.</li>
-            <li>Rebuilt homepage recommendations using matrix factorisation and sliding training windows. Led the replacement of buyer and renter models and explored deployment on Google Cloud Vertex AI.</li>
+            <li>Built an LLM fine-tuning and evaluation framework. Led lower-cost model trials on Amazon SageMaker.</li>
+            <li>Led <strong>Real-time Computer Vision</strong> from labelling and training to evaluation and serving. Designed a Vision LLM using a multimodal transformer to extract <strong>45+ property features</strong> from photos and listing text.</li>
+            <li>Rebuilt homepage recommendations with matrix factorisation and sliding training windows. Led the replacement of buyer and renter models with decision trees and explored deployment on Google Cloud Vertex AI.</li>
           </ul>
         </article>
 
@@ -105,7 +105,7 @@
             <li>Ran an estimated <strong>150–200 A/B tests</strong> over seven years at SEEK across search, ranking and recommendations.</li>
             <li>Unified homepage, email and push recommendations for millions of users across Australia, New Zealand and seven Asian markets. Market-specific tests showed <strong>5–10× gains in a primary recommendation metric</strong>, peaking at 12× in one market.</li>
             <li>Built a <strong>hybrid learning-to-rank model</strong> that combined jobseeker behaviour with multilingual job content for the SEEK Asia homepage. The Julia service processed <strong>over 100,000 features in 250 ms</strong> in the <a href="https://juliacon.org/2018/talks.html#:~:text=Diego%20Marinho%20de%20Oliveira">JuliaCon example</a>.</li>
-            <li>Used Spark for feature engineering. Replaced batch email recommendations with an event-driven pipeline.</li>
+            <li>Used Spark for feature engineering and deployed the Julia ranker on AWS. Worked with Docker, Terraform and Buildkite. Replaced batch email recommendations with an event-driven pipeline.</li>
             <li>Co-developed a Reliability Score for offline recommender tests and studied bias in job recommendations.</li>
           </ul>
         </article>
@@ -121,7 +121,7 @@
         <article id="earlier-career">
           <h3>Earlier Experience</h3>
           <ul>
-            <li><strong>Machine Learning Engineer</strong>, RBS Group / Appus (2013–2015) — recommendations, NLP and forecasting.</li>
+            <li><strong>Machine Learning Engineer</strong>, RBS Group / Appus (2013–2015) — NLP and forecasting in Python and Scala.</li>
             <li><strong>Machine Learning Specialist</strong>, Zunnit Technologies (2013) — retrieval and content recommendations.</li>
             <li><strong>Software Engineer</strong>, Vale / Visagio (2012–2013) — real-time supply management software.</li>
             <li><strong>Software Analyst</strong>, TOTVS (2009–2010) — HR software in C#/.NET.</li>
@@ -133,12 +133,14 @@
       <section aria-labelledby="skills-title">
         <h2 id="skills-title">Technical &amp; Leadership Skills</h2>
         <p><strong>AI engineering leadership:</strong> technical strategy, hiring, mentoring, cross-functional delivery, OKRs and AI governance.</p>
-        <p><strong>Generative AI and agentic AI:</strong> agent orchestration, context management, long-term memory, tool calling, structured outputs, guardrails, LLM fine-tuning, Google ADK and Model Context Protocol (MCP).</p>
+        <p><strong>Generative AI and AI agents:</strong> orchestration, context management, long-term memory, tool calling, structured outputs, guardrails, LLM fine-tuning, Google ADK and Model Context Protocol (MCP).</p>
         <p><strong>Evaluation and observability:</strong> agent safety, model ablations, retrieval-augmented generation (RAG) evaluation, online experimentation, OpenTelemetry and Langfuse.</p>
         <p><strong>Model serving:</strong> GPU inference, quantisation, prompt caching, throughput, latency and cost optimisation.</p>
         <p><strong>Search, recommendations and personalisation:</strong> search relevance, information retrieval, embeddings, hybrid and semantic search, learning to rank, reranking, Precision@K, Recall@K and mean average precision.</p>
-        <p><strong>ML engineering:</strong> Python, SQL, Julia, Scala, Java, R, Rust, FastAPI, pandas, PyTorch, TensorFlow, scikit-learn, XGBoost, transformers, NLP, computer vision and distributed training.</p>
-        <p><strong>Cloud and MLOps:</strong> AWS, SageMaker, Google Cloud (GCP), Vertex AI, BigQuery, Docker, Kubernetes, Terraform, CI/CD, Spark, Databricks, Solr, OpenSearch, Redis and vector databases.</p>
+        <p><strong>Programming and APIs:</strong> Python, SQL, Julia, Java, Scala, Rust, R, FastAPI, Pydantic, NumPy and pandas.</p>
+        <p><strong>ML and decision models:</strong> PyTorch, TensorFlow, scikit-learn, transformers, decision trees, random forests, gradient boosting (XGBoost), NLP, computer vision and distributed training.</p>
+        <p><strong>Cloud, MLOps and DevOps:</strong> AWS (SageMaker, EC2, S3), Google Cloud (GCP, Vertex AI), Docker, Kubernetes, Terraform, CI/CD, Buildkite and GitHub Actions.</p>
+        <p><strong>Data platforms:</strong> Apache Spark, Databricks, BigQuery, Solr, OpenSearch, Redis and vector databases.</p>
       </section>
 
       <section aria-labelledby="projects-title">
