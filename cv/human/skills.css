@@ -55,6 +55,7 @@
   cursor: grab;
 }
 .globe canvas:active { cursor: grabbing; }
+.globe .planet { z-index: -1; pointer-events: none; }
 .map-areas {
   position: absolute;
   inset: 0;
@@ -209,6 +210,7 @@ html:has(.map-focus[open]) { overflow: hidden; }
   margin-top: 6px;
   text-wrap: pretty;
 }
+.map-focus .map-skill h3 { font-size: clamp(1.64rem, 2.05vw, 1.9rem); }
 .map-detail ol {
   list-style: none;
   margin: 0;
@@ -315,7 +317,8 @@ html:has(.map-focus[open]) { overflow: hidden; }
 }
 .explorer:not([data-view="globe"]) li::before { display: none; }
 .explorer[data-view="index"] .map-tags { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 14px; margin-top: auto; }
-.map-tags button {
+.map-topics { display: flex; flex: 1 0 100%; flex-wrap: wrap; gap: 6px; }
+.map-tags button, .map-topics button {
   min-height: 34px;
   font-size: .8rem;
   border-radius: 18px;
@@ -324,7 +327,9 @@ html:has(.map-focus[open]) { overflow: hidden; }
   color: var(--deep);
   border: 1px solid transparent;
 }
-.map-tags button:hover { border-color: var(--accent); }
+.map-topics button { background: white; border-color: #bbd1cd; }
+.map-topics [aria-pressed="true"] { color: white; background: var(--deep); border-color: var(--deep); }
+.map-tags button:hover, .map-topics button:hover { border-color: var(--accent); }
 
 .map-tour[aria-pressed="true"] circle {
   stroke-dasharray: 1;
@@ -392,6 +397,7 @@ html:has(.map-focus[open]) { overflow: hidden; }
 }
 @media (min-width: 981px) and (max-width: 1199px) {
   /* Leave enough room for the longest skill without moving the controls. */
+  .skill-map > .explorer .map-stage { grid-template-rows: minmax(490px, 1fr) auto; }
   .skill-map > .explorer[data-view="globe"] .map-detail { padding-block: 20px 8px; }
   .skill-map > .explorer[data-view="globe"] li { padding-block: 11px; }
   .skill-map > .explorer[data-view="globe"] li::before { top: 12px; }

@@ -63,7 +63,7 @@
       </header>
       <p class="profile">
         I’ve spent <strong>10+ years</strong> building search, recommendations and personalisation systems.
-        I led three teams at REA Group and built the runtime for realestate.com.au’s <a href="https://dmoliveira.github.io/my-cv-public/cv/human/#personalised-agents">AI Assistant</a>.
+        I led three teams at REA Group and built the production LLM runtime for realestate.com.au’s <a href="https://dmoliveira.github.io/my-cv-public/cv/human/#personalised-agents">AI Assistant</a>.
         At SEEK, I built JobsDB Hong Kong’s first Personalised AI Search. An A/B test showed a
         <a href="#jobsdb"><strong>14% lift in overall user interaction</strong></a>.
       </p>
@@ -94,9 +94,9 @@
         <h3>AI Assistant and personalised AI strategy</h3>
         <ul class="achievement-list">
           <li>Designed and led engineering for realestate.com.au’s first real-time <a href="https://www.rea-group.com/about-us/news-and-insights/media-releases/ai-assistant-supporting-the-australian-property-journey-as-realestate-com-au-launches-nextgen-now-showcase/">AI Assistant</a>. We launched in record time and made it available to <strong>millions of consumers</strong> on the web, iOS and Android.</li>
-          <li>Built the agent framework and runtime. Defined how tools return property valuations and local market data so the assistant can explain changes in a home’s estimated value.</li>
+          <li>Designed and built the agent framework, including tool calling and API contracts. The assistant uses valuations and local market data to explain changes in a home’s estimated value.</li>
           <li>Helped shape REA Group’s strategy for personalised AI agents. Prioritised tool integrations and compared long-term memory providers, weighing quality, safety, latency and cost.</li>
-          <li>Tested quality and safety offline. Monitored hallucinations and user satisfaction in production.</li>
+          <li>Ran offline agent evaluations for quality and safety. Monitored hallucinations and user satisfaction in production.</li>
           <li>Met <strong>1–2 second response targets</strong>. Streamed answers, cached prompts and tracked cost per token, time to first token, throughput and end-to-end latency.</li>
           <li>Introduced tracing, audit logs, rate limits and guardrails. Partnered with Security and Legal on release controls. The service passed penetration testing.</li>
         </ul>
@@ -104,13 +104,13 @@
         <h3>Natural Language Search for property</h3>
         <ul class="achievement-list">
           <li>Built REA’s first <a href="https://dmoliveira.github.io/my-cv-public/cv/human/#property-search">Natural Language Search</a> in 25+ years. The LLM translates requests into location, bedroom and price filters. Led the first deployment to <strong>AWS in one month</strong>.</li>
-          <li>Paired queries with expected filters to test model accuracy. Built the fine-tuning and evaluation framework and led trials of a lower-cost model on <strong>Amazon SageMaker</strong>.</li>
+          <li>Built an LLM fine-tuning and evaluation framework for query understanding. Tested structured outputs against expected filters and led lower-cost model trials on <strong>Amazon SageMaker</strong>.</li>
           <li>Shared our Vertex AI fine-tuning and evaluation methods at <a href="https://www.youtube.com/watch?v=1HZv7SJI48w">GDG Melbourne</a>.</li>
         </ul>
 
         <h3>Real-time Computer Vision, recommendations and prediction</h3>
         <ul class="achievement-list">
-          <li>Designed a <a href="https://dmoliveira.github.io/my-cv-public/cv/human/#listing-features">Vision LLM</a> that combines photos and listing descriptions to identify <strong>45+ property features</strong> in real time. Led data labelling, model evaluation and serving.</li>
+          <li>Designed a multimodal <a href="https://dmoliveira.github.io/my-cv-public/cv/human/#listing-features">Vision LLM</a> that identifies <strong>45+ property features</strong> from photos and text. Led data labelling, evaluation and real-time model serving.</li>
           <li>Rebuilt homepage recommendations with matrix factorisation. Wrote the sliding-window training pipeline and defined the offline tests and service API for comparing model versions.</li>
           <li>Led the replacement of buyer and renter prediction models, developing the training pipeline and exploring new features and deployment options on Google Cloud Vertex AI.</li>
         </ul>
@@ -144,7 +144,7 @@
           <li>Replaced an error-prone email batch process with event-driven pipelines. Load-tested real-time recommendations against a service response target of <strong>about 500 ms</strong>.</li>
         </ul>
 
-        <h3>How I evaluated search and recommendations</h3>
+        <h3>Search relevance, offline evaluation and online experimentation</h3>
         <ul class="achievement-list">
           <li>Ran an estimated <strong>150–200 A/B tests</strong> over seven years at SEEK to guide changes to job search, ranking and recommendations. Evaluated relevance offline using mean average precision, Precision@K and Recall@K.</li>
           <li>Built test assignment rules and analysed results by market and user segment in Databricks.</li>
@@ -228,10 +228,10 @@
 
       <h2 id="skills">Leadership &amp; technical skills <a class="skills-link" href="https://dmoliveira.github.io/my-cv-public/cv/human/#capabilities">Explore skills in 3D</a></h2>
       <div class="capability-grid">
-        <p><strong>Engineering leadership:</strong> AI strategy, team design, hiring, mentoring, product roadmaps, OKRs and AI governance.</p>
-        <p><strong>Agentic AI:</strong> orchestration, tool calling, APIs, memory, structured outputs, guardrails, RAG evaluation and tracing.</p>
-        <p><strong>Modelling and inference:</strong> LLM fine-tuning, multimodal transformers, GPU inference, quantisation, caching and cost optimisation.</p>
-        <p><strong>Search, recommendations and personalisation:</strong> embeddings, hybrid retrieval, learning to rank, collaborative filtering and A/B testing.</p>
+        <p><strong>Engineering leadership:</strong> AI strategy, hiring, mentoring, cross-functional delivery, roadmaps, OKRs and AI governance.</p>
+        <p><strong>Agentic AI:</strong> agent orchestration, context management, tool calling, memory, guardrails, RAG evaluation, Google ADK and MCP.</p>
+        <p><strong>Model serving and inference:</strong> LLM fine-tuning, multimodal transformers, GPU inference, quantisation, prompt caching and cost optimisation.</p>
+        <p><strong>Search, recommendations and personalisation:</strong> embeddings, hybrid retrieval, semantic search, learning to rank, collaborative filtering and A/B testing.</p>
         <p><strong>Cloud and MLOps:</strong> AWS, Google Cloud, Kubernetes, Docker, Terraform, CI/CD, Databricks, BigQuery, Spark, Solr and Redis.</p>
         <p><strong>Engineering:</strong> Python, SQL, Julia, Scala, Java, R, Rust, PyTorch, TensorFlow, scikit-learn, XGBoost, FastAPI and Pydantic.</p>
       </div>
