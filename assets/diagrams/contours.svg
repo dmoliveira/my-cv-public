@@ -1,4 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 780 500" preserveAspectRatio="none" fill="none">
+  <style>
+    #current:target { animation: flow 3.8s ease-in-out both; }
+    @keyframes flow {
+      0% { opacity: 0; stroke-dashoffset: 240; }
+      20%, 78% { opacity: .8; }
+      100% { opacity: 0; stroke-dashoffset: -350; }
+    }
+  </style>
   <defs>
     <linearGradient id="fade">
       <stop offset="0" stop-color="#087766" stop-opacity="0"/>
@@ -6,8 +14,8 @@
       <stop offset=".58" stop-color="#087766" stop-opacity=".44"/>
       <stop offset="1" stop-color="#087766" stop-opacity=".6"/>
     </linearGradient>
-    <path id="line" d="M0 455C211 480 182 93 395 232S640 157 860 68" stroke="url(#fade)" stroke-width=".9"/>
-    <g id="set">
+    <path id="line" d="M0 455C211 480 182 93 395 232S640 157 860 68"/>
+    <g id="set" stroke="url(#fade)" stroke-width=".9">
       <use xlink:href="#line"/>
       <use xlink:href="#line" transform="translate(5 9) scale(1 .99)"/>
       <use xlink:href="#line" transform="translate(10 18) scale(1 .98)"/>
@@ -26,5 +34,11 @@
     <use xlink:href="#set" transform="translate(175 269) scale(1 .65)"/>
     <use xlink:href="#set" transform="translate(200 299) scale(1 .60)"/>
     <use xlink:href="#set" transform="translate(225 327) scale(1 .55)"/>
+    <g id="current" opacity="0" stroke="#008473" stroke-linecap="round" stroke-width="6">
+      <use xlink:href="#line" stroke-dasharray=".1 326"/>
+      <use xlink:href="#line" transform="translate(50 88) scale(1 .90)" stroke-dasharray=".1 249"/>
+      <use xlink:href="#line" transform="translate(125 203) scale(1 .75)" stroke-dasharray=".1 275"/>
+      <use xlink:href="#line" transform="translate(200 299) scale(1 .60)" stroke-dasharray=".1 228"/>
+    </g>
   </g>
 </svg>

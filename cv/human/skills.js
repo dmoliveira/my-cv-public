@@ -12,6 +12,7 @@
   const heading = map.querySelector(".map-skill");
   const find = map.querySelector(".map-find");
   const search = find.querySelector("input");
+  const motion = stage.querySelector(".map-motion");
   const tour = stage.querySelector(".map-tour");
   const expand = stage.querySelector(".map-expand");
   const dialog = map.querySelector("dialog");
@@ -25,6 +26,8 @@
   let highlight;
   let visible = false;
   let played = false;
+  let moving = !reduced.matches;
+  let seconds = 0, lastFrame, pointer;
   let drag, draggedLink, frame, flight, timer, remaining;
   let angle = 0, pitch = 0;
   let width, height, radius, compact, anchors, inset;
@@ -84,7 +87,7 @@
       p.item.classList.toggle("highlight", p === project);
     }
     for (const area of areas) area.classList.toggle("related", !!project?.skills.includes(area));
-    if (width && !flight && !stage.hidden) draw();
+    if (width && !flight && !stage.hidden) draw(false);
   }
 
   function filter() {
@@ -109,7 +112,7 @@
       button.setAttribute("aria-pressed", button.dataset.view === explorer.dataset.view);
     }
     if (browsing) {
-      stopFlight();
+      stopAnimation();
       emphasize(null);
       filter();
     } else select(index);
@@ -143,13 +146,13 @@
     });
   }
 
-  // A shallow relief of luminous dots follows curved latitude bands. Build
-  // world coordinates once, then rotate them with the project anchors.
+  // A relief of luminous dots follows curved latitude bands. The surface can
+  // spin independently of the meridians that carry the interactive labels.
   const surface = [];
   const shades = [];
-  for (let i = 0; i < 24; i++) {
-    const t = i / 23;
-    shades.push(`rgba(${64 + 154 * t},${170 + 85 * t},${213 + 26 * t},${.07 + .9 * t})`);
+  for (let i = 0; i < 32; i++) {
+    const t = i / 31;
+    shades.push(`rgba(${39 + 172 * t ** 2},${142 + 113 * Math.sqrt(t)},255,${.09 + .91 * t})`);
   }
   function buildSurface() {
     for (let row = 1; row < 94; row++) {
@@ -161,17 +164,16 @@
           + .18 * Math.cos(lon) + .036 * Math.cos(6 * lon + 3 * lat);
         const phi = lat + Math.cos(lat) * wave;
         const ridge = .5 + .5 * Math.sin(15 * lat - 2 * lon + 2.2 * Math.sin(3 * lon + lat));
-        const r = .97 + .026 * ridge;
+        const r = .94 + .056 * ridge;
         surface.push({
           x: r * Math.cos(phi) * Math.sin(lon), y: r * Math.sin(phi), z: r * Math.cos(phi) * Math.cos(lon),
-          brightness: .24 + .76 * ridge ** 2
+          brightness: .2 + .8 * ridge ** 2
         });
       }
     }
   }
 
-  // Cache the atmosphere and distant stars. Only the globe and paths change
-  // during a turn; an idle map doesn't run an animation loop.
+  // Rasterise the atmosphere, star field and fine rim markings only on resize.
   const sky = document.createElement("canvas");
   function light(context, x, y, size, colour) {
     const glow = context.createRadialGradient(x, y, 0, x, y, size);
@@ -187,29 +189,31 @@
     const bg = sky.getContext("2d");
     bg.setTransform(ratio, 0, 0, ratio, width / 2 * ratio, height / 2 * ratio);
     // Deterministic positions keep the background still across redraws.
-    for (let i = 1; i <= 230; i++) {
+    for (let i = 1; i <= 310; i++) {
       const x = (i * .618034 % 1 - .5) * width;
       const y = Math.sin(i * 73.13) * height / 2;
-      const size = i % 11 ? 1 : 2;
-      bg.fillStyle = i % 11 ? "#c2edff55" : "#cdfeff99";
+      const size = i % 11 ? 1 : 1.6;
+      if (!(i % 11)) light(bg, x, y, 6, "#76dfff59");
+      bg.fillStyle = i % 11 ? "#c2edff73" : "#cdfeffda";
       bg.fillRect(x, y, size, size);
     }
     bg.scale(radius, radius);
-    light(bg, -.23, -.19, 1.44, "#24bdc2a1");
-    light(bg, .27, .21, 1.33, "#2471b2ae");
-    for (const rotation of [-.38, .55]) {
-      bg.beginPath();
-      bg.ellipse(0, 0, 1.34, .62, rotation, 0, tau);
-      bg.strokeStyle = "#94ddfb47";
-      bg.lineWidth = .8 / radius;
-      bg.stroke();
+    light(bg, -.25, -.19, 1.45, "#0ad2c3bb");
+    light(bg, .29, .23, 1.42, "#2d68edcf");
+    const ticks = compact ? 96 : 160;
+    for (let i = 0; i < ticks; i++) {
+      const major = !(i % 8);
+      bg.fillStyle = major ? "#afffffc9" : "#94dfff6b";
+      bg.fillRect(1.053, 0, major ? .037 : .014, 1 / radius);
+      bg.rotate(tau / ticks);
     }
-    const ocean = bg.createRadialGradient(-.45, -.55, .03, 0, 0, 1.03);
-    ocean.addColorStop(0, "#168487");
-    ocean.addColorStop(.42, "#105064");
-    ocean.addColorStop(.82, "#082338");
-    ocean.addColorStop(.95, "#0b3851");
-    ocean.addColorStop(1, "#1c7c91");
+    const ocean = bg.createRadialGradient(-.45, -.55, .03, 0, 0, 1.024);
+    ocean.addColorStop(0, "#086974");
+    ocean.addColorStop(.4, "#05324c");
+    ocean.addColorStop(.78, "#061632");
+    ocean.addColorStop(.91, "#0a2752");
+    ocean.addColorStop(.98, "#155992");
+    ocean.addColorStop(1, "#3dbadb");
     bg.fillStyle = ocean;
     bg.beginPath();
     bg.arc(0, 0, 1.024, 0, tau);
@@ -221,16 +225,61 @@
     bg.strokeStyle = rim;
     bg.lineWidth = 1.3 / radius;
     bg.stroke();
-    light(bg, -.52, -.88, .32, "#65ffe394");
-    light(bg, .63, .8, .25, "#69bcff75");
+    light(bg, -.52, -.88, .46, "#39ffdcad");
+    light(bg, .63, .8, .42, "#7079ffb3");
+  }
+
+  function beacon(x, y, colour, size) {
+    light(ctx, x, y, size * 6, `${colour}aa`);
+    light(ctx, x, y, size * 3, colour);
+    ctx.beginPath();
+    ctx.arc(x, y, size, 0, tau);
+    ctx.fillStyle = "#fff";
+    ctx.fill();
+  }
+
+  function orbit(tilt, phase, colour) {
+    const rx = Math.min(radius * 1.36, width * .49), ry = radius * .6;
+    ctx.save();
+    ctx.rotate(tilt);
+    // The upper half of the orbit passes behind the sphere. Clip the tail
+    // as well as the light itself as it disappears over the horizon.
+    ctx.beginPath();
+    ctx.rect(-2 * radius, -2 * radius, 4 * radius, 4 * radius);
+    ctx.moveTo(-radius * 1.024, 0);
+    ctx.arc(0, 0, radius * 1.024, Math.PI, tau);
+    ctx.clip("evenodd");
+    ctx.beginPath();
+    ctx.ellipse(0, 0, rx, ry, 0, 0, tau);
+    ctx.strokeStyle = `${colour}60`;
+    ctx.lineWidth = .9;
+    ctx.stroke();
+    for (const head of [phase, phase + Math.PI]) {
+      const tail = head - .55;
+      const x = rx * Math.cos(head), y = ry * Math.sin(head);
+      const streak = ctx.createLinearGradient(rx * Math.cos(tail), ry * Math.sin(tail), x, y);
+      streak.addColorStop(0, `${colour}00`);
+      streak.addColorStop(.86, colour);
+      streak.addColorStop(1, "white");
+      ctx.beginPath();
+      ctx.ellipse(0, 0, rx, ry, 0, tail, head);
+      ctx.strokeStyle = streak;
+      ctx.lineWidth = 1.8;
+      ctx.stroke();
+      beacon(x, y, colour, compact ? 2 : 2.8);
+    }
+    ctx.restore();
   }
 
   function drawGlobe() {
     ctx.clearRect(0, 0, width, height);
     ctx.drawImage(sky, 0, 0, width, height);
-    const cos = Math.cos(angle), sin = Math.sin(angle);
-    const up = Math.sin(pitch), forward = Math.cos(pitch);
-    const size = Math.max(.85, radius / 155);
+    const spin = angle + seconds * .16;
+    const tilt = pitch + .13 * Math.sin(seconds * .39);
+    const cos = Math.cos(spin), sin = Math.sin(spin);
+    const up = Math.sin(tilt), forward = Math.cos(tilt);
+    const size = Math.max(.92, radius / 148);
+    const sweep = Math.sin(seconds * .62) * .89;
     for (const point of surface) {
       const z = point.z * cos - point.x * sin;
       const depth = z * forward + point.y * up;
@@ -238,22 +287,39 @@
       const x = point.x * cos + point.z * sin;
       const y = point.y * forward - z * up;
       const scale = radius * 4 / (4 - depth);
-      const intensity = Math.min(1, point.brightness * (.8 - .35 * x - .22 * y) + .14 * (1 - depth));
-      const dot = size * (.55 + intensity);
-      ctx.fillStyle = shades[Math.floor(intensity * 23)];
-      ctx.fillRect(width / 2 + x * scale, height / 2 + y * scale, dot, dot);
+      const px = width / 2 + x * scale, py = height / 2 + y * scale;
+      // A soft travelling band catches the ridges; the pointer lights the
+      // nearby points without pulling any project links out from under it.
+      const band = Math.max(0, 1 - 4 * Math.abs(x + .46 * y - sweep));
+      let intensity = point.brightness * (.94 - .24 * x - .19 * y + .55 * band) + .08 * (1 - depth);
+      if (pointer) {
+        const d = (px - pointer.x) ** 2 + (py - pointer.y) ** 2;
+        intensity += .64 * Math.max(0, 1 - d / (radius * .38) ** 2) ** 2;
+      }
+      intensity = Math.min(1, intensity);
+      const dot = size * (.48 + intensity);
+      ctx.fillStyle = shades[Math.floor(intensity * 31)];
+      if (dot < 2) {
+        ctx.fillRect(px - dot / 2, py - dot / 2, dot, dot);
+      } else {
+        ctx.beginPath();
+        ctx.arc(px, py, dot * .56, 0, tau);
+        ctx.fill();
+      }
     }
     ctx.save();
     ctx.translate(width / 2, height / 2);
-    for (const rotation of [-.38, .55]) {
-      ctx.rotate(rotation);
+    const phase = seconds * .21 - 2.14;
+    for (const start of [phase, phase + Math.PI]) {
       ctx.beginPath();
-      ctx.ellipse(0, 0, radius * 1.34, radius * .62, 0, 0, Math.PI);
-      ctx.strokeStyle = "#a5eafa6b";
-      ctx.lineWidth = .9;
+      ctx.arc(0, 0, radius * 1.042, start - .55, start);
+      ctx.strokeStyle = colours[selected];
+      ctx.lineWidth = 1.5;
       ctx.stroke();
-      ctx.rotate(-rotation);
+      beacon(radius * 1.042 * Math.cos(start), radius * 1.042 * Math.sin(start), colours[selected], 2.2);
     }
+    orbit(-.38, seconds * .63 + .76, "#63ffe0");
+    orbit(.55, seconds * .47 + 2.34, "#8ebfff");
     ctx.restore();
   }
 
@@ -272,7 +338,7 @@
     };
   }
 
-  function route(start, end, colour, time, focused) {
+  function route(start, end, colour, t, focused) {
     const dx = end.x - start.x, dy = end.y - start.y;
     const bx = start.x + dx * (compact ? .15 : .66);
     const by = start.y + dy * (compact ? .66 : .15);
@@ -282,22 +348,23 @@
     ctx.strokeStyle = "#00192382";
     ctx.lineWidth = focused ? 5 : 3.5;
     ctx.stroke();
-    ctx.strokeStyle = colour;
-    ctx.lineWidth = focused ? 2.5 : 1.6;
+    ctx.strokeStyle = focused ? colour : `${colour}db`;
+    ctx.lineWidth = focused ? 2.5 : 1.45;
     ctx.stroke();
-    if (time > 0 && time < 1) {
-      const t = time, u = 1 - t;
-      const x = u * u * start.x + 2 * u * t * bx + t * t * end.x;
-      const y = u * u * start.y + 2 * u * t * by + t * t * end.y;
-      light(ctx, x, y, 14, colour);
-      ctx.beginPath();
-      ctx.arc(x, y, 2.5, 0, tau);
-      ctx.fillStyle = "#fff";
-      ctx.fill();
-    }
+    const u = 1 - t;
+    const x = u * u * start.x + 2 * u * t * bx + t * t * end.x;
+    const y = u * u * start.y + 2 * u * t * by + t * t * end.y;
+    const beam = ctx.createRadialGradient(x, y, 0, x, y, focused ? 74 : 46);
+    beam.addColorStop(0, "white");
+    beam.addColorStop(.4, colour);
+    beam.addColorStop(1, `${colour}00`);
+    ctx.strokeStyle = beam;
+    ctx.lineWidth = focused ? 4 : 3;
+    ctx.stroke();
+    beacon(x, y, colour, focused ? 4 : 3);
   }
 
-  function draw(time = Infinity) {
+  function draw(movePins = true) {
     drawGlobe();
     for (let i = 0; i < areas.length; i++) {
       if (i === selected) continue;
@@ -317,15 +384,27 @@
       p.x = Math.max(inset, Math.min(width - inset, p.x));
       const focused = highlight === project;
       ctx.globalAlpha = highlight && !focused ? .3 : 1;
-      route(anchors[selected], p, colours[selected], (time - row * 150) / 1050, focused);
+      const progress = (seconds * .41 + .84 - row / 3) % 1;
+      route(anchors[selected], p, colours[selected], progress, focused);
       if (focused) {
         for (const other of project.skills) {
           const index = areas.indexOf(other);
-          if (index !== selected) route(anchors[index], p, colours[index], 1, true);
+          if (index !== selected) route(anchors[index], p, colours[index], progress, true);
         }
+      }
+      // A signal arriving at a pin dissipates into a short ripple.
+      if (progress < .27) {
+        const fade = progress / .27;
+        ctx.globalAlpha *= .75 * (1 - fade);
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, (compact ? 16 : 18) + fade * 24, 0, tau);
+        ctx.strokeStyle = colours[selected];
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
       }
       ctx.globalAlpha = 1;
       light(ctx, p.x, p.y, focused ? 52 : 35, `${colours[selected]}b0`);
+      if (!movePins) return;
       project.pin.style.transform = `translate(${p.x}px, ${p.y}px) translate(-50%, -50%)`;
       project.pin.classList.toggle("leftward", p.x > width / 2);
       // Fade through the centre as the label moves to the other side of its pin.
@@ -350,35 +429,62 @@
     if (!surface.length) buildSurface();
     background(ratio);
     draw();
+    startAnimation();
   }
 
-  function stopFlight() {
+  // One clock for the surface, orbits and routes. Only turns and direct
+  // manipulation update DOM positions; ambient frames run at about 30 fps.
+  function animate(now) {
+    frame = requestAnimationFrame(animate);
+    const delta = lastFrame == null ? 0 : now - lastFrame;
+    if (!flight && lastFrame != null && delta < 32) return;
+    lastFrame = now;
+    seconds += Math.min(delta, 80) / 1000;
+    const turning = !!flight;
+    if (flight) {
+      const t = Math.min(1, Math.max(0, now - flight.start) / flight.duration);
+      angle = flight.from + flight.distance * (1 - (1 - t) ** 3);
+      pitch = flight.tilt * (1 - t) + .09 * Math.sin(Math.PI * t);
+      if (t === 1) flight = null;
+    }
+    draw(turning);
+  }
+
+  function canAnimate() {
+    return moving && visible && width && !stage.hidden && !drag?.moved;
+  }
+
+  function startAnimation() {
+    if (frame == null && canAnimate()) frame = requestAnimationFrame(animate);
+  }
+
+  function stopAnimation() {
     cancelAnimationFrame(frame);
+    frame = lastFrame = null;
     flight = null;
+    pointer = null;
+  }
+
+  function settle() {
+    angle = -selected * step;
+    pitch = 0;
+    if (width && !stage.hidden) draw();
+  }
+
+  function pauseMap() {
+    stopTour();
+    // Finish a turn immediately so every label is legible while paused.
+    if (flight) settle();
+    stopAnimation();
   }
 
   function turn(duration = 800) {
-    stopFlight();
+    stopAnimation();
+    if (!canAnimate()) return settle();
     const delta = -selected * step - angle;
     const distance = Math.atan2(Math.sin(delta), Math.cos(delta));
-    const from = angle, tilt = pitch;
-    if (!visible || !width || reduced.matches) {
-      angle = -selected * step;
-      pitch = 0;
-      if (width) draw();
-      return;
-    }
-    const start = performance.now();
-    flight = now => {
-      const elapsed = Math.max(0, now - start);
-      const t = Math.min(1, elapsed / duration);
-      angle = from + distance * (1 - (1 - t) ** 3);
-      pitch = tilt * (1 - t) + .09 * Math.sin(Math.PI * t);
-      draw(elapsed);
-      if (elapsed < Math.max(duration, 1350)) frame = requestAnimationFrame(flight);
-      else flight = null;
-    };
-    frame = requestAnimationFrame(flight);
+    flight = { start: performance.now(), duration, from: angle, tilt: pitch, distance };
+    startAnimation();
   }
 
   function select(index) {
@@ -411,7 +517,7 @@
   }
 
   function play() {
-    if (remaining || reduced.matches) return stopTour();
+    if (remaining || !moving) return stopTour();
     remaining = areas.length;
     tour.setAttribute("aria-pressed", "true");
     tour.querySelector("span").textContent = "Pause tour";
@@ -425,6 +531,15 @@
       timer = setTimeout(advance, interval);
     }
     timer = setTimeout(advance, interval);
+  }
+
+  function setMotion(enabled) {
+    moving = enabled;
+    motion.setAttribute("aria-checked", moving);
+    explorer.classList.toggle("in-motion", moving);
+    tour.hidden = !moving;
+    if (moving) startAnimation();
+    else pauseMap();
   }
 
   function navigate(index) {
@@ -451,6 +566,8 @@
     const direction = Number(button.dataset.turn);
     button.addEventListener("click", () => navigate(direction ? selected + direction : 0));
   }
+  motion.addEventListener("click", () => setMotion(!moving));
+  reduced.addEventListener("change", () => setMotion(!reduced.matches));
   tour.addEventListener("click", play);
   explorer.addEventListener("focusin", event => {
     if (event.target !== tour) stopTour();
@@ -458,6 +575,10 @@
 
   // Allow a swipe to start on either a label or the globe. Only a tap
   // should open a link; vertical touch scrolling stays with the browser.
+  canvas.addEventListener("pointermove", event => {
+    if (moving && !drag && event.pointerType === "mouse") pointer = { x: event.offsetX, y: event.offsetY };
+  });
+  canvas.addEventListener("pointerleave", () => { pointer = null; });
   globe.addEventListener("pointerdown", event => {
     if (!event.isPrimary || event.button !== 0 || event.target.closest("button")) return;
     stopTour();
@@ -473,7 +594,7 @@
       drag.moved = true;
       drag.angle = angle;
       draggedLink = event.target.closest("a");
-      stopFlight();
+      stopAnimation();
       emphasize(null);
       globe.classList.add("dragging");
     }
@@ -484,17 +605,19 @@
   });
   globe.addEventListener("pointercancel", event => {
     if (drag?.id !== event.pointerId) return;
-    globe.classList.remove("dragging");
-    if (drag.moved) turn();
+    const { moved } = drag;
     drag = null;
+    globe.classList.remove("dragging");
+    if (moved) turn();
   });
   globe.addEventListener("lostpointercapture", event => {
     if (drag?.id !== event.pointerId) return;
-    if (drag.moved) {
+    const { moved } = drag;
+    drag = null;
+    if (moved) {
       globe.classList.remove("dragging");
       navigate(Math.round(-angle / step));
     }
-    drag = null;
   });
   globe.addEventListener("click", event => {
     if (event.detail && draggedLink?.contains(event.target)) event.preventDefault();
@@ -537,6 +660,7 @@
   }
   const alignMap = () => map.closest("section").scrollIntoView({ behavior: "instant" });
   const initial = linkedView();
+  setMotion(moving);
   showMap(initial === -1 ? 0 : initial);
   if (initial !== -1) window.addEventListener("load", alignMap, { once: true });
   window.addEventListener("hashchange", () => {
@@ -555,23 +679,26 @@
   function visibility(onScreen) {
     visible = onScreen && !document.hidden;
     if (!visible) {
-      stopTour();
-      if (flight) turn();
+      pauseMap();
     } else if (!played && width) {
       played = true;
-      angle -= 1.35;
-      turn(1500);
-    }
+      if (moving) {
+        angle -= 1.35;
+        turn(1500);
+      }
+    } else startAnimation();
+  }
+  function checkVisibility() {
+    const box = canvas.getBoundingClientRect();
+    const viewportHeight = Math.min(box.bottom, innerHeight) - Math.max(box.top, 0);
+    visibility(box.height > 0 && viewportHeight >= .25 * box.height);
   }
   if ("IntersectionObserver" in window) {
     new IntersectionObserver(([entry]) => visibility(entry.intersectionRatio >= .25), { threshold: .25 }).observe(canvas);
-  } else visible = true;
-  document.addEventListener("visibilitychange", () => {
-    const box = canvas.getBoundingClientRect();
-    visibility(box.top < innerHeight && box.bottom > 0);
-  });
-  reduced.addEventListener("change", () => {
-    stopTour();
-    if (flight) turn();
-  });
+  } else {
+    checkVisibility();
+    window.addEventListener("scroll", checkVisibility, { passive: true });
+    window.addEventListener("resize", checkVisibility);
+  }
+  document.addEventListener("visibilitychange", checkVisibility);
 })();

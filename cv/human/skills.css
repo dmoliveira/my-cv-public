@@ -42,7 +42,7 @@
   container-type: inline-size;
   display: grid;
   grid-template-rows: minmax(472px, 1fr) auto;
-  background: radial-gradient(ellipse at 47% 40%, #134551, #061f29 67%, #051b24);
+  background: radial-gradient(ellipse at 47% 40%, #114551, #061928 68%, #041320);
   color: #cae4e5;
   user-select: none;
 }
@@ -68,9 +68,9 @@
 .map-stage button {
   min-height: 42px;
   padding: 0 13px;
-  border: 1px solid #bbede638;
+  border: 1px solid #b0e6ee4d;
   border-radius: 24px;
-  background: #0b2b35ed;
+  background: #092533ed;
   color: #eefaf8;
   pointer-events: auto;
 }
@@ -88,8 +88,8 @@
   background: var(--tone);
   border-color: var(--tone);
   color: #082731;
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--tone) 12%, transparent),
-              0 0 26px color-mix(in srgb, var(--tone) 24%, transparent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--tone) 15%, transparent),
+              0 0 30px color-mix(in srgb, var(--tone) 32%, transparent);
 }
 .map-areas [aria-pressed="true"] .icon { color: inherit; }
 .map-stage :focus-visible { outline-color: #fff; box-shadow: none; }
@@ -107,7 +107,7 @@
   color: #04212d;
   border: 2px solid #ffffffae;
   border-radius: 50%;
-  box-shadow: 0 0 0 5px #95ffe61f, 0 3px 15px #00141999;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--active) 22%, transparent), 0 3px 15px #00141999;
   text-decoration: none;
   font-weight: 800;
   font-size: .94rem;
@@ -117,9 +117,9 @@
   left: calc(100% + 9px);
   padding: 4px 9px;
   border-radius: 7px;
-  border: 1px solid #b1efec47;
+  border: 1px solid color-mix(in srgb, var(--active) 42%, transparent);
   color: #fff;
-  background: #041e2aeb;
+  background: #061726f5;
   box-shadow: 0 3px 16px #00172255;
   font-size: .825rem;
   font-weight: 650;
@@ -140,13 +140,43 @@
   background: transparent;
 }
 .map-controls .icon { width: 21px; height: 21px; }
-.map-controls .map-tour { padding: 0 14px 0 10px; margin-right: auto; white-space: nowrap; }
+.map-controls .map-motion {
+  border: 0;
+  margin-right: 6px;
+  white-space: nowrap;
+}
+.map-motion .switch-track {
+  flex: none;
+  width: 33px;
+  height: 19px;
+  padding: 3px;
+  border-radius: 14px;
+  background: #587280;
+  color: white;
+}
+.map-motion .switch-track::before {
+  content: "";
+  display: block;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.map-motion[aria-checked="true"] .switch-track {
+  background: var(--active);
+  color: #082731;
+  box-shadow: 0 0 12px color-mix(in srgb, var(--active) 25%, transparent);
+}
+.map-motion[aria-checked="true"] .switch-track::before { transform: translateX(14px); }
+.map-motion:hover .switch-track { outline: 1px solid white; outline-offset: 2px; }
+.map-controls .map-tour { padding: 0 11px 0 9px; white-space: nowrap; }
 .map-tour .icon { color: var(--active); }
 .map-tour[aria-pressed="true"] path:first-of-type,
 .map-tour[aria-pressed="false"] path:last-child,
 .map-focus[open] .map-expand path:first-child,
 .skill-map > .explorer .map-expand path:last-child { display: none; }
-.drag-hint { margin-right: auto; font-size: .86rem; }
+.drag-hint, .map-controls [data-turn="-1"] { margin-left: auto; }
+.drag-hint { font-size: .86rem; white-space: nowrap; }
 .drag-hint .icon { width: 17px; }
 .map-expand { margin-left: 8px; }
 .map-focus {
@@ -208,7 +238,11 @@ html:has(.map-focus[open]) { overflow: hidden; }
   background: var(--active);
   color: #082731;
 }
-.map-detail li:is(.highlight, :hover, :focus-within)::before { background: var(--deep); color: white; }
+.map-detail li:is(.highlight, :hover, :focus-within)::before {
+  background: var(--deep);
+  color: white;
+  box-shadow: 0 0 0 4px var(--active);
+}
 .map-detail small {
   display: block;
   margin-bottom: 3px;
@@ -292,19 +326,29 @@ html:has(.map-focus[open]) { overflow: hidden; }
 }
 .map-tags button:hover { border-color: var(--accent); }
 
-@media (prefers-reduced-motion: no-preference) {
-  .map-tour[aria-pressed="true"] circle {
-    stroke-dasharray: 1;
-    transform: rotate(-90deg);
-    transform-origin: center;
-    animation: tour-step var(--interval) linear infinite;
-  }
-  @keyframes tour-step { from { stroke-dashoffset: 1; } }
-  [data-view="globe"] .map-detail li { animation: show-project .32s ease-out backwards; }
-  @keyframes show-project { from { opacity: .25; transform: translateY(5px); } }
+.map-tour[aria-pressed="true"] circle {
+  stroke-dasharray: 1;
+  transform: rotate(-90deg);
+  transform-origin: center;
+  animation: tour-step var(--interval) linear infinite;
 }
-@media (prefers-reduced-motion: reduce) {
-  .map-controls .map-tour { display: none; }
+@keyframes tour-step { from { stroke-dashoffset: 1; } }
+.in-motion[data-view="globe"] .map-detail li { animation: show-project .38s ease-out backwards; }
+.in-motion .map-detail li:nth-child(2 of :not([hidden])) { animation-delay: .07s; }
+.in-motion .map-detail li:nth-child(3 of :not([hidden])) { animation-delay: .14s; }
+@keyframes show-project { from { opacity: .25; transform: translateY(6px); } }
+.in-motion .map-pin.highlight::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border: 2px solid var(--active);
+  border-radius: 50%;
+  animation: locate-project .8s ease-out forwards;
+  pointer-events: none;
+}
+@keyframes locate-project { to { opacity: 0; transform: scale(1.85); } }
+@container (width < 648px) {
+  .in-motion .drag-hint { display: none; }
 }
 @container (width < 590px) {
   .map-areas {
@@ -331,16 +375,20 @@ html:has(.map-focus[open]) { overflow: hidden; }
   .map-pin span { font-size: .77rem; padding: 4px 7px; }
 }
 @container (width < 465px) {
-  .map-tour + .drag-hint { display: none; }
-  .map-controls .map-tour { font-size: .8rem; padding-inline: 8px 11px; }
-  .map-controls button { min-height: 40px; min-width: 40px; }
-  @media (prefers-reduced-motion: reduce) {
-    .map-tour + .drag-hint { display: flex; }
-  }
+  .drag-hint { display: none; }
+  .map-controls .map-tour { padding-inline: 7px 10px; }
+  .map-controls button { min-height: 40px; min-width: 40px; gap: 5px; font-size: .8rem; }
+  .map-controls .map-motion { margin-right: 0; }
+}
+@container (width < 415px) {
+  .map-controls .map-tour { padding: 0; }
+  .map-tour span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
 @container (width < 340px) {
   .map-areas { padding-inline: 5px; gap: 3px; }
   .map-areas button:nth-child(n) { font-size: .66rem; }
+  .map-controls { margin-inline: 9px; gap: 4px; }
+  .in-motion .map-motion span span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
 @media (min-width: 981px) and (max-width: 1199px) {
   /* Leave enough room for the longest skill without moving the controls. */

@@ -91,15 +91,34 @@ h1 span, .second-line { white-space: nowrap; }
 .cta-row a:not(.button):hover { text-decoration: underline; color: var(--accent); }
 .hero-top .map-shortcut:not(.button) {
   gap: 7px;
-  color: var(--accent);
+  color: #eefffa;
   padding: 0 14px 0 8px;
-  background: #e2f3ed;
-  border: 1px solid #c0e2d6;
+  background: radial-gradient(circle at 9% 45%, #116577, transparent 27%), linear-gradient(105deg, #072436, #0b383e);
+  border: 1px solid #1c5a64;
   border-radius: 24px;
+  box-shadow: 0 3px 12px #0f616320;
 }
-.hero-top .map-shortcut:hover { background: #d2eee3; }
-.skill-orb { width: 31px; height: 31px; }
-.map-shortcut .icon { width: 16px; }
+.hero-top .map-shortcut:not(.button):is(:hover, :focus-visible) {
+  color: #fff;
+  text-decoration-color: #93fadd;
+  box-shadow: 0 0 0 4px #49dac43b, 0 4px 16px #0b676633;
+}
+.skill-orb { width: 31px; height: 31px; overflow: visible; }
+.map-shortcut .icon { width: 16px; color: #93fadd; }
+@media (prefers-reduced-motion: no-preference) {
+  .hero-top::before { background-image: url("../../assets/diagrams/contours.svg#current"); }
+  .skill-orb .satellite { animation: circle-globe 2.2s linear 2; }
+  .skill-orb .meridian { transform-origin: center; animation: turn-globe 1.1s ease-in-out 4; }
+  .map-shortcut:is(:hover, :focus-visible) .skill-orb { animation: orbit-preview .8s ease-out; }
+  @keyframes circle-globe { to { stroke-dashoffset: -100; } }
+  @keyframes orbit-preview {
+    45% { transform: rotate(-24deg) scale(1.13); filter: drop-shadow(0 0 4px #83ffe4); }
+  }
+  @keyframes turn-globe {
+    25% { transform: scaleX(1.7); }
+    75% { transform: scaleX(.08); }
+  }
+}
 .social-icon { fill: currentColor; width: 19px; height: 19px; }
 
 /* A single reading line for each result, with the scope directly below it. */
@@ -445,6 +464,16 @@ h1 span, .second-line { white-space: nowrap; }
   fill: none;
 }
 .project-links .trace { stroke-width: 5px; }
+@media (prefers-reduced-motion: no-preference) {
+  .project-links li:is(:hover, :focus-within) svg path {
+    animation: trace-circuit .75s ease-out;
+  }
+  @keyframes trace-circuit {
+    from { stroke-dasharray: 1 160; }
+    45% { stroke: white; filter: drop-shadow(0 0 3px #48ffce); }
+    to { stroke-dasharray: 160 160; }
+  }
+}
 .project-links .metric-line { font-size: .71rem; }
 .project-links a {
   display: flex;
