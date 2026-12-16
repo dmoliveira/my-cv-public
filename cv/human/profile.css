@@ -285,7 +285,7 @@ h1 span, .second-line { white-space: nowrap; }
   text-wrap: balance;
 }
 .proof-domain::after {
-  content: "\00a0↘" / "";
+  content: "\00a0↗" / "";
   margin-left: .2em;
   font-size: 1.25em;
   line-height: 1;
