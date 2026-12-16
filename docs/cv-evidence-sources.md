@@ -6,7 +6,7 @@ This ledger separates public context from career claims supplied by Diego. Publi
 
 ## Production AI scope
 
-The concise CV highlights team size, time to production, the JobsDB interaction result and the reach of SEEK recommendations. These are self-reported career claims that remain qualified in the experience sections.
+The concise CV highlights team size, time to production and separate A/B test results for JobsDB search and SEEK recommendations. These are self-reported career claims that remain qualified in the experience sections.
 
 | Domain | Headline | Qualifier | Status |
 |---|---|---|---|
@@ -19,6 +19,7 @@ The concise CV highlights team size, time to production, the JobsDB interaction 
 | Real-time Computer Vision | 45+ property features | Multimodal transformer using photos and listing descriptions; examples include solar panels, pools, fireplaces and floorboards | Diego’s working notes and Vision LLM terminology supplied on 2026-12-13 |
 | SEEK leadership | AI Lead for Recommendations | Functional responsibility as AI / Data Scientist Manager. Teams in Australia, Asia and South America are distinct from the nine recommendation markets. | Scope supplied by Diego on 2026-12-13 |
 | Recommenders | 9 markets | Seven Asian markets (MY, SG, PH, TH, ID, HK and VN), Australia and New Zealand during Diego’s time at SEEK; gains remain separately qualified | Confirmed by Diego on 2026-08-04 |
+| SEEK job recommendations | ≈12× as many user interactions as the control | Peak result in an A/B test in one Asian market | Diego clarified the metric, region and experiment on 2026-12-16 |
 
 Diego confirmed the following self-reported contribution wording on 2026-08-05: Designed and implemented the end-to-end GenAI property-search solution, including evaluation and structured outputs; led its cloud-scale deployment in one month, helping change a search approach established over 25+ years. Designed and implemented the AI agent framework and production agentic runtime for realestate.com.au’s first production, real-time conversational AI—including tool access, guardrails and request/response contracts—and led the design, evaluation and vendor comparison for memory. Led the definition and rollout of AI governance controls across rate limiting, evaluation, monitoring and guardrails; partnered with Security to ensure the penetration test was completed and the solution passed its security checks.
 
@@ -39,7 +40,7 @@ Diego also reported experience with personalised agents, cloud GPUs, fine-tuning
 | Claim | Published wording | Qualification |
 |---|---|---|
 | JobsDB Personalised AI Search | 14% lift in overall user interaction | Controlled online experiment in Hong Kong; the chart indexes the original search to 100 and personalised search to 114, not raw counts or percentage points |
-| Multi-market recommendations | 5–10× gains in a primary recommendation metric; 12× peak in one market | Separate market-specific controlled experiments. The chart shows multiples of baseline (1×), not a result for every market or a confidence interval |
+| SEEK job recommendations | User interactions reached 5–10× the control in market-specific A/B tests and peaked at ≈12× in one Asian market | Each test uses its own control (1×). The peak is approximately 1,200% of control, equivalent to a 1,100% increase. The range represents separate tests, not a confidence interval or a result across all nine markets. |
 | Catho recommendations | More than 115% uplift in a primary user engagement metric | Real-time candidate and hirer experience; self-reported |
 | Experimentation scale | Estimated 150–200 A/B tests | Total over Diego’s time at SEEK, not the sample size or number of trials for the JobsDB result |
 | SEEK Asia ranking | Over 100,000 features in 250 ms | Diego’s [2018 JuliaCon programme summary](https://juliacon.org/2018/talks.html#:~:text=Diego%20Marinho%20de%20Oliveira) describes feature processing for one example. The separate 500 ms figure refers to a service load-test target. Neither is a reported production percentile. |
