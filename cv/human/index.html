@@ -73,6 +73,7 @@
           {
             "@type": "SoftwareSourceCode",
             "name": "TabRivet",
+            "description": "Rust deep learning engine for tabular classification, regression, ranking and embedding search, with streaming training and checkpoint recovery.",
             "codeRepository": "https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning",
             "url": "https://dmoliveira.github.io/tabrivet-rust-tabular-deep-learning/",
             "programmingLanguage": "Rust",
@@ -81,6 +82,7 @@
           {
             "@type": "SoftwareSourceCode",
             "name": "Scikit-learn in Rust",
+            "description": "Experimental ML library built with the open-source community for batch data transformation and model training, with Python bindings.",
             "codeRepository": "https://github.com/dmoliveira/scikit-learn-in-rust",
             "url": "https://dmoliveira.github.io/scikit-learn-in-rust/",
             "programmingLanguage": "Rust",
@@ -990,13 +992,14 @@
           <li class="tabular">
             <span class="metric-line print-secondary">Rust · Tabular deep learning</span>
             <a href="https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning">TabRivet</a>
-            <span class="print-secondary">I built a native Rust engine to train and run residual neural networks on tabular data. In a Bike Sharing inference benchmark, it scored 1.15 million rows per second on one Apple M5 Pro thread, in batches of 512.</span>
-            <span class="print-only">Rust engine for tabular deep learning. Bike Sharing inference: 1.15M rows/s (one CPU thread, batch 512).</span>
+            <span class="print-secondary">I built a Rust deep learning engine for tabular classification, regression, ranking and embedding search. It processed more rows per second than XGBoost in 8 of 9 CPU inference tests and used less peak memory in all nine.</span>
+            <span class="print-only">Rust engine for tabular deep learning. Higher throughput than XGBoost in 8 of 9 CPU inference tests.</span>
           </li>
           <li class="benchmarks">
             <span class="metric-line print-secondary">Rust · Python bindings</span>
             <a href="https://github.com/dmoliveira/scikit-learn-in-rust">Scikit-learn in Rust</a>
-            I built an experimental ML library with Python bindings and benchmarked seven workloads.<span class="print-secondary"> My k-nearest neighbours classifier matched scikit-learn’s predictions on all 360 test digits. Both achieved 97.5% accuracy.</span>
+            <span class="print-secondary">I maintain this experimental ML library with open-source contributors. Our goal is to transform data and train models on billions of rows, one batch at a time. Rust used less peak memory than Python’s scikit-learn in all seven benchmarks.</span>
+            <span class="print-only">Community-built experimental ML library. Lower peak RAM than scikit-learn in all 7 tests.</span>
           </li>
           <li class="tracing">
             <span class="metric-line print-secondary">OpenTelemetry · Langfuse</span>
@@ -1011,7 +1014,8 @@
         </ul>
         <p class="project-note print-secondary">
           <strong>Explore the results</strong>
-          <span><a href="https://dmoliveira.github.io/tabrivet-rust-tabular-deep-learning/latency.html#native-rust-and-xgboost">TabRivet vs XGBoost by batch size</a>
+          <span><a href="https://dmoliveira.github.io/tabrivet-rust-tabular-deep-learning/scale.html">TabRivet training at scale</a>
+          · <a href="https://dmoliveira.github.io/tabrivet-rust-tabular-deep-learning/latency.html#native-rust-and-xgboost">CPU inference vs XGBoost</a>
           · <a href="https://dmoliveira.github.io/scikit-learn-in-rust/benchmarks/">Rust vs Python: speed, memory and accuracy</a></span>
         </p>
         <p class="project-note">
@@ -1215,14 +1219,14 @@
                 <li data-areas="inference">
                   <small>Independent project · Rust</small>
                   <a href="https://dmoliveira.github.io/tabrivet-rust-tabular-deep-learning/latency.html#native-rust-and-xgboost">TabRivet</a>
-                  <p>Compared neural networks with XGBoost on Iris and Bike Sharing across three batch sizes.</p>
-                  <span>Tabular deep learning · CPU inference · Latency</span>
+                  <p>Built a deep learning engine that outperformed XGBoost on throughput in 8 of 9 CPU inference tests.</p>
+                  <span>Tabular data · Ranking · Embedding search</span>
                 </li>
                 <li data-areas="evaluation" data-label="Rust ML">
                   <small>Open source · Rust · Python</small>
                   <a href="https://dmoliveira.github.io/scikit-learn-in-rust/benchmarks/">Scikit-learn in Rust</a>
-                  <p>Compared prediction quality, training time, inference and memory across seven workloads.</p>
-                  <span>ML benchmarks · NumPy · Model validation</span>
+                  <p>Our experimental ML library used less peak memory than Python’s scikit-learn in all seven benchmarks.</p>
+                  <span>Streaming · Data transforms · Model training</span>
                 </li>
                 <li data-areas="ranking" data-label="Embeddings">
                   <small>Open source · Python</small>
@@ -1310,11 +1314,12 @@
             <p>Python, SQL, Julia, Java, Scala, Rust, R, Apache Spark, NumPy and pandas.</p>
             <p class="example print-secondary">
               I wrote a <a href="https://github.com/dmoliveira/FSNER">Java NLP pipeline</a> and a
-              <a href="https://github.com/dmoliveira/dyaml">Scala YAML reader</a>. My experimental
-              <a href="https://dmoliveira.github.io/scikit-learn-in-rust/">Scikit-learn in Rust</a> library lets Python users fit ridge regression models in batches.
+              <a href="https://github.com/dmoliveira/dyaml">Scala YAML reader</a>. In
+              <a href="https://dmoliveira.github.io/scikit-learn-in-rust/">Scikit-learn in Rust</a>, we use streaming algorithms to transform features and train models on data larger than memory.
             </p>
             <details class="print-secondary">
               <summary>More languages &amp; data tools</summary>
+              <p>I work with <a href="https://dmoliveira.github.io/scikit-learn-in-rust/#contribute">community contributors</a> on Rust implementations, Python bindings and interactive lessons. In <a href="https://dmoliveira.github.io/scikit-learn-in-rust/benchmarks/">seven comparisons with Python’s scikit-learn</a>, Rust was faster at fitting in five and at prediction or transformation in six.</p>
               <p>At RBS Group and Appus I worked on forecasting, classification and text analysis with Hadoop, MapReduce, MongoDB and Redis. My relational database experience includes MySQL, SQL Server and Oracle.</p>
               <p>I built <a href="#circuitbench">CircuitBench</a>, a 3D Arduino lab, with TypeScript and Three.js. My <a href="https://github.com/dmoliveira/dmoliveira.github.io">project library</a> uses Astro. This CV combines HTML, CSS and JavaScript with <a href="https://github.com/dmoliveira/my-cv-public/blob/main/cv/human/globe.js">Three.js and WebGL</a>. I’ve also worked with C++, C#/.NET and Go.</p>
             </details>
@@ -1328,7 +1333,8 @@
             </p>
             <details class="print-secondary">
               <summary>Model comparisons &amp; research</summary>
-              <p>In <a href="https://dmoliveira.github.io/tabrivet-rust-tabular-deep-learning/">TabRivet</a>, I trained residual neural networks in Rust for classification, regression and ranking. I compared <a href="https://dmoliveira.github.io/tabrivet-rust-tabular-deep-learning/evaluation.html#prediction-quality-on-held-out-rows">held-out predictions with XGBoost</a> and measured how batch size affected inference speed.</p>
+              <p>My <a href="https://dmoliveira.github.io/tabrivet-rust-tabular-deep-learning/">TabRivet</a> engine trains residual neural networks in batches and can resume mid-epoch. In <a href="https://dmoliveira.github.io/tabrivet-rust-tabular-deep-learning/scale.html#native-rust-replay">native Rust trials</a>, peak memory stayed below 21 MiB as training grew from 1 million to 100 million generated rows. The <a href="https://dmoliveira.github.io/tabrivet-rust-tabular-deep-learning/scale.html#earlier-libtorch-results">earlier LibTorch trainer</a> completed one epoch over a billion generated rows in 12 minutes 13 seconds.</p>
+              <p>I compared <a href="https://dmoliveira.github.io/tabrivet-rust-tabular-deep-learning/evaluation.html#prediction-quality-on-held-out-rows">prediction quality on held-out data</a> with XGBoost and measured CPU inference across three tasks and three batch sizes.</p>
               <p>My <a href="https://github.com/dmoliveira/learn-python-quick/blob/main/src/learn_python_quick/ml.py#L56">scikit-learn example</a> compares a decision tree and a random forest on the same split. Other work includes TensorFlow, statistical modelling, computer vision and <a href="https://doi.org/10.1109/IJCNN.2009.5178914">neural network forecasting</a>.</p>
             </details>
           </article>
