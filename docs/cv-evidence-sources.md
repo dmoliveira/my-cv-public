@@ -1,6 +1,6 @@
 # CV evidence and source ledger
 
-Last reviewed: 2026-12-13
+Last reviewed: 2026-12-16
 
 This ledger separates public context from career claims supplied by Diego. Public company pages support marketplace context; they do not independently verify Diego's employment or delivery metrics.
 
@@ -55,9 +55,17 @@ Diego also reported experience with personalised agents, cloud GPUs, fine-tuning
 - [Travel date planner](https://github.com/dmoliveira/adk-travel-agent): independent Google ADK demo with optional MCP tools.
 - [Retrieval-augmented QA lab](https://github.com/dmoliveira/ai-ml-core-notes/blob/main/docs/practice/lab-02-rag.md): RAG evaluation methodology, including retrieval and answer quality. The CV lists this as a skill.
 
+### Independent ML projects and teaching
+
+Checked against the published project records on 2026-12-16. These are independent engineering experiments and teaching materials. The performance figures come from the projects’ published runs.
+
+- **[TabRivet](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/tree/a7f9543fbb4f8dc1c78804ebe85151a9da4bfa56)** trains and runs residual neural networks on tabular data using native Rust on CPU. In the [timing summary](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/blob/a7f9543fbb4f8dc1c78804ebe85151a9da4bfa56/benchmarks/results/native-response-2026-12-13-summary.csv), the Bike Sharing regression task at batch size 512 reports 1,148,614.37 rows/s, rounded to 1.15 million. The [protocol](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/blob/a7f9543fbb4f8dc1c78804ebe85151a9da4bfa56/docs/latency.md#what-was-measured) uses the median of nine warm inference runs on one Apple M5 Pro thread, cycling through validation rows. It excludes startup, CSV parsing and networking. The relative throughput against XGBoost varies by task and batch size.
+- **[Scikit-learn in Rust](https://github.com/dmoliveira/scikit-learn-in-rust/tree/9a4f6eb63c41eeacc2fb84a39982207a4d704ba7)** is an independent experimental library with Python bindings and [interactive lessons](https://dmoliveira.github.io/scikit-learn-in-rust/). The [seven-workload report](https://github.com/dmoliveira/scikit-learn-in-rust/blob/9a4f6eb63c41eeacc2fb84a39982207a4d704ba7/docs/benchmarks/report.json) compares native Rust with Python scikit-learn 1.10.0. On the held-out UCI digits split, both five-neighbour classifiers predicted the same labels for all 360 examples. Each achieved 97.5% accuracy. Agreement on this test does not imply equivalence across estimators.
+- **[CircuitBench](https://github.com/dmoliveira/CircuitBench/tree/32a70d78b6da9dac1667cc27affae9214b90855e)** is a browser-based 3D electronics lab built with TypeScript, Three.js and AVR8js. Its [lesson index](https://dmoliveira.github.io/CircuitBench/notebook/) listed 29 lessons at review. The [teaching guide](https://github.com/dmoliveira/CircuitBench/blob/32a70d78b6da9dac1667cc27affae9214b90855e/docs/teaching.md#led-mysteries) describes running Uno firmware and diagnosing LED faults with a virtual meter. The count refers to authored lessons, not classes delivered or learners reached.
+
 ### Skills map and toolkit
 
-The [skills map](https://dmoliveira.github.io/my-cv-public/cv/human/#capabilities) connects eight skill areas to 16 examples from industry, open source and research. A numbered pin corresponds to the same entry in the adjacent list. Each skill has three examples; some appear under two skills. For instance, Ethos Eval illustrates both engineering leadership and evaluation. The [project index](https://dmoliveira.github.io/my-cv-public/cv/human/#project-index) lists each example once. Positions and rotation are layout choices, not proficiency scores or similarity measures.
+The [skills map](https://dmoliveira.github.io/my-cv-public/cv/human/#capabilities) connects eight skill areas to 18 examples from industry, independent projects and research. A numbered pin corresponds to the same entry in the adjacent list. Each skill has three examples; some appear under two skills. For instance, Ethos Eval illustrates both engineering leadership and evaluation. The [project index](https://dmoliveira.github.io/my-cv-public/cv/human/#project-index) lists each example once. Positions and rotation are layout choices, not proficiency scores or similarity measures.
 
 The [nine-market view](https://dmoliveira.github.io/my-cv-public/cv/human/#seek-markets) shows SEEK recommendation coverage during Diego’s tenure (2017–2024). Melbourne is his base. Auckland, Jakarta, Singapore, Kuala Lumpur, Bangkok, Ho Chi Minh City, Hong Kong and Manila represent the other markets. The arcs illustrate coverage, not offices, team locations, data flows or experiment results. The current company footprint can differ from this historical scope.
 
@@ -83,7 +91,7 @@ The [saved LinkedIn skills page](../assets/images/2025-12-Linkedin-Skills.png) i
 | Coding tools | [ailoop state management](https://github.com/dmoliveira/ailoop/blob/main/src/ailoop/state.py) uses Python. The [image CLI](https://github.com/dmoliveira/codex-image-cli/blob/main/src/api.rs) uses Rust. |
 | Machine learning | [PyTorch example](https://github.com/dmoliveira/pytorch-tome/blob/main/train_nn.py) includes training, evaluation and early stopping. |
 
-The [skills in practice](https://dmoliveira.github.io/my-cv-public/cv/human/#toolkit) section adds six groups of examples to the searchable index. The 16 projects pinned to the globe are a selection. The index also searches the text of the six groups, including their expandable examples. The concise print view uses the short skills summaries.
+The [skills in practice](https://dmoliveira.github.io/my-cv-public/cv/human/#toolkit) section adds six groups of examples to the searchable index. The Rust filter finds TabRivet under inference and Scikit-learn in Rust under evaluation. CircuitBench is searchable through the programming examples and appears under teaching. The concise print view uses the short skills summaries.
 
 Additional evidence reviewed on 2026-12-13:
 
@@ -91,7 +99,7 @@ Additional evidence reviewed on 2026-12-13:
 |---|---|
 | Programming and data | [DYAML](https://github.com/dmoliveira/dyaml) is Diego’s Scala YAML reader. [FS-NER](https://github.com/dmoliveira/FSNER) is his Java research implementation. The [project library](https://github.com/dmoliveira/dmoliveira.github.io) uses TypeScript. The saved LinkedIn experience and skills pages also cover Apache Spark, Hadoop, MapReduce, SQL databases, C++, Linux and Git. |
 | Decisions and prediction | Diego’s REA notes describe a training pipeline for decision-tree models for buyer and renter predictions, with Vertex AI deployment options explored. His separate [scikit-learn example](https://github.com/dmoliveira/learn-python-quick/blob/main/src/learn_python_quick/ml.py#L56) compares a decision tree with a random forest. |
-| Neural networks and boosted trees | [TabRivet](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning) uses PyTorch’s LibTorch runtime from Rust. Its [evaluation](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/blob/main/docs/evaluation.md) compares held-out regression forecasts with XGBoost, LightGBM and CatBoost. These are independent experiments, separate from the SEEK ranking service. |
+| Neural networks and boosted trees | [TabRivet’s evaluation](https://dmoliveira.github.io/tabrivet-rust-tabular-deep-learning/evaluation.html#prediction-quality-on-held-out-rows) compares native Rust models with XGBoost on held-out data. The earlier LibTorch experiments are separate from the native CPU benchmark above. |
 | ML libraries and CI | [Scikit-learn in Rust](https://github.com/dmoliveira/scikit-learn-in-rust) includes streaming ridge regression and NumPy bindings. Its [GitHub Actions workflow](https://github.com/dmoliveira/scikit-learn-in-rust/blob/main/.github/workflows/ci.yml) tests both Rust and Python. This is an independent library. |
 | Cloud and DevOps | Diego’s SEEK notes describe Docker, Terraform, Buildkite, EC2, S3 and ECR. The separate [observability project](https://github.com/dmoliveira/coding-agent-observability) uses Docker Compose with Langfuse, PostgreSQL, ClickHouse and Redis. |
 | Leadership | Diego’s [move from SEEK to REA](https://www.linkedin.com/posts/dmztheone_after-seven-rewarding-years-at-seek-where-activity-7190518766366003200-i6J0) and his launch post below describe team leadership and hands-on delivery. Posts discussing other authors’ tools are not evidence of implementation. |

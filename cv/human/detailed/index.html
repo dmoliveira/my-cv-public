@@ -17,7 +17,7 @@
   <link rel="stylesheet" href="../../documents.css?v=3" media="screen" />
   <link rel="stylesheet" href="../../results.css?v=3" />
   <link rel="stylesheet" href="../../motion.css?v=3" media="screen" />
-  <link rel="stylesheet" href="../../print.css?v=4" media="print" />
+  <link rel="stylesheet" href="../../print.css?v=5" media="print" />
   <script defer src="../../motion.js?v=3"></script>
   <script defer src="../../site.js?v=3"></script>
   <script defer src="../../charts.js"></script>
@@ -60,7 +60,7 @@
         <h1 id="cv-name">Diego Marinho <span>de Oliveira</span></h1>
         <p class="headline">Senior Engineering Manager <span>/ Principal AI</span> <span class="speciality"><span>·</span> Machine Learning &amp; Applied Research</span></p>
         <p class="contact">
-          <span>Melbourne, Australia</span>
+          <span>Melbourne, VIC · Australian citizen</span>
           <a href="mailto:dmarinho.ai@gmail.com">dmarinho.ai@gmail.com</a>
           <a href="https://www.linkedin.com/in/dmztheone/">linkedin.com/in/dmztheone</a>
           <a href="https://github.com/dmoliveira">github.com/dmoliveira</a>
@@ -216,21 +216,23 @@
         </li>
         <li><strong>WWW ’13 Companion · First author</strong> · <a href="https://doi.org/10.1145/2487788.2488003">FS-NER: A Lightweight Filter-Stream Approach to Named Entity Recognition on Twitter Data</a>. Our <a href="https://github.com/dmoliveira/FSNER">Java implementation</a> ran faster than the conditional random field baselines with comparable recognition quality.</li>
       </ul>
-      <h2>Technical talks</h2>
+      <h2>Technical talks &amp; teaching</h2>
       <ul class="compact-list">
+        <li><a href="https://dmoliveira.github.io/CircuitBench/"><strong>CircuitBench</strong></a> · Built a 3D Arduino Uno simulator with <a href="https://dmoliveira.github.io/CircuitBench/notebook/">29 hands-on electronics lessons</a> for the browser.</li>
         <li><strong>GDG Melbourne, 2025</strong> · <a href="https://www.youtube.com/watch?v=1HZv7SJI48w">Fine-tuning LLMs for Query Understanding with Vertex AI</a> (21 min).</li>
         <li><strong>Monash DeepNeuron, 2025</strong> · Co-led a <a href="https://deepneuron.org/blogs/mdn-x-rea-immersion-day-bridging-industry-and-education">session on AI at REA</a> for postgraduate students.</li>
         <li><strong>JuliaCon, 2018</strong> · <a href="https://juliacon.org/2018/talks_workshops/90/index.html">Real-time job recommendations with Julia</a> (conference abstract).</li>
       </ul>
 
-      <h2 id="projects">Open-source AI &amp; machine learning projects</h2>
+      <h2 id="projects">Independent AI &amp; machine learning projects</h2>
       <ul class="compact-list">
-        <li><a href="https://github.com/dmoliveira/coding-agent-observability"><strong>AI Agent Observability</strong></a> — Traced tool calls, p95 latency and costs with OpenTelemetry and Langfuse. Checked model judgements against reference labels on synthetic cases.</li>
-        <li><a href="https://github.com/dmoliveira/llm-server"><strong>Local LLM Inference on Apple Silicon</strong></a> — Built a FastAPI service to check memory for weights and KV caches before starting multiple 4-bit models with MLX-LM.</li>
-        <li><a href="https://github.com/dmoliveira/learn-python-quick/blob/main/src/learn_python_quick/deep_learning.py#L86"><strong>PyTorch Neural Recommender</strong></a> — Trained user and item embeddings from interactions, then ranked unseen items by dot product. Published a reproducible CPU example.</li>
-        <li><a href="https://github.com/dmoliveira/MLRanking.jl"><strong>Learning to Rank in Julia</strong></a> — Built MLRanking.jl interfaces for LambdaMART and RankNet.</li>
+        <li><a href="https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning"><strong>TabRivet</strong></a> — Built a native Rust engine for tabular deep learning. In a <a href="https://dmoliveira.github.io/tabrivet-rust-tabular-deep-learning/latency.html#native-rust-and-xgboost">Bike Sharing inference benchmark</a>, it scored 1.15 million rows per second on one Apple M5 Pro thread in batches of 512.</li>
+        <li><a href="https://github.com/dmoliveira/scikit-learn-in-rust"><strong>Scikit-learn in Rust</strong></a> — Built an experimental library with Python bindings. Compared <a href="https://dmoliveira.github.io/scikit-learn-in-rust/benchmarks/">seven workloads</a> with scikit-learn. Both k-NN models made identical predictions on 360 test digits (97.5% accuracy).</li>
+        <li><a href="https://github.com/dmoliveira/coding-agent-observability"><strong>AI Agent Observability</strong></a> — Traced tool calls, p95 latency and costs with OpenTelemetry and Langfuse.</li>
+        <li><a href="https://github.com/dmoliveira/llm-server"><strong>Local LLM Inference on Apple Silicon</strong></a> — Sized KV caches and served 4-bit models with MLX-LM.</li>
+        <li><strong>Ranking</strong> — Trained a <a href="https://github.com/dmoliveira/learn-python-quick/blob/main/src/learn_python_quick/deep_learning.py#L86">PyTorch recommender</a> and built <a href="https://github.com/dmoliveira/MLRanking.jl">Julia interfaces for LambdaMART and RankNet</a>.</li>
       </ul>
-      <p><strong>Merged contributions:</strong> Documentation for <a href="https://github.com/vllm-project/vllm/pull/11034">vLLM</a>, <a href="https://github.com/dmlc/xgboost/pull/669">XGBoost</a> and <a href="https://github.com/dair-ai/ML-Papers-Explained/pull/3">ML Papers Explained</a>, and a Julia string compatibility fix for <a href="https://github.com/JuliaGraphics/ColorBrewer.jl/pull/7">ColorBrewer.jl</a>.</p>
+      <p><strong>Merged contributions:</strong> <a href="https://github.com/vllm-project/vllm/pull/11034">vLLM</a>, <a href="https://github.com/dmlc/xgboost/pull/669">XGBoost</a> and <a href="https://github.com/dair-ai/ML-Papers-Explained/pull/3">ML Papers Explained</a> docs; <a href="https://github.com/JuliaGraphics/ColorBrewer.jl/pull/7">ColorBrewer.jl</a> string fix.</p>
 
       <h2 id="skills">Leadership &amp; technical skills
         <span class="skills-link">
@@ -244,7 +246,7 @@
         <p><strong>Model serving:</strong> GPU inference, quantisation, prompt caching, LLM fine-tuning, OpenTelemetry, Langfuse and cost optimisation.</p>
         <p><strong>Search, recommendations and personalisation:</strong> embeddings, hybrid retrieval, semantic search, learning to rank, collaborative filtering and A/B testing.</p>
         <p><strong>Programming and data:</strong> Python, SQL, Julia, <a href="https://github.com/dmoliveira/FSNER">Java</a>, <a href="https://github.com/dmoliveira/dyaml">Scala</a>, <a href="https://github.com/dmoliveira/scikit-learn-in-rust">Rust</a>, R, FastAPI, Pydantic, Spark, Databricks, BigQuery, Solr and Redis.</p>
-        <p><strong>ML and decision models:</strong> PyTorch, scikit-learn, TensorFlow, transformers, <a href="https://github.com/dmoliveira/learn-python-quick/blob/main/src/learn_python_quick/ml.py#L56">decision trees and random forests</a>, <a href="https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/blob/main/docs/evaluation.md">gradient boosting</a> with XGBoost.</p>
+        <p><strong>ML and decision models:</strong> PyTorch, scikit-learn, TensorFlow, transformers, <a href="https://github.com/dmoliveira/learn-python-quick/blob/main/src/learn_python_quick/ml.py#L56">decision trees and random forests</a>, <a href="https://dmoliveira.github.io/tabrivet-rust-tabular-deep-learning/evaluation.html#prediction-quality-on-held-out-rows">gradient boosting</a> with XGBoost.</p>
         <p><strong>Cloud and MLOps:</strong> AWS (SageMaker, EC2, S3), Google Cloud (Vertex AI), Docker and Kubernetes.</p>
         <p><strong>DevOps:</strong> infrastructure as code with Terraform, CI/CD with Buildkite and <a href="https://github.com/dmoliveira/scikit-learn-in-rust/blob/main/.github/workflows/ci.yml">GitHub Actions</a>.</p>
       </div>

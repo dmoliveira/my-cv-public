@@ -9,7 +9,7 @@ linkedin: https://www.linkedin.com/in/dmztheone
 # Diego Marinho de Oliveira
 **Senior Engineering Manager / Principal AI** · AI agents and applied ML research · [Search, recommendations and personalisation](https://dmoliveira.github.io/my-cv-public/cv/human/#search-results)
 
-Melbourne, Australia · [Email](mailto:dmarinho.ai@gmail.com) · [LinkedIn](https://www.linkedin.com/in/dmztheone/) · [GitHub](https://github.com/dmoliveira)
+Melbourne, VIC · Australian citizen · [Email](mailto:dmarinho.ai@gmail.com) · [LinkedIn](https://www.linkedin.com/in/dmztheone/) · [GitHub](https://github.com/dmoliveira)
 
 [View online](https://dmoliveira.github.io/my-cv-public/cv/human/) · [Interactive skills map](https://dmoliveira.github.io/my-cv-public/cv/human/#capabilities) · [Two-page PDF](cv/pdf/Diego-Marinho-de-Oliveira-CV.pdf) · [Detailed PDF](cv/pdf/Diego-Marinho-de-Oliveira-Detailed-CV.pdf) · [ATS-friendly PDF](cv/pdf/Diego-Marinho-de-Oliveira-ATS-CV.pdf)
 
@@ -71,8 +71,10 @@ Led a team building real-time recommendations for candidates and employers with 
 - 2009–2010 — Software Analyst, [TOTVS](https://en.totvs.com/): developed global HR software in C#/.NET.
 - 2006–2009 — Research Assistant, Computational Intelligence Lab: applied artificial neural networks to forecasting, co-authoring peer-reviewed IEEE research.
 
-## Open-source AI and machine learning projects
+## Independent AI and machine learning projects
 
+- [**TabRivet**](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning) — Built a native Rust engine to train and run residual neural networks on tabular data. In a [CPU inference benchmark](https://dmoliveira.github.io/tabrivet-rust-tabular-deep-learning/latency.html#native-rust-and-xgboost), it scored **1.15 million rows per second** on one Apple M5 Pro thread. This was the median of nine runs over repeated Bike Sharing validation rows in batches of 512.
+- [**Scikit-learn in Rust**](https://github.com/dmoliveira/scikit-learn-in-rust) — Built an experimental ML library with Python bindings and [interactive lessons](https://dmoliveira.github.io/scikit-learn-in-rust/). I [compared seven workloads](https://dmoliveira.github.io/scikit-learn-in-rust/benchmarks/) with Python’s scikit-learn, measuring speed, memory use and prediction quality. Both k-nearest neighbours classifiers made the same predictions on all 360 test digits, with **97.5% accuracy**.
 - [**AI Agent Observability**](https://github.com/dmoliveira/coding-agent-observability) — Self-hosted OpenTelemetry tracing for model and tool calls. Langfuse dashboards show p95 latency, errors, token use and reported costs. A local evaluator checks LM Studio judgements against reference labels on synthetic cases.
 - [**Local LLM Inference on Apple Silicon**](https://github.com/dmoliveira/llm-server) — FastAPI service that runs multiple 4-bit models with MLX-LM. Estimates whether model weights and key-value caches will fit in shared memory.
 - [**PyTorch Neural Recommender**](https://github.com/dmoliveira/learn-python-quick/blob/main/src/learn_python_quick/deep_learning.py#L86) — Trained user and item embeddings with Adam, then ranked unseen items by dot product. [Runnable CPU example](https://github.com/dmoliveira/learn-python-quick/blob/main/chapters/10_recommenders/neural_example.py).
@@ -88,15 +90,16 @@ Led a team building real-time recommendations for candidates and employers with 
 - [Applying neural networks to determine the socio-environmental factors responsible for potable water consumption](https://doi.org/10.1109/ICSMC.2010.5641731) (SMC 2010)
 - [The usage of Artificial Neural Networks in the classification and forecast of potable water consumption](https://doi.org/10.1109/IJCNN.2009.5178914) (IJCNN 2009)
 
-## Technical talks
+## Technical talks and teaching
 
+- [**CircuitBench**](https://dmoliveira.github.io/CircuitBench/) — Built a 3D electronics lab with [29 browser-based lessons](https://dmoliveira.github.io/CircuitBench/notebook/). Learners run Arduino Uno firmware and use a virtual meter to [find out why an LED stays dark](https://dmoliveira.github.io/CircuitBench/?lab=4#notebook) even when its output pin is high. [Code and teaching notes](https://github.com/dmoliveira/CircuitBench/blob/main/docs/teaching.md).
 - [**GDG Melbourne, October 2025**](https://www.youtube.com/watch?v=1HZv7SJI48w) — Fine-tuning LLMs for Query Understanding with Vertex AI (21 min recording).
 - [**Monash DeepNeuron, February 2025**](https://deepneuron.org/blogs/mdn-x-rea-immersion-day-bridging-industry-and-education) — Co-led a session for postgraduate AI students on how REA applies machine learning at scale.
 - [**JuliaCon 2018**](https://juliacon.org/2018/talks_workshops/90/index.html) — Conference abstract on real-time job recommendations with Julia for SEEK Asia.
 
 ## Leadership & technical skills
 
-[Skills in practice](https://dmoliveira.github.io/my-cv-public/cv/human/#toolkit) · [Search skills and projects](https://dmoliveira.github.io/my-cv-public/cv/human/#project-index) · [Explore 16 projects in 3D](https://dmoliveira.github.io/my-cv-public/cv/human/#capabilities) · [Map SEEK’s nine recommendation markets](https://dmoliveira.github.io/my-cv-public/cv/human/#seek-markets)
+[Skills in practice](https://dmoliveira.github.io/my-cv-public/cv/human/#toolkit) · [Search skills and projects](https://dmoliveira.github.io/my-cv-public/cv/human/#project-index) · [Explore 18 projects in 3D](https://dmoliveira.github.io/my-cv-public/cv/human/#capabilities) · [Map SEEK’s nine recommendation markets](https://dmoliveira.github.io/my-cv-public/cv/human/#seek-markets)
 
 - [**AI engineering leadership**](https://dmoliveira.github.io/my-cv-public/cv/human/#skill-leadership): AI strategy, organisational design, hiring, mentoring, technical roadmaps, OKRs and cross-functional delivery with Product, Security and Legal.
 - [**AI agents and generative AI**](https://dmoliveira.github.io/my-cv-public/cv/human/#skill-agents): agent orchestration, Google ADK, Model Context Protocol (MCP), tool calling, context management, memory, structured outputs and guardrails.
@@ -107,7 +110,7 @@ Led a team building real-time recommendations for candidates and employers with 
 | Technical skills | Where I used them |
 |---|---|
 | **Programming** · Python, Julia, Java, Scala, Rust, R, SQL, Go, TypeScript | [Learning to rank in Julia](https://github.com/dmoliveira/MLRanking.jl), [Java NLP pipeline](https://github.com/dmoliveira/FSNER), [Scala YAML reader](https://github.com/dmoliveira/dyaml) and [streaming ML in Rust with Python bindings](https://github.com/dmoliveira/scikit-learn-in-rust). |
-| **ML and decision models** · PyTorch, TensorFlow, scikit-learn, transformers, statistical modelling | [Multimodal property classification](https://dmoliveira.github.io/my-cv-public/cv/human/#listing-features), [decision trees vs random forests](https://github.com/dmoliveira/learn-python-quick/blob/main/src/learn_python_quick/ml.py#L56) and [TabRivet’s comparison of neural networks with XGBoost, LightGBM and CatBoost](https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/blob/main/docs/evaluation.md). |
+| **ML and decision models** · PyTorch, TensorFlow, scikit-learn, transformers, statistical modelling, tabular deep learning | [Multimodal property classification](https://dmoliveira.github.io/my-cv-public/cv/human/#listing-features), [decision trees vs random forests](https://github.com/dmoliveira/learn-python-quick/blob/main/src/learn_python_quick/ml.py#L56) and [TabRivet vs XGBoost on held-out data](https://dmoliveira.github.io/tabrivet-rust-tabular-deep-learning/evaluation.html#prediction-quality-on-held-out-rows). |
 | **Data and retrieval** · Spark, Databricks, BigQuery, pandas, NumPy, Solr, OpenSearch, Redis, vector databases | Feature engineering and distributed training at SEEK, [JobsDB reranking](https://dmoliveira.github.io/my-cv-public/cv/human/#reranking) and a [semantic search prototype with MiniLM, txtai and Streamlit](https://github.com/dmoliveira/neighbourhood_assistant_hack). |
 | **Cloud and MLOps** · AWS, SageMaker, Google Cloud (GCP), Vertex AI, Docker, Kubernetes, FastAPI, Pydantic | [Property search deployment on AWS](https://dmoliveira.github.io/my-cv-public/cv/human/#property-search), [Vertex AI fine-tuning talk](https://www.youtube.com/watch?v=1HZv7SJI48w) and [local model serving](https://github.com/dmoliveira/llm-server). |
 | **DevOps** · Terraform, Buildkite, GitHub Actions, Docker Compose, Linux, Git | [Infrastructure and delivery at SEEK](https://dmoliveira.github.io/my-cv-public/cv/human/detailed/#recommendation-platform), [CI for Rust and Python](https://github.com/dmoliveira/scikit-learn-in-rust/blob/main/.github/workflows/ci.yml) and [self-hosted agent tracing](https://github.com/dmoliveira/coding-agent-observability). |

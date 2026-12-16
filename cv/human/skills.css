@@ -410,7 +410,7 @@ html:has(.map-focus[open]) { overflow: hidden; }
   color: var(--deep);
   border: 1px solid transparent;
 }
-.map-topics button { background: white; border-color: #c4cfee; }
+.map-topics button { padding-inline: 10px; background: white; border-color: #c4cfee; }
 .map-topics [aria-pressed="true"] { color: white; background: var(--deep); border-color: var(--deep); }
 .map-tags button:hover, .map-topics button:hover { border-color: var(--accent); }
 

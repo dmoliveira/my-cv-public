@@ -68,8 +68,24 @@
         "@id": "https://dmoliveira.github.io/my-cv-public/cv/human/#profile",
         "url": "https://dmoliveira.github.io/my-cv-public/cv/human/",
         "name": "Diego Marinho de Oliveira — AI/ML Engineering & Applied Research",
-        "dateModified": "2026-12-13",
+        "dateModified": "2026-12-16",
         "hasPart": [
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "TabRivet",
+            "codeRepository": "https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning",
+            "url": "https://dmoliveira.github.io/tabrivet-rust-tabular-deep-learning/",
+            "programmingLanguage": "Rust",
+            "author": { "@id": "https://dmoliveira.github.io/my-cv-public/cv/human/#person" }
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "Scikit-learn in Rust",
+            "codeRepository": "https://github.com/dmoliveira/scikit-learn-in-rust",
+            "url": "https://dmoliveira.github.io/scikit-learn-in-rust/",
+            "programmingLanguage": "Rust",
+            "author": { "@id": "https://dmoliveira.github.io/my-cv-public/cv/human/#person" }
+          },
           {
             "@type": "SoftwareSourceCode",
             "name": "AI Agent Observability",
@@ -97,6 +113,14 @@
             "name": "Learning to Rank in Julia — MLRanking.jl",
             "codeRepository": "https://github.com/dmoliveira/MLRanking.jl",
             "programmingLanguage": "Julia",
+            "author": { "@id": "https://dmoliveira.github.io/my-cv-public/cv/human/#person" }
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "CircuitBench",
+            "codeRepository": "https://github.com/dmoliveira/CircuitBench",
+            "url": "https://dmoliveira.github.io/CircuitBench/",
+            "programmingLanguage": "TypeScript",
             "author": { "@id": "https://dmoliveira.github.io/my-cv-public/cv/human/#person" }
           }
         ],
@@ -129,6 +153,7 @@
             "Query understanding, search and information retrieval",
             "Recommender systems and personalisation",
             "Real-time computer vision and vision-language models",
+            "Tabular deep learning and CPU inference benchmarks",
             "Online experimentation",
             "Recommender system evaluation and fairness"
           ],
@@ -174,13 +199,13 @@
 
     <link rel="preload" as="font" href="../../assets/fonts/dm-sans-latin.woff2" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="../site.css?v=3" />
-    <link rel="stylesheet" href="profile.css?v=4" media="screen" />
+    <link rel="stylesheet" href="profile.css?v=5" media="screen" />
     <link rel="stylesheet" href="projects.css?v=3" media="screen" />
     <link rel="stylesheet" href="ranking.css?v=3" media="screen" />
-    <link rel="stylesheet" href="skills.css?v=4" media="screen" />
+    <link rel="stylesheet" href="skills.css?v=5" media="screen" />
     <link rel="stylesheet" href="../results.css?v=3" />
     <link rel="stylesheet" href="../motion.css?v=3" media="screen" />
-    <link rel="stylesheet" href="../print.css?v=4" media="print" />
+    <link rel="stylesheet" href="../print.css?v=5" media="print" />
     <script defer src="../motion.js?v=3"></script>
     <script defer src="../site.js?v=3"></script>
     <script defer src="../charts.js"></script>
@@ -319,7 +344,7 @@
         <p class="print-contact" hidden>
           <a href="mailto:dmarinho.ai@gmail.com">dmarinho.ai@gmail.com</a> ·
           <a href="https://www.linkedin.com/in/dmztheone/">linkedin.com/in/dmztheone</a> ·
-          <a href="https://github.com/dmoliveira">github.com/dmoliveira</a>
+          <a href="https://github.com/dmoliveira">github.com/dmoliveira</a> · Australian citizen
         </p>
 
         <section class="impact" id="impact" aria-labelledby="production-scope-title">
@@ -633,7 +658,7 @@
       <section class="content-section wrap" id="systems" aria-labelledby="systems-title">
         <div class="section-heading">
           <h2 id="systems-title">Selected AI projects</h2>
-          <a class="section-summary" href="#open-source">Open source <span aria-hidden="true">↓</span></a>
+          <a class="section-summary" href="#open-source">Independent projects <span aria-hidden="true">↓</span></a>
           <a class="print-only" href="https://dmoliveira.github.io/my-cv-public/cv/human/#personalised-agents">View four animated walkthroughs</a>
         </div>
 
@@ -894,7 +919,7 @@
                 </p>
                 <p>
                   <span class="print-secondary">I deployed the Julia service on AWS.</span>
-                  The <a href="https://juliacon.org/2018/talks.html#:~:text=Diego%20Marinho%20de%20Oliveira">JuliaCon example</a> processed <strong>over 100,000 features in 250 ms</strong>.
+                  <a href="https://juliacon.org/2018/talks.html#:~:text=Diego%20Marinho%20de%20Oliveira">JuliaCon example</a>: <strong>over 100,000 features in 250 ms</strong>.
                 </p>
               </div>
               <div class="project-art print-secondary" data-replay="job recommendations">
@@ -960,8 +985,19 @@
             </div>
           </div>
         </div>
-        <h3 class="projects-heading" id="open-source">Open-source AI &amp; machine learning projects</h3>
+        <h3 class="projects-heading" id="open-source">Independent AI &amp; machine learning projects</h3>
         <ul class="project-links">
+          <li class="tabular">
+            <span class="metric-line print-secondary">Rust · Tabular deep learning</span>
+            <a href="https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning">TabRivet</a>
+            <span class="print-secondary">I built a native Rust engine to train and run residual neural networks on tabular data. In a Bike Sharing inference benchmark, it scored 1.15 million rows per second on one Apple M5 Pro thread, in batches of 512.</span>
+            <span class="print-only">Rust engine for tabular deep learning. Bike Sharing inference: 1.15M rows/s (one CPU thread, batch 512).</span>
+          </li>
+          <li class="benchmarks">
+            <span class="metric-line print-secondary">Rust · Python bindings</span>
+            <a href="https://github.com/dmoliveira/scikit-learn-in-rust">Scikit-learn in Rust</a>
+            I built an experimental ML library with Python bindings and benchmarked seven workloads.<span class="print-secondary"> My k-nearest neighbours classifier matched scikit-learn’s predictions on all 360 test digits. Both achieved 97.5% accuracy.</span>
+          </li>
           <li class="tracing">
             <span class="metric-line print-secondary">OpenTelemetry · Langfuse</span>
             <a href="https://github.com/dmoliveira/coding-agent-observability">AI Agent Observability</a>
@@ -972,23 +1008,22 @@
             <a href="https://github.com/dmoliveira/llm-server">Local LLM Inference on Apple Silicon</a>
             Runs multiple 4-bit models with MLX-LM.<span class="print-secondary"> Before starting a server, it checks whether the weights and KV caches will fit in memory.</span>
           </li>
-          <li class="embeddings">
-            <span class="metric-line print-secondary">Python · Embeddings</span>
-            <a href="https://github.com/dmoliveira/learn-python-quick/blob/main/src/learn_python_quick/deep_learning.py#L86">PyTorch Neural Recommender</a>
-            Learns user and item embeddings from interactions.<span class="print-secondary"> This CPU example ranks unseen items by the dot product of their vectors and the user’s vector.</span>
-          </li>
-          <li class="ranker">
-            <span class="metric-line print-secondary">MLRanking.jl · RankLib</span>
-            <a href="https://github.com/dmoliveira/MLRanking.jl">Learning to Rank in Julia</a>
-            Trains and runs LambdaMART and RankNet via RankLib.<span class="print-secondary"> I built a Julia interface to compare ranking algorithms on the same retrieval task.</span>
-          </li>
         </ul>
+        <p class="project-note print-secondary">
+          <strong>Explore the results</strong>
+          <span><a href="https://dmoliveira.github.io/tabrivet-rust-tabular-deep-learning/latency.html#native-rust-and-xgboost">TabRivet vs XGBoost by batch size</a>
+          · <a href="https://dmoliveira.github.io/scikit-learn-in-rust/benchmarks/">Rust vs Python: speed, memory and accuracy</a></span>
+        </p>
+        <p class="project-note">
+          <strong>Ranking examples</strong>
+          <span><a href="https://github.com/dmoliveira/learn-python-quick/blob/main/src/learn_python_quick/deep_learning.py#L86">PyTorch Neural Recommender</a> with embeddings ·
+          <a href="https://github.com/dmoliveira/MLRanking.jl">Learning to Rank in Julia</a> with RankLib</span>
+        </p>
         <p class="project-note">
           <strong>Merged contributions</strong>
-          <span>Documentation updates to <a href="https://github.com/vllm-project/vllm/pull/11034">vLLM</a>,
+          <span>Docs for <a href="https://github.com/vllm-project/vllm/pull/11034">vLLM</a>,
           <a href="https://github.com/dmlc/xgboost/pull/669">XGBoost</a> and
-          <a href="https://github.com/dair-ai/ML-Papers-Explained/pull/3">DAIR.AI’s ML Papers Explained</a>,
-          plus a Julia string compatibility fix in <a href="https://github.com/JuliaGraphics/ColorBrewer.jl/pull/7">ColorBrewer.jl</a>.</span>
+          <a href="https://github.com/dair-ai/ML-Papers-Explained/pull/3">ML Papers Explained</a>; Julia compatibility fix for <a href="https://github.com/JuliaGraphics/ColorBrewer.jl/pull/7">ColorBrewer.jl</a>.</span>
         </p>
         <p class="project-note print-secondary">
           <strong>Code samples</strong>
@@ -1060,7 +1095,7 @@
                     <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 7 10-5 10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>
                     MLOps
                   </button>
-                  <button type="button" data-area="inference" data-domain="Latency &amp; cost optimisation" data-title="LLM inference &amp; serving">
+                  <button type="button" data-area="inference" data-domain="Latency &amp; cost optimisation" data-title="Model inference &amp; serving">
                     <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3M9 9h6v6H9Z"/></svg>
                     Inference
                   </button>
@@ -1123,6 +1158,7 @@
                   <button type="button">Recommender systems</button>
                   <button type="button">AI leadership</button>
                   <button type="button">PyTorch</button>
+                  <button type="button">Rust</button>
                   <button type="button">Cloud</button>
                 </div>
                 <div id="toolkit-matches" hidden><strong>Related skills</strong></div>
@@ -1158,7 +1194,7 @@
                   <p>Studied how sparse behavioural data can bias the jobs different groups see.</p>
                   <span>Responsible AI · Collaborative filtering</span>
                 </li>
-                <li data-areas="evaluation mlops" data-label="Vision LLM">
+                <li data-areas="mlops" data-label="Vision LLM">
                   <small>REA Group</small>
                   <a href="#listing-features">Real-time Computer Vision</a>
                   <p>Designed a multimodal Vision LLM to detect 45+ features from property photos and text.</p>
@@ -1170,11 +1206,23 @@
                   <p>Traced tool calls, p95 latency and token costs. Checked LLM scores against reference labels.</p>
                   <span>OpenTelemetry · Langfuse · LLM-as-judge</span>
                 </li>
-                <li data-areas="search inference" data-label="LLM fine-tuning">
+                <li data-areas="search" data-label="LLM fine-tuning">
                   <small>REA Group</small>
                   <a href="#property-search">Natural Language Search</a>
                   <p>Deployed LLM search to AWS in one month. Then led fine-tuning trials on Amazon SageMaker.</p>
                   <span>Query understanding · Structured outputs</span>
+                </li>
+                <li data-areas="inference">
+                  <small>Independent project · Rust</small>
+                  <a href="https://dmoliveira.github.io/tabrivet-rust-tabular-deep-learning/latency.html#native-rust-and-xgboost">TabRivet</a>
+                  <p>Compared neural networks with XGBoost on Iris and Bike Sharing across three batch sizes.</p>
+                  <span>Tabular deep learning · CPU inference · Latency</span>
+                </li>
+                <li data-areas="evaluation" data-label="Rust ML">
+                  <small>Open source · Rust · Python</small>
+                  <a href="https://dmoliveira.github.io/scikit-learn-in-rust/benchmarks/">Scikit-learn in Rust</a>
+                  <p>Compared prediction quality, training time, inference and memory across seven workloads.</p>
+                  <span>ML benchmarks · NumPy · Model validation</span>
                 </li>
                 <li data-areas="ranking" data-label="Embeddings">
                   <small>Open source · Python</small>
@@ -1262,13 +1310,13 @@
             <p>Python, SQL, Julia, Java, Scala, Rust, R, Apache Spark, NumPy and pandas.</p>
             <p class="example print-secondary">
               I wrote a <a href="https://github.com/dmoliveira/FSNER">Java NLP pipeline</a> and a
-              <a href="https://github.com/dmoliveira/dyaml">Scala YAML reader</a>. My
-              <a href="https://github.com/dmoliveira/scikit-learn-in-rust">Rust library</a> lets Python users fit regression models in batches.
+              <a href="https://github.com/dmoliveira/dyaml">Scala YAML reader</a>. My experimental
+              <a href="https://dmoliveira.github.io/scikit-learn-in-rust/">Scikit-learn in Rust</a> library lets Python users fit ridge regression models in batches.
             </p>
             <details class="print-secondary">
               <summary>More languages &amp; data tools</summary>
               <p>At RBS Group and Appus I worked on forecasting, classification and text analysis with Hadoop, MapReduce, MongoDB and Redis. My relational database experience includes MySQL, SQL Server and Oracle.</p>
-              <p>My <a href="https://github.com/dmoliveira/dmoliveira.github.io">project library</a> uses TypeScript and Astro. This CV combines HTML, CSS and JavaScript with <a href="https://github.com/dmoliveira/my-cv-public/blob/main/cv/human/globe.js">Three.js and WebGL</a>. I’ve also worked with C++, C#/.NET and Go.</p>
+              <p>I built <a href="#circuitbench">CircuitBench</a>, a 3D Arduino lab, with TypeScript and Three.js. My <a href="https://github.com/dmoliveira/dmoliveira.github.io">project library</a> uses Astro. This CV combines HTML, CSS and JavaScript with <a href="https://github.com/dmoliveira/my-cv-public/blob/main/cv/human/globe.js">Three.js and WebGL</a>. I’ve also worked with C++, C#/.NET and Go.</p>
             </details>
           </article>
           <article class="capability-card research-icon" id="ml-models">
@@ -1280,7 +1328,7 @@
             </p>
             <details class="print-secondary">
               <summary>Model comparisons &amp; research</summary>
-              <p>In <a href="https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning">TabRivet</a>, I used Rust and PyTorch’s LibTorch runtime to train neural networks on tabular data. I <a href="https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning/blob/main/docs/evaluation.md">compared forecasts</a> with XGBoost, LightGBM and CatBoost on held-out data.</p>
+              <p>In <a href="https://dmoliveira.github.io/tabrivet-rust-tabular-deep-learning/">TabRivet</a>, I trained residual neural networks in Rust for classification, regression and ranking. I compared <a href="https://dmoliveira.github.io/tabrivet-rust-tabular-deep-learning/evaluation.html#prediction-quality-on-held-out-rows">held-out predictions with XGBoost</a> and measured how batch size affected inference speed.</p>
               <p>My <a href="https://github.com/dmoliveira/learn-python-quick/blob/main/src/learn_python_quick/ml.py#L56">scikit-learn example</a> compares a decision tree and a random forest on the same split. Other work includes TensorFlow, statistical modelling, computer vision and <a href="https://doi.org/10.1109/IJCNN.2009.5178914">neural network forecasting</a>.</p>
             </details>
           </article>
@@ -1394,7 +1442,7 @@
 
         <div class="education-row">
           <article class="compact-card">
-            <h3>Education</h3>
+            <h3>Education &amp; teaching</h3>
             <ul class="degrees">
               <li>
                 <strong>M.Sc. Computer Science</strong>
@@ -1405,6 +1453,9 @@
                 <span><a href="https://www.pucminas.br/">Pontifícia Universidade Católica de Minas Gerais</a> · 2006–2009</span>
               </li>
             </ul>
+            <p class="teaching" id="circuitbench">
+              <a href="https://dmoliveira.github.io/CircuitBench/">CircuitBench</a> · I built a 3D Arduino lab with 29 lessons.<span class="print-secondary"> Learners run Arduino Uno firmware in the browser and use a virtual meter to <a href="https://dmoliveira.github.io/CircuitBench/?lab=4#notebook">find out why an LED stays dark</a>.</span>
+            </p>
           </article>
           <article class="compact-card">
             <h3>Awards</h3>
@@ -1424,6 +1475,7 @@
         <h2 id="contact-title">Get in touch</h2>
         <p>
           I’m interested in leading AI teams and in principal engineering roles where I can take applied research into production.
+          <small>Melbourne, VIC · Australian citizen</small>
         </p>
         <div class="cta-row">
           <a

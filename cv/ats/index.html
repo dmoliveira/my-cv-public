@@ -16,7 +16,7 @@
     <link rel="preload" as="font" href="../../assets/fonts/dm-sans-latin.woff2" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="../site.css?v=3" />
     <link rel="stylesheet" href="../documents.css?v=3" media="screen" />
-    <link rel="stylesheet" href="../print.css?v=4" media="print" />
+    <link rel="stylesheet" href="../print.css?v=5" media="print" />
     <script defer src="../site.js?v=3"></script>
   </head>
   <body id="top" class="ats">
@@ -55,7 +55,7 @@
         <h1>Diego Marinho de Oliveira</h1>
         <p class="headline">Senior Engineering Manager <span>/ Principal AI</span> <span class="speciality"><span>|</span> Machine Learning &amp; Applied Research</span></p>
         <p class="contact">
-          <span>Melbourne, Victoria, Australia</span>
+          <span>Melbourne, VIC · Australian citizen</span>
           <span><a href="mailto:dmarinho.ai@gmail.com">dmarinho.ai@gmail.com</a></span>
           <span><a href="https://www.linkedin.com/in/dmztheone/">linkedin.com/in/dmztheone</a></span>
           <span><a href="https://github.com/dmoliveira">github.com/dmoliveira</a></span>
@@ -133,23 +133,24 @@
       <section aria-labelledby="skills-title">
         <h2 id="skills-title">Technical &amp; Leadership Skills</h2>
         <p><strong>AI engineering leadership:</strong> technical strategy, hiring, mentoring, cross-functional delivery, OKRs and AI governance.</p>
-        <p><strong>Generative AI and AI agents:</strong> orchestration, context management, long-term memory, tool calling, structured outputs, guardrails, LLM fine-tuning, Google ADK and Model Context Protocol (MCP).</p>
-        <p><strong>Evaluation and observability:</strong> agent safety, model ablations, retrieval-augmented generation (RAG) evaluation, online experimentation, OpenTelemetry and Langfuse.</p>
+        <p><strong>Generative AI and AI agents:</strong> orchestration, context management, long-term memory, tool calling, structured outputs, guardrails, retrieval-augmented generation (RAG), LLM fine-tuning, Google ADK and Model Context Protocol (MCP).</p>
+        <p><strong>Evaluation &amp; observability:</strong> agent safety, model ablations, RAG evaluation, A/B tests, OpenTelemetry, Langfuse.</p>
         <p><strong>Model serving:</strong> GPU inference, quantisation, prompt caching, throughput, latency and cost optimisation.</p>
-        <p><strong>Search, recommendations and personalisation:</strong> search relevance, information retrieval, embeddings, hybrid and semantic search, learning to rank, reranking, Precision@K, Recall@K and mean average precision.</p>
-        <p><strong>Programming and APIs:</strong> Python, SQL, Julia, Java, Scala, Rust, R, FastAPI, Pydantic, NumPy and pandas.</p>
+        <p><strong>Search, recommendations and personalisation:</strong> search relevance, information retrieval, embeddings, hybrid and semantic search, vector databases, learning to rank, reranking, Precision@K, Recall@K, mean average precision.</p>
+        <p><strong>Programming &amp; data:</strong> Python, SQL, Julia, Java, Scala, Rust, R, NumPy, pandas, Solr, OpenSearch and Redis.</p>
         <p><strong>ML and decision models:</strong> PyTorch, TensorFlow, scikit-learn, transformers, decision trees, random forests, gradient boosting (XGBoost), NLP, computer vision and distributed training.</p>
-        <p><strong>Cloud, MLOps and DevOps:</strong> AWS (SageMaker, EC2, S3), Google Cloud (GCP, Vertex AI), Docker, Kubernetes, Terraform, CI/CD, Buildkite and GitHub Actions.</p>
-        <p><strong>Data platforms:</strong> Apache Spark, Databricks, BigQuery, Solr, OpenSearch, Redis and vector databases.</p>
+        <p><strong>Cloud &amp; data:</strong> AWS (SageMaker, EC2, S3), Google Cloud (GCP, Vertex AI), Apache Spark, Databricks, BigQuery.</p>
+        <p><strong>APIs, MLOps &amp; DevOps:</strong> FastAPI, Pydantic, Docker, Kubernetes, Terraform, CI/CD, Buildkite and GitHub Actions.</p>
       </section>
 
       <section aria-labelledby="projects-title">
-        <h2 id="projects-title">Open-Source AI &amp; Machine Learning Projects</h2>
+        <h2 id="projects-title">Independent AI &amp; Machine Learning Projects</h2>
         <ul>
+          <li><a href="https://github.com/dmoliveira/tabrivet-rust-tabular-deep-learning"><strong>TabRivet</strong></a> — Rust tabular deep learning engine. <a href="https://dmoliveira.github.io/tabrivet-rust-tabular-deep-learning/latency.html#native-rust-and-xgboost">Bike Sharing inference</a>: 1.15M rows/s (1 CPU thread, batch 512).</li>
+          <li><a href="https://github.com/dmoliveira/scikit-learn-in-rust"><strong>Scikit-learn in Rust</strong></a> — Built an ML library with Python bindings and <a href="https://dmoliveira.github.io/scikit-learn-in-rust/benchmarks/">benchmarked seven workloads</a>.</li>
           <li><a href="https://github.com/dmoliveira/coding-agent-observability"><strong>AI Agent Observability</strong></a> — Traced p95 latency and costs. Checked LLM-as-judge scores against labels.</li>
           <li><a href="https://github.com/dmoliveira/llm-server"><strong>Local LLM Inference on Apple Silicon</strong></a> — Served 4-bit models with FastAPI and sized KV caches.</li>
-          <li><a href="https://github.com/dmoliveira/learn-python-quick/blob/main/src/learn_python_quick/deep_learning.py#L86"><strong>PyTorch Neural Recommender</strong></a> — Trained user and item embeddings to rank unseen items by dot product.</li>
-          <li><a href="https://github.com/dmoliveira/MLRanking.jl"><strong>Learning to Rank in Julia</strong></a> — Built MLRanking.jl interfaces to train and run LambdaMART and RankNet.</li>
+          <li><strong>Ranking</strong> — Trained a <a href="https://github.com/dmoliveira/learn-python-quick/blob/main/src/learn_python_quick/deep_learning.py#L86">PyTorch neural recommender</a> and built <a href="https://github.com/dmoliveira/MLRanking.jl">Julia interfaces for LambdaMART and RankNet</a>.</li>
           <li><strong>Merged contributions:</strong> <a href="https://github.com/vllm-project/vllm/pull/11034">vLLM</a>, <a href="https://github.com/dmlc/xgboost/pull/669">XGBoost</a> and <a href="https://github.com/dair-ai/ML-Papers-Explained/pull/3">ML Papers Explained</a> docs; Julia compatibility fix in <a href="https://github.com/JuliaGraphics/ColorBrewer.jl/pull/7">ColorBrewer.jl</a>.</li>
         </ul>
       </section>
@@ -166,8 +167,9 @@
       </section>
 
       <section aria-labelledby="talks-title">
-        <h2 id="talks-title">Technical Talks</h2>
+        <h2 id="talks-title">Technical Talks &amp; Teaching</h2>
         <ul>
+          <li><a href="https://dmoliveira.github.io/CircuitBench/"><strong>CircuitBench</strong></a> — Built a 3D Arduino Uno simulator with 29 interactive electronics lessons for the browser.</li>
           <li>GDG Melbourne (2025) — <a href="https://www.youtube.com/watch?v=1HZv7SJI48w">Fine-tuning LLMs for Query Understanding with Vertex AI</a>.</li>
           <li>Monash DeepNeuron (2025) — Co-led a <a href="https://deepneuron.org/blogs/mdn-x-rea-immersion-day-bridging-industry-and-education">session on AI at REA Group</a> for postgraduate students.</li>
           <li>JuliaCon (2018) — <a href="https://juliacon.org/2018/talks_workshops/90/index.html">Real-time job recommendations with Julia</a> (conference abstract).</li>
